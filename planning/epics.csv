@@ -1,0 +1,16 @@
+ID,Nombre,Módulos,Fase,Prioridad,Estado,Detalle
+E01,"Fundaciones, multi-tenancy e identidad",iam; tenants; shared,0,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E02,"Pacientes, tutores y consentimientos",patients,1,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E03,Agenda multi-doctor,scheduling,1,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E04,Expediente base y recetario,ehr_core,1,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E05,Bóveda de documentos,documents,1,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E06,WhatsApp por centro y bot,whatsapp_bot,2,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E07,Bandeja de la secretaria,inbox,2,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E08,Cardiología v1,specialties::cardiology,3,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E09,Neumología v1,specialties::pulmonology,3,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E10,Graba y transcribe,scribe,4,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E11,Copiloto IA del doctor,ai_assistant,4,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E12,Formularios de aseguradoras,insurance_forms,5,Nice to have,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E13,Cobros y facturación FEL,billing_gt,5,Post-MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E14,Portal del paciente y tutor,patient-portal,5,Post-MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E15,"Crecimiento: lista de espera, recall, telemonitoreo, interconsulta",varios,5,Post-MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md

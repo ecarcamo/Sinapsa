@@ -1,0 +1,15 @@
+ID,Inicio,Fin,Épicas,Objetivo,Estado
+S01,2026-12-07,2026-12-18,E01,"Walking skeleton: Docker, Axum con una ruta protegida, React con una pantalla, CI",Planeado
+S02,2027-01-04,2027-01-15,E01,"Tenants, roles doctor/secretaria/admin, login + 2FA, RLS, audit_logs",Planeado
+S03,2027-01-18,2027-01-29,E02,"Pacientes, tutores, buscador, consentimientos",Planeado
+S04,2027-02-01,2027-02-12,E03,"Agenda: horarios, citas, vista multi-doctor de la secretaria",Planeado
+S05,2027-02-15,2027-02-26,E04,"Consulta SOAP, CIE-10, firma con sello, receta PDF",Planeado
+S06,2027-03-01,2027-03-12,E05,"Documentos en S3, visor, compartir con paciente. Hito: centro funcional sin WhatsApp",Planeado
+S07,2027-03-15,2027-04-02,E06,"Tech Provider + Embedded Signup, webhook, recordatorios con botones (pausa Semana Santa 22–26 mar)",Planeado
+S08,2027-04-05,2027-04-16,E06; E07,"Bot con IA y límites, traspaso, Bandeja de la secretaria",Planeado
+S09,2027-04-19,2027-04-30,E08,Cardiología v1,Planeado
+S10,2027-05-03,2027-05-14,E09,Neumología v1,Planeado
+S11,2027-05-17,2027-05-28,E10,Graba y transcribe → SOAP,Planeado
+S12,2027-05-31,2027-06-11,E11,"Copiloto IA v1, ajustes del piloto, decisión de infraestructura. Hito: MVP en piloto",Planeado
+S13,2027-06-14,2027-06-25,E12,Motor de llenado de formularios + primera aseguradora,Planeado
+S14,2027-06-28,2027-07-09,E12; E13,Segunda y tercera aseguradora; inicio de cobros,Planeado
