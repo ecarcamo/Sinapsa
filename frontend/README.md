@@ -17,3 +17,29 @@ Este directorio alojará la interfaz web de **Sinapsa**, estructurada por domini
   * `Visx` para gráficas clínicas especializadas a medida (curvas flujo-volumen, escalas visuales y curvas percentilares futuras).
 
 Consulta el diseño clínico y visual en [`../docs/05-modulos-especialidad-cardiologia-neumologia.md`](../docs/05-modulos-especialidad-cardiologia-neumologia.md).
+
+## Demo local — Primer hito (Agenda de solo lectura)
+
+### Arranque local (solo loopback)
+Con el backend corriendo en `http://127.0.0.1:8080`:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Abre `http://127.0.0.1:5173` en el navegador. El servidor de Vite escucha solo en `127.0.0.1:5173` y redirige `/api/*` al backend local (`http://127.0.0.1:8080`).
+
+### Qué probar de inmediato
+- **Al abrir hoy**: muestra las citas del día actual en `America/Guatemala` para el centro configurado en el servidor (`Clínica Médica La Reforma · Zona 10, Guatemala`), sin selector de centro en el navegador.
+- **Filtro por profesional**: permite alternar entre `Todos`, `Dra. Valeria Montes` y `Dr. Alejandro Rodas` (el listado de doctores se conserva incluso en días sin citas).
+- **Navegación de fecha y fecha fija de ejemplo**: botones `Día anterior`, `Hoy`, `Día siguiente` y selector de fecha (por ejemplo, `2026-12-21`).
+- **Estados accesibles**: carga (`role="status"`), error con reintento (`role="alert"`) y estado vacío contextual.
+
+### Verificación
+```bash
+cd frontend
+npm run build
+npm test
+```
