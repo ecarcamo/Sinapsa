@@ -1,10 +1,22 @@
 # Infraestructura y Entorno Local (`infra/`)
 
-Este directorio contendrá la configuración reproducible de desarrollo y despliegue bajo el principio de **cero dependencia propietaria (*Zero Vendor Lock-in*)**.
+Este directorio contiene la configuración reproducible de desarrollo local bajo el principio de **cero dependencia propietaria (*Zero Vendor Lock-in*)**.
 
-## Componentes Previstos
+## Primer hito (Demo local de agenda)
 * **`docker-compose.dev.yml`:**
-  * `PostgreSQL 17` con extensiones `pgvector`, `pg_trgm` y `unaccent` listas para búsquedas rápidas y RAG.
-  * `MinIO` (compatible 100% con AWS S3 / Cloudflare R2 para probar carga segura de PDFs y URLs pre-firmadas sin internet ni costos).
-  * `Mailpit` (bandeja SMTP local para probar el inicio de sesión con códigos OTP de pacientes y tutores en desarrollo).
-* **`docker/`:** `Dockerfile` multi-stage para compilar el binario estático de Rust en una imagen mínima (`debian-slim` / `distroless` de ~30 MB de consumo RAM) desplegable por igual en **AWS Free Plan** durante los primeros 6 meses o en **Hetzner Cloud** en producción comercial.
+  * `PostgreSQL 17` (`postgres:17-alpine`) escuchando solo en `127.0.0.1:5432` con zona horaria `America/Guatemala`.
+
+### Comandos locales
+```bash
+docker compose -f infra/docker-compose.dev.yml up -d
+```
+
+Para detener sin borrar los datos:
+```bash
+docker compose -f infra/docker-compose.dev.yml down
+```
+
+## Componentes previstos para hitos posteriores
+* `MinIO` (almacenamiento compatible S3 para documentos clínicos).
+* `Mailpit` (SMTP local para OTP).
+* `docker/` (`Dockerfile` multi-stage para despliegue en AWS / Hetzner).
