@@ -4,27 +4,31 @@ Para que **la secretaria solo atienda lo que de verdad necesita a una persona** 
 
 En **Sinapsa**, diseñamos **dos asistentes estrictamente separados en permisos**, pero construidos sobre el mismo motor limpio dentro del monolito en Rust:
 
-1. **Copiloto Interno del Médico (`ai_assistant`):** Alto privilegio dentro de la sesión autenticada con 2FA del doctor. Ayuda a operar la plataforma por voz/texto, buscar en expedientes antiguos y preparar consultas.
+1. **Kura — Asistente Contextual Interno (`ai_assistant`):** Vive integrado en toda la aplicación (ventana flotante redondeada, abierta por clic — `⌘K` queda reservado para búsquedas) y conoce el contexto de la pantalla actual, **estrictamente acotado por el rol autenticado** (`DoctorCtx`, `ReceptionCtx` o `AdminCtx`). Ayuda por texto o voz a consultar, crear y operar la plataforma siempre con confirmación humana para acciones de escritura.
 2. **Recepcionista Virtual en WhatsApp (`whatsapp_bot`):** Privilegio mínimo y aislado hacia el exterior. Atiende pacientes 24/7 en **el número de WhatsApp de cada centro** para citas, recordatorios, horarios y entrega de recetas autorizadas, y **pasa la conversación a la secretaria** cuando hace falta.
 
 Un tercer uso de IA, **«Graba y transcribe»** (`scribe`), convierte la consulta grabada en el teléfono del doctor en un borrador de la ficha. Su diseño completo está en el [doc 09](./09-ajustes-secretaria-whatsapp-y-graba-transcribe.md#3-graba-y-transcribe-desde-el-teléfono-del-doctor).
 
 ---
 
-## 1. Copiloto Interno del Médico (`modules::ai_assistant`)
+## 1. Kura — Asistente Contextual Interno (`modules::ai_assistant`)
 
-Vive como un panel lateral rápido (accesible con `Ctrl+K` / `Cmd+K` o botón de micrófono/chat) dentro de la interfaz web del doctor. Es para **preguntar y ordenar**; para **documentar la consulta** está «Graba y transcribe».
+Vive como una ventana flotante redondeada accesible por clic desde cualquier pantalla (sin competir con `⌘K`, que queda reservado para búsquedas). Kura conoce el contexto de lo que el usuario está viendo (agenda del día, paciente o expediente abierto) y sirve para **preguntar, crear y ejecutar acciones**; para **documentar la consulta** está «Graba y transcribe».
 
-### ¿Qué puede hacer por el doctor? (Patrón *Tool Calling* con Confirmación Humana)
-El LLM no toca la base de datos libremente: solo puede invocar **herramientas tipadas en Rust** bajo el contexto (`DoctorCtx`) del médico conectado:
+### Separación estricta por rol (*Tool Calling* con Confirmación Humana)
+El LLM no toca la base de datos libremente: solo puede invocar **herramientas tipadas en Rust** permitidas para la sesión autenticada y el `tenant_id` activo:
 
-* **Herramientas de Solo Lectura (Ejecución inmediata):**
+* **En sesión de Médico (`DoctorCtx`) — Herramientas de Solo Lectura (Ejecución inmediata):**
   * `search_patient_records(patient_id, query)` $\rightarrow$ Usa búsqueda híbrida (`tsvector` + `pgvector` RAG) para responder con citas exactas: *"¿Cuándo le subimos la dosis de Losartán a Don Pedro y qué creatinina tenía?"* (mostrando enlace directo a la nota de aquella fecha para que el médico verifique).
   * `get_schedule_summary(date_range)` $\rightarrow$ *"¿Qué pacientes tengo mañana por la tarde y quiénes faltan por confirmar?"*
   * `extract_lab_or_spirometry_pdf(document_id)` $\rightarrow$ Lee con visión multimodal un PDF de laboratorio externo o reporte de espirómetro y pre-llena los valores numéricos en borrador para que el médico solo revise y acepte.
-* **Herramientas de Escritura / Acción (Patrón *Human-in-the-Loop*):**
+* **En sesión de Recepción / Secretaría (`ReceptionCtx`) — Solo herramientas administrativas (cero acceso clínico):**
+  * Buscar huecos disponibles entre varios doctores, proponer citas nuevas o reprogramaciones, redactar respuestas o seleccionar plantillas de WhatsApp, reenviar recetas ya firmadas y resolver dudas de uso. Las herramientas de expediente clínico ni siquiera se registran en su sesión.
+* **En sesión de Admin (`AdminCtx`) — Operación del centro:**
+  * Consultar consumo de WhatsApp/usuarios, buscar eventos en la bitácora de auditoría y apoyar configuración operativa (sin acceso clínico).
+* **Herramientas de Escritura / Acción (Patrón *Human-in-the-Loop*, obligatorio en todos los roles):**
   * `propose_appointment_change(...)`, `draft_prescription(...)`, `queue_whatsapp_reminder(...)`.
-  * **Seguridad crítica:** Cuando el doctor dice *"Muévele la cita a Ana para el viernes a las 11 y avísale por WhatsApp"*, el Copiloto **prepara la acción y muestra una tarjeta de confirmación de 1 clic (`[Confirmar y Enviar]`)**. Así un malentendido del modelo jamás cancela la cita equivocada ni envía una receta errónea sin el visto bueno final del médico.
+  * **Seguridad crítica:** Cuando el doctor dice *"Muévele la cita a Ana para el viernes a las 11 y avísale por WhatsApp"* (o la secretaria pide agendar una cita), Kura **prepara la acción y muestra una tarjeta de confirmación de 1 clic (`[Confirmar]`)**. Así un malentendido del modelo jamás cancela la cita equivocada ni envía una receta errónea sin el visto bueno final de una persona.
 
 ---
 

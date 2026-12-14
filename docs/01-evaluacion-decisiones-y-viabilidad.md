@@ -31,7 +31,7 @@ Tu intuición de usar Rust tiene puntos muy fuertes para tu perfil como futuro i
   1. **Broken Access Control (IDOR):** Olvidar filtrar `WHERE tenant_id = $1` en una consulta y que el Doctor A descargue el expediente de la Clínica B.
   2. **Malware en archivos subidos:** Si alguien sube un archivo `.docx` con macros maliciosas o un PDF con exploit y el médico lo descarga en su PC con Windows, Rust solo habrá transportado esos bytes intactos de forma muy rápida y segura en memoria, pero el médico se infectará igual. Para evitar malware necesitas **validación de *magic bytes***, **almacenamiento aislado sin ejecución**, **conversión/sanitización** y **escaneo antivirus asíncrono (ej. ClamAV)**.
   3. **Prompt Injection en el Chatbot:** Que alguien por WhatsApp engañe al prompt de la IA para extraer horarios privados o información de otro paciente.
-* **Dónde Rust SÍ te ayuda muchísimo en seguridad (si lo diseñas bien):** Su **sistema de tipos estricto**. En Rust podemos diseñar tipos como `AuthenticatedDoctor` o `TenantTx` de modo que **el código ni siquiera compile** si intentas consultar un expediente sin haber verificado antes el `tenant_id`, el `2FA` y haber registrado el evento de auditoría. Eso sí es seguridad por diseño.
+* **Dónde Rust SÍ te ayuda muchísimo en seguridad (si lo diseñas bien):** Su **sistema de tipos estricto**. En Rust podemos diseñar tipos como `AuthenticatedDoctor` o `TenantTx` de modo que **el código ni siquiera compile** si intentas consultar un expediente sin haber verificado antes el `tenant_id`, la sesión activa (OTP/Passkey) y haber registrado el evento de auditoría. Eso sí es seguridad por diseño.
 
 #### ❌ Mito 2: *"Rust hará que buscar expedientes viejos sea rápido"*
 * **La realidad:** Cuando un médico busca un expediente de hace 5 años entre 500,000 registros, el 99% del tiempo ocurre **dentro del motor de base de datos (PostgreSQL)** leyendo índices en disco/RAM, no en el lenguaje de tu API.
@@ -53,7 +53,7 @@ Es completamente normal pensar en Python cuando se escucha "Inteligencia Artific
 2. **Separar `chatbot/` destruye tu Monolito Modular:**
    * Si el doctor le dice al chat: *"Agéndale control a Carlos Méndez en 15 días y mándale su receta por WhatsApp"*, el bot necesita ejecutar lógica de negocio transaccional (`scheduling`, `ehr_core`, `whatsapp_bot`, `audit_logs`).
    * Si el chatbot vive en un servidor Python separado, tendrás **dos despliegues**, **~300 MB extra de RAM**, duplicación de validaciones y permisos, y llamadas de red internas entre Python y Rust.
-3. **Solución limpia:** El chatbot es un **módulo interno de Rust (`modules::ai_assistant`)**. Cuando el LLM decide invocar la herramienta `crear_cita`, Rust ejecuta directamente la función del servicio de dominio en memoria, respetando exactamente los mismos permisos (RBAC + 2FA) del doctor conectado.
+3. **Solución limpia:** El chatbot es un **módulo interno de Rust (`modules::ai_assistant`)**. Cuando el LLM decide invocar la herramienta `crear_cita`, Rust ejecuta directamente la función del servicio de dominio en memoria, respetando exactamente los mismos permisos (RBAC + sesión autenticada) del doctor conectado.
 
 ---
 

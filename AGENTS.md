@@ -6,7 +6,7 @@ SaaS clínico para centros médicos y consultorios independientes de **Guatemala
 1. Agenda, pacientes (con tutores), expediente clínico y documentos para doctores y su equipo.
 2. **Módulos por especialidad** con calculadoras, escalas y gráficas: primero cardiología y neumología.
 3. **Bot de IA en el WhatsApp de cada centro** que confirma, reagenda y responde; **traspasa a la secretaria** (módulo «Bandeja») cuando hace falta.
-4. **Copiloto IA del doctor** dentro de la plataforma y **«Graba y transcribe»** desde su teléfono: la IA llena el borrador de la ficha y el doctor revisa y firma.
+4. **Kura (asistente IA contextual interno)** en toda la app (acotado por rol: médico, secretaria y admin) y **«Graba y transcribe»** desde el teléfono del doctor: la IA llena el borrador de la ficha y el doctor revisa y firma.
 5. La secretaria **no se elimina**: se le quita el trabajo repetitivo y puede atender a varios doctores.
 
 ## Decisiones vigentes
@@ -14,7 +14,7 @@ SaaS clínico para centros médicos y consultorios independientes de **Guatemala
 - Backend: **monolito modular en Rust** (Axum + SQLx + Tokio). La IA y WhatsApp son módulos del monolito, sin servicio en Python ni n8n.
 - Frontend: React + TypeScript + Vite.
 - Datos: PostgreSQL (+ pgvector); archivos en almacenamiento tipo S3.
-- Doctores, secretarias y admins entran con contraseña + 2FA; pacientes con OTP. La secretaria **nunca** ve notas clínicas.
+- Doctores, secretarias y admins entran sin contraseña con **código OTP al correo** (sesión diaria con cierre automático a las 03:00 a. m. hora Guatemala + alerta en dispositivo nuevo + Passkey opcional); pacientes vía WhatsApp (y portal opcional con OTP). La secretaria **nunca** ve notas clínicas.
 - La IA nunca diagnostica ni receta sola; toda acción de escritura la confirma una persona.
 
 ## Reglas de trabajo

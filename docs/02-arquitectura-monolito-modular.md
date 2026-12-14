@@ -23,14 +23,14 @@ Sinapsa/
 │       ├── main.rs                  # Arranque del servidor, pool de BD y registro de rutas
 │       ├── config.rs                # Variables de entorno validadas al inicio
 │       ├── shared/                  # Kernel compartido transversal
-│       │   ├── auth/                # Middleware JWT/Sesión, validación 2FA y OTP
+│       │   ├── auth/                # Middleware de sesión diaria (cierre 03:00 GT), OTP por correo y Passkey opcional
 │       │   ├── tenant/              # Contexto Multi-Tenant (Clínica o Médico Individual)
 │       │   ├── audit/               # Registro inmutable de auditoría legal
 │       │   ├── storage/             # Puerto S3-compatible (AWS S3 / Cloudflare R2 / MinIO)
 │       │   ├── jobs/                # Cola ligera de tareas en Postgres (recordatorios, escaneo)
 │       │   └── error.rs             # Manejo centralizado y seguro de errores HTTP
 │       └── modules/                 # Módulos de Dominio de Negocio
-│           ├── iam/                 # Identidad: doctor, secretaria y admin (Pass+2FA+passkey) y pacientes (OTP)
+│           ├── iam/                 # Identidad sin contraseñas: personal (Email OTP + sesión diaria + Passkey) y pacientes (OTP)
 │           ├── tenants/             # Centros médicos, sedes (con altitud msnm), membresías y roles
 │           ├── patients/            # Pacientes, Tutores/Representantes y permisos de visibilidad
 │           ├── scheduling/          # Agenda médica, bloques horarios, citas y estados
@@ -77,8 +77,8 @@ Sinapsa/
 ```mermaid
 flowchart TB
     subgraph Usuarios["Usuarios y Canales"]
-        Doc["👨‍⚕️ Médico / Especialista<br/>(Web escritorio + teléfono, 2FA/passkey)"]
-        Sec["🧑‍💼 Secretaria / Recepción<br/>(Bandeja web + 2FA)"]
+        Doc["👨‍⚕️ Médico / Especialista<br/>(Web escritorio + teléfono, Email OTP / Passkey)"]
+        Sec["🧑‍💼 Secretaria / Recepción<br/>(Bandeja web, Email OTP / Passkey)"]
         Pat["🧑 Paciente o Tutor Legal<br/>(Portal opcional, post-MVP, OTP)"]
         WAUser["📱 Paciente en WhatsApp<br/>(Recordatorios, Recetas, Dudas)"]
     end
@@ -91,7 +91,7 @@ flowchart TB
         API["Capa HTTP / REST JSON + Middleware Auth & Rate Limit"]
         
         subgraph Modulos["Módulos de Dominio"]
-            IAM["iam & tenants<br/>(2FA, OTP, Sedes)"]
+            IAM["iam & tenants<br/>(OTP, Sesión diaria, Passkey, Sedes)"]
             PATM["patients<br/>(Pacientes y Tutores)"]
             SCH["scheduling<br/>(Agenda multi-doctor)"]
             EHR["ehr_core<br/>(SOAP, CIE-10, Recetas)"]
@@ -197,6 +197,6 @@ flowchart LR
 
 ### Clave de portabilidad
 Para que el paso de **Etapa 1 (AWS)** a **Etapa 2 (Hetzner)** tome menos de una tarde y no requiera reescribir código:
-1. **No usar AWS Cognito** para autenticación $\rightarrow$ La autenticación (Argon2id + TOTP 2FA + passkeys + OTP) vive en tu propio módulo `iam` en Rust.
+1. **No usar AWS Cognito** para autenticación $\rightarrow$ La autenticación sin contraseñas (Email OTP + sesiones diarias con cierre a las 03:00 a. m. GT + Passkeys opcionales + OTP de pacientes) vive en tu propio módulo `iam` en Rust.
 2. **No usar AWS DynamoDB** $\rightarrow$ Todo vive en PostgreSQL estándar.
 3. **No usar colas propietarias acopladas** $\rightarrow$ Para recordatorios de citas y tareas asíncronas en MVP, usar una tabla de trabajos en PostgreSQL con `SELECT ... FOR UPDATE SKIP LOCKED` (patrón probado que soporta miles de jobs por minuto sin instalar Redis ni RabbitMQ).

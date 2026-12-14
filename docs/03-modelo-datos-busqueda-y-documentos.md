@@ -50,10 +50,9 @@ erDiagram
 
     USERS_STAFF {
         uuid id PK
-        string email UK
-        string password_hash "Argon2id"
-        string role "DOCTOR | RECEPTIONIST | CENTER_ADMIN"
-        string totp_secret_enc "2FA obligatorio para todo el personal"
+        string email UK "Acceso sin contraseña vía OTP + Passkey opcional"
+        string full_name
+        string role "DOCTOR | RECEPTIONIST | CENTER_ADMIN (por membresía)"
         string colegiado_activo "COLMEDEGUA, solo doctores"
         boolean is_active
     }
@@ -288,7 +287,7 @@ sequenceDiagram
 
     Note over U,S3: 1. SUBIDA DE DOCUMENTO (Ej. PDF de Laboratorio o Word)
     U->>API: POST /api/documents/upload-intent (nombre, tamaño, paciente_id)
-    API->>API: Verifica JWT + 2FA + Permiso en Tenant + Límite de tamaño
+    API->>API: Verifica Sesión diaria activa + Permiso en Tenant + Límite de tamaño
     API->>S3: Genera Pre-signed PUT URL (válida por 120 seg, ruta aislada en cuarentena)
     API-->>U: Devuelve { upload_url, document_id }
     U->>S3: PUT binario directo por HTTPS (no consume RAM del backend Rust)

@@ -10,7 +10,7 @@ Construir un SaaS médico mientras estudias ingeniería y aprendes Rust exige **
 
 ```mermaid
 flowchart TD
-    F0["🧱 Fase 0 · Sprints 1–2<br/>Cimientos: monolito Rust + Postgres RLS + React + identidad<br/>(doctor, secretaria y admin con 2FA)"]
+    F0["🧱 Fase 0 · Sprints 1–2<br/>Cimientos: monolito Rust + Postgres RLS + React + identidad<br/>(doctor, secretaria y admin sin contraseñas: Email OTP + sesión diaria)"]
     F1["📅 Fase 1 · Sprints 3–6<br/>Centro médico funcional<br/>Pacientes/tutores + agenda multi-doctor + expediente SOAP + receta PDF + documentos"]
     F2["💬 Fase 2 · Sprints 7–8<br/>WhatsApp por centro + Bandeja de la secretaria<br/>Recordatorios, bot con IA y traspaso bot → secretaria"]
     F3["🫀🫁 Fase 3 · Sprints 9–10<br/>Cardiología v1 y Neumología v1"]
@@ -41,7 +41,7 @@ flowchart TD
 | E08 | Cardiología v1 | `specialties::cardiology` | 3 | MVP |
 | E09 | Neumología v1 | `specialties::pulmonology` | 3 | MVP |
 | E10 | «Graba y transcribe» | `scribe` | 4 | MVP |
-| E11 | Copiloto IA del doctor | `ai_assistant` | 4 | MVP |
+| E11 | Kura (asistente IA contextual) | `ai_assistant` | 4 | MVP |
 | E12 | Formularios de aseguradoras | `insurance_forms` | 5 | Nice to have |
 | E13 | Cobros y facturación FEL | `billing_gt` | 5 | Post-MVP |
 | E14 | Portal del paciente y tutor | `patient-portal` | 5 | Post-MVP |
@@ -49,7 +49,7 @@ flowchart TD
 
 ### E01 — Fundaciones, multi-tenancy e identidad
 - Tenant en modo consultorio independiente o centro médico, con sedes (altitud y enlace Waze).
-- Roles **doctor, secretaria y admin del centro**, todos con contraseña (Argon2id) + 2FA (TOTP) + códigos de recuperación; passkeys para entrar rápido desde el teléfono.
+- Roles **doctor, secretaria y admin del centro** (multi-organización: un usuario puede pertenecer a varias clínicas), con acceso sin contraseñas mediante **código OTP al correo** (5 min, máx. 3 intentos, hash HMAC-SHA256), **sesión diaria con cierre automático a las 03:00 a. m. hora Guatemala** (revocable desde servidor), alerta por correo en dispositivo nuevo y **Passkey** opcional para entrar en un toque.
 - La secretaria se asigna a los doctores que atiende y **no lee notas clínicas** (permiso por rol + RLS).
 - Aislamiento por `tenant_id` con Row-Level Security y bitácora `audit_logs` de solo inserción.
 
@@ -97,9 +97,9 @@ flowchart TD
 - Borrado del audio al firmar. **Prueba en iPhone real en el primer sprint de la épica.**
 - v2 (post-MVP): extracción a los campos de cardiología y neumología.
 
-### E11 — Copiloto IA del doctor
-- Panel lateral con búsqueda en expedientes viejos (`pgvector`) y preguntas sobre la agenda.
-- Acciones de escritura siempre con tarjeta de confirmación; extracción de PDFs de laboratorio a borrador.
+### E11 — Kura (Asistente contextual interno)
+- Ventana flotante redondeada accesible por clic en toda la app (`⌘K` queda para búsquedas), consciente de la pantalla actual y estrictamente acotada por rol (médico: búsqueda `pgvector` en expedientes, agenda y extracción de PDFs; recepción: huecos multi-doctor, citas y WhatsApp sin datos clínicos; admin: operación y auditoría).
+- Acciones de escritura siempre con tarjeta de confirmación de 1 clic (*Human-in-the-Loop*).
 
 ### E12 — Formularios de aseguradoras *(nice to have)*
 - **Plantillas por aseguradora** (El Roble, G&T, PALIG, Aseguradora General, Universales): el PDF oficial de cada una con un mapa de qué dato de Sinapsa va en qué campo (nombre, CIE-10, fecha de inicio de síntomas, evolución, estudios, colegiado).
@@ -127,7 +127,7 @@ Sprints de **2 semanas**, de lunes a viernes. Se pausan en **vacaciones de fin d
 | :--- | :--- | :--- | :--- |
 | S01 | 7-dic → 18-dic-2026 | E01, E02, E03 | Agenda de lectura y detalle (ST-006–007). Demo visual de reserva, reprogramación, llegada y pacientes (ST-008–010). |
 | — | 21-dic → 1-ene | — | Pausa |
-| S02 | 4-ene → 15-ene-2027 | E01 | Tenants, roles (doctor/secretaria/admin), login + 2FA, RLS, `audit_logs` |
+| S02 | 4-ene → 15-ene-2027 | E01 | Tenants (multi-organización), roles (doctor/secretaria/admin), login sin contraseña (Email OTP + cierre diario 03:00 GT), RLS, `audit_logs` |
 | S03 | 18-ene → 29-ene | E02 | Pacientes, tutores, buscador, consentimientos |
 | S04 | 1-feb → 12-feb | E03 | Agenda: horarios, citas, vista multi-doctor de la secretaria |
 | S05 | 15-feb → 26-feb | E04 | Consulta SOAP, CIE-10, firma con sello, receta PDF |

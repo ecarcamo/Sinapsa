@@ -22,9 +22,9 @@
 
 | Rol | Ve | No ve | Acceso |
 | :--- | :--- | :--- | :--- |
-| **Doctor** | Todo lo de sus pacientes, incluido el expediente clínico | Expedientes de otros doctores (salvo que se compartan) | Contraseña + 2FA |
-| **Secretaria / recepción** | Agenda de los doctores que atiende, datos de contacto y demográficos, bandeja de WhatsApp, cobros | **Notas clínicas, diagnósticos, resultados** | Contraseña + 2FA |
-| **Admin del centro** | Configuración, usuarios, facturación del plan | Expedientes clínicos | Contraseña + 2FA |
+| **Doctor** | Todo lo de sus pacientes, incluido el expediente clínico | Expedientes de otros doctores (salvo que se compartan) | Email OTP (sesión diaria) / Passkey |
+| **Secretaria / recepción** | Agenda de los doctores que atiende, datos de contacto y demográficos, bandeja de WhatsApp, cobros | **Notas clínicas, diagnósticos, resultados** | Email OTP (sesión diaria) / Passkey |
+| **Admin del centro** | Configuración, usuarios, facturación del plan | Expedientes clínicos | Email OTP (sesión diaria) / Passkey |
 | **Paciente / tutor** | Su propia información vía WhatsApp (y el portal, opcional) | Todo lo demás | OTP |
 
 La secretaria **no** debe poder leer el expediente: se aplica en el backend (permiso por rol + Row-Level Security), no solo ocultándolo en la UI.
@@ -104,7 +104,7 @@ El doctor se mueve, examina, y muchas veces usa una computadora que no es suya. 
 
 ### 3.2 Flujo
 
-1. El doctor abre Sinapsa en su teléfono (web instalable, PWA). Entra **una vez** con contraseña + 2FA y registra una **passkey** (Face ID / huella); desde ahí entra en un toque, sin teclear.
+1. El doctor abre Sinapsa en su teléfono (web instalable, PWA). Entra con **código OTP al correo** (sesión diaria hasta las 03:00 a. m. GT) y opcionalmente vincula una **passkey** (Face ID / huella) para entrar en un toque sin abrir su correo.
 2. Ve **su agenda de hoy** y toca la cita: así la grabación queda pegada al paciente correcto. Si el paciente llegó sin cita, crea una consulta rápida.
 3. Antes de grabar, la app recuerda pedir el **consentimiento verbal del paciente** y lo registra (quién, cuándo).
 4. Botón grande **● Grabar / ⏸ Pausar / ■ Terminar**. Pausar sirve para lo que no debe quedar ni en el audio.
