@@ -1,7 +1,7 @@
 ID,Nombre,Módulos,Fase,Prioridad,Estado,Detalle
-E01,"Fundaciones, multi-tenancy e identidad",iam; tenants; shared,0,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
-E02,"Pacientes, tutores y consentimientos",patients,1,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
-E03,Agenda multi-doctor,scheduling,1,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
+E01,"Fundaciones, multi-tenancy e identidad",iam; tenants; shared,0,MVP,En curso,docs/07-roadmap-mvp-y-epicas.md
+E02,"Pacientes, tutores y consentimientos",patients,1,MVP,En curso,docs/07-roadmap-mvp-y-epicas.md
+E03,Agenda multi-doctor,scheduling,1,MVP,En curso,docs/07-roadmap-mvp-y-epicas.md
 E04,Expediente base y recetario,ehr_core,1,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
 E05,Bóveda de documentos,documents,1,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md
 E06,WhatsApp por centro y bot,whatsapp_bot,2,MVP,Sin empezar,docs/07-roadmap-mvp-y-epicas.md

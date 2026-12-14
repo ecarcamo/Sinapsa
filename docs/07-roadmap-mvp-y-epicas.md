@@ -125,7 +125,7 @@ Sprints de **2 semanas**, de lunes a viernes. Se pausan en **vacaciones de fin d
 
 | Sprint | Fechas | Épicas | Objetivo del sprint |
 | :--- | :--- | :--- | :--- |
-| S01 | 7-dic → 18-dic-2026 | E01 | *Walking skeleton*: Docker (Postgres + MinIO), Axum con una ruta protegida, React con una pantalla, CI |
+| S01 | 7-dic → 18-dic-2026 | E01, E02, E03 | Agenda de lectura y detalle (ST-006–007). Demo visual de reserva, reprogramación, llegada y pacientes (ST-008–010). |
 | — | 21-dic → 1-ene | — | Pausa |
 | S02 | 4-ene → 15-ene-2027 | E01 | Tenants, roles (doctor/secretaria/admin), login + 2FA, RLS, `audit_logs` |
 | S03 | 18-ene → 29-ene | E02 | Pacientes, tutores, buscador, consentimientos |
@@ -152,4 +152,17 @@ Sprints de **2 semanas**, de lunes a viernes. Se pausan en **vacaciones de fin d
 ## 4. Antes de escribir código
 
 1. **Valida con un cardiólogo, un neumólogo y una secretaria** (20 min cada uno): fichas del doc 05, Bandeja del doc 09, y **qué aseguradoras usan más sus pacientes** (define el orden de E12).
-2. **S01 es el walking skeleton:** la tubería de punta a punta sobre la que va cada historia de usuario.
+2. **Primer corte aprobado de S01 (13-dic-2026).** Recepción consulta en React las citas de dos doctores de un centro ficticio. Axum lee los datos de PostgreSQL. Se comprobarán el día en hora de Guatemala, el filtro por doctor y un día vacío. El alcance es una demo local de lectura. La reserva y reprogramación de citas quedan para una decisión posterior.
+
+## 5. Próxima iteración visual de recepción
+
+Bloque visual aprobado para S01. El encabezado de Agenda usa el centro activo, un saludo con el nombre del perfil, una sola fecha y pestañas por profesional. El menú permanece centrado a la izquierda y el perfil tiene su propio botón inferior.
+
+| Orden | Entrega | Qué probar con recepción |
+| --- | --- | --- |
+| ST-007 | Detalle administrativo de cita | Abrir una cita, comprobar quién viene y a qué hora, y volver al mismo lugar. |
+| ST-008 | Nueva cita | Reservar a un paciente ficticio. Intentar reservar al mismo doctor en un horario ocupado y corregirlo sin rellenar todo de nuevo. |
+| ST-009 | Reprogramar y marcar llegada | Mover la cita de día y marcar al paciente «En sala». Revisar qué entiende recepción al ver el cambio. |
+| ST-010 | Pacientes | Buscar un paciente, consultar sus próximas citas y volver a la agenda del doctor. |
+
+ST-007 usa los datos de la cita ya cargada. ST-008 a ST-010 comparten un prototipo local separado, con pacientes y citas ficticios en memoria que se reinician al recargar. Esto permite evaluar juntas las tres interacciones antes de decidir persistencia, permisos y escrituras en PostgreSQL. La revisión de código se solicita tras la aprobación visual.

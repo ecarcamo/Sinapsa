@@ -19,6 +19,7 @@ SaaS clínico para centros médicos y consultorios independientes de **Guatemala
 
 ## Reglas de trabajo
 - Identificadores del código en **inglés**; texto de la interfaz en **español**.
+- «Sinapsa» es el nombre provisional interno. En las pantallas de trabajo, usa el nombre del centro activo cuando haga falta identificar la clínica, también en instalaciones dedicadas.
 - Código limpio y mínimo: lo justo para la historia de usuario en curso.
 
 ## Planificación

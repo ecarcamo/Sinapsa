@@ -1,5 +1,5 @@
 ID,Inicio,Fin,Épicas,Objetivo,Estado
-S01,2026-12-07,2026-12-18,E01,"Walking skeleton: Docker, Axum con una ruta protegida, React con una pantalla, CI",Planeado
+S01,2026-12-07,2026-12-18,E01; E02; E03,"Agenda local de lectura y detalle de cita. Demo visual de reserva, reprogramación, llegada y directorio con datos ficticios en memoria.",En curso
 S02,2027-01-04,2027-01-15,E01,"Tenants, roles doctor/secretaria/admin, login + 2FA, RLS, audit_logs",Planeado
 S03,2027-01-18,2027-01-29,E02,"Pacientes, tutores, buscador, consentimientos",Planeado
 S04,2027-02-01,2027-02-12,E03,"Agenda: horarios, citas, vista multi-doctor de la secretaria",Planeado
