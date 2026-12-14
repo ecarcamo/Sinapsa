@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitácora de auditoría legal — Clínica Médica La Reforma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra lateral izquierda (sin Expediente por privacidad del Admin) -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10" aria-hidden="true"></div>
+
+      <nav aria-label="Secciones de la clínica" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../agenda/AgendaDelDia.html" aria-label="Agenda" title="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+        <a href="../pacientes/Pacientes.html" aria-label="Pacientes" title="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+        <a href="../mensajes/Mensajes.html" aria-label="Bandeja de WhatsApp" title="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+        <a href="../administracion/Administracion.html" aria-label="Administración de la organización" aria-current="page" title="Administración (Solo Admin)" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">admin_panel_settings</span>
+        </a>
+      </nav>
+
+      <div class="relative">
+        <button id="profile-trigger" type="button" aria-label="Perfil Lic. Estrada" aria-expanded="false" aria-haspopup="dialog" class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center hover:bg-surface-neutral">
+          <span data-design-text-token="label-md">RE</span>
+        </button>
+        <div id="profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute left-12 bottom-0 w-60 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-20 flex flex-col gap-gutter-sm">
+          <div class="pb-gutter-sm border-b border-outline-subtle">
+            <p class="font-title text-title-md text-on-surface">Lic. Rodrigo Estrada</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Administrador de organización</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-lg">
+
+      <header class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+            <span class="font-title text-title-md text-on-surface">Clínica Médica La Reforma</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted">Zona 10</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Solo Administradores</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-md text-on-surface-muted">Lic. Estrada · Admin</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Bitácora de auditoría legal</h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Trazabilidad de accesos, firmas y cambios de permisos sin exponer contenido clínico.</p>
+          </div>
+          <button id="export-csv-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-md hover:bg-surface-hover whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+            <span>Exportar CSV</span>
+          </button>
+        </div>
+
+        <nav aria-label="Secciones de administración" class="flex flex-wrap items-center gap-gutter-xs border-b border-outline-subtle pb-gutter-sm">
+          <a href="../administracion/Administracion.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md">Usuarios y roles</a>
+          <a href="../admin-sedes/AdminSedes.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md">Sedes</a>
+          <a href="../admin-horarios/AdminHorarios.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md">Horarios y recepción</a>
+          <a href="../admin-whatsapp/AdminWhatsApp.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md">WhatsApp del centro</a>
+          <a href="./AdminAuditoria.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">Auditoría</a>
+        </nav>
+      </header>
+
+      <!-- Aviso discreto Decreto 90-97 -->
+      <div class="px-gutter-md py-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">verified_user</span>
+          <span class="font-body text-body-sm text-on-surface">Registro inmutable de solo inserción para respaldo médico-legal (Decreto 90-97).</span>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-muted">Solo lectura</span>
+      </div>
+
+      <div id="csv-toast" hidden class="px-gutter-md py-gutter-sm rounded-lg bg-status-confirmed text-on-status-confirmed font-label text-label-sm">
+        Archivo CSV de auditoría preparado con los filtros actuales.
+      </div>
+
+      <!-- Barra de filtros -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+        <input id="audit-search" type="search" aria-label="Buscar en bitácora" placeholder="Buscar actor, referencia o IP…" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+        <select id="audit-range" aria-label="Rango de fechas" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+          <option selected>Últimos 7 días</option>
+          <option>Hoy (14 dic 2026)</option>
+          <option>Últimos 30 días</option>
+        </select>
+        <select id="audit-actor" aria-label="Filtrar por actor" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+          <option value="all" selected>Actor: Todos</option>
+          <option value="Médico">Médicos</option>
+          <option value="Recepción">Recepción</option>
+          <option value="Admin">Admin</option>
+          <option value="Asistente IA">Asistente IA</option>
+        </select>
+        <select id="audit-action" aria-label="Filtrar por tipo de acción" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+          <option value="all" selected>Acción: Todas</option>
+          <option value="Inicio de sesión">Inicio de sesión</option>
+          <option value="Consulta de expediente">Consulta de expediente</option>
+          <option value="Firma SHA-256">Firma SHA-256</option>
+          <option value="Adenda">Adenda</option>
+          <option value="Descarga de documento">Descarga de documento</option>
+          <option value="Envío de receta WhatsApp">Envío de receta WhatsApp</option>
+          <option value="Cambio de permisos">Cambio de permisos</option>
+        </select>
+      </div>
+
+      <!-- Tabla de auditoría (solo lectura, tabular-nums) -->
+      <div class="rounded-xl border border-outline-subtle bg-surface overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-subtle bg-surface-hover font-label text-label-sm text-on-surface-muted">
+              <th class="py-gutter-sm px-gutter-md">Fecha y hora (GT)</th>
+              <th class="py-gutter-sm px-gutter-md">Actor y rol</th>
+              <th class="py-gutter-sm px-gutter-md">Acción</th>
+              <th class="py-gutter-sm px-gutter-md">Referencia</th>
+              <th class="py-gutter-sm px-gutter-md">Dispositivo / IP</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody" class="font-body text-body-sm text-on-surface tabular-nums divide-y divide-outline-subtle">
+            <tr class="audit-row" data-actor="Médico" data-action="Firma SHA-256">
+              <td class="py-gutter-sm px-gutter-md">14 dic 2026 · 10:48:12</td>
+              <td class="py-gutter-sm px-gutter-md">Dr. Carlos Rodas · Médico</td>
+              <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Firma SHA-256</span></td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">CONS-2026-8491 · Sello 7b2c…e914</td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">macOS Safari · 190.148.22.14</td>
+            </tr>
+            <tr class="audit-row" data-actor="Médico" data-action="Envío de receta WhatsApp">
+              <td class="py-gutter-sm px-gutter-md">14 dic 2026 · 10:49:03</td>
+              <td class="py-gutter-sm px-gutter-md">Dr. Carlos Rodas · Médico</td>
+              <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface font-label text-label-sm">Envío de receta WhatsApp</span></td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">RX-2026-1842 · PDF firmado</td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">macOS Safari · 190.148.22.14</td>
+            </tr>
+            <tr class="audit-row" data-actor="Médico" data-action="Adenda">
+              <td class="py-gutter-sm px-gutter-md">14 dic 2026 · 09:32:45</td>
+              <td class="py-gutter-sm px-gutter-md">Dra. Valeria Montes · Médico</td>
+              <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">Adenda</span></td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">CONS-2026-8410 · Fe de erratas</td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">iPadOS · 190.148.22.18</td>
+            </tr>
+            <tr class="audit-row" data-actor="Médico" data-action="Descarga de documento">
+              <td class="py-gutter-sm px-gutter-md">14 dic 2026 · 09:15:19</td>
+              <td class="py-gutter-sm px-gutter-md">Dra. Valeria Montes · Médico</td>
+              <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface font-label text-label-sm">Descarga de documento</span></td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">DOC-5519 · SHA-256 verificado</td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">iPadOS · 190.148.22.18</td>
+            </tr>
+            <tr class="audit-row" data-actor="Admin" data-action="Cambio de permisos">
+              <td class="py-gutter-sm px-gutter-md">13 dic 2026 · 17:40:08</td>
+              <td class="py-gutter-sm px-gutter-md">Lic. Rodrigo Estrada · Admin</td>
+              <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Cambio de permisos</span></td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">ROL-ADMIN · Privacidad clínica</td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Windows Chrome · 190.148.22.10</td>
+            </tr>
+            <tr class="audit-row" data-actor="Médico" data-action="Consulta de expediente">
+              <td class="py-gutter-sm px-gutter-md">13 dic 2026 · 16:12:51</td>
+              <td class="py-gutter-sm px-gutter-md">Dr. Alejandro Rodas · Médico</td>
+              <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface font-label text-label-sm">Consulta de expediente</span></td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">EXP-2041 · Lectura autorizada</td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">macOS Safari · 190.148.22.14</td>
+            </tr>
+            <tr class="audit-row" data-actor="Recepción" data-action="Inicio de sesión">
+              <td class="py-gutter-sm px-gutter-md">13 dic 2026 · 07:28:11</td>
+              <td class="py-gutter-sm px-gutter-md">Ana Rodríguez · Recepción</td>
+              <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface font-label text-label-sm">Inicio de sesión</span></td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">OTP Correo · Sesión hasta 03:00</td>
+              <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Windows Edge · 190.148.22.11</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const search = document.getElementById('audit-search');
+      const actor = document.getElementById('audit-actor');
+      const action = document.getElementById('audit-action');
+      const rows = Array.from(document.querySelectorAll('.audit-row'));
+
+      function filterRows() {
+        const q = (search.value || '').toLowerCase();
+        const act = actor.value;
+        const acc = action.value;
+        rows.forEach((r) => {
+          const okQ = !q || r.textContent.toLowerCase().includes(q);
+          const okAct = act === 'all' || r.dataset.actor === act;
+          const okAcc = acc === 'all' || r.dataset.action === acc;
+          r.hidden = !(okQ && okAct && okAcc);
+        });
+      }
+
+      search.addEventListener('input', filterRows);
+      actor.addEventListener('change', filterRows);
+      action.addEventListener('change', filterRows);
+
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        document.getElementById('csv-toast').hidden = false;
+      });
+
+      const pBtn = document.getElementById('profile-trigger');
+      const pPop = document.getElementById('profile-popover');
+      pBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pPop.hidden = !pPop.hidden;
+        pBtn.setAttribute('aria-expanded', String(!pPop.hidden));
+      });
+      document.addEventListener('click', (e) => {
+        if (!pPop.hidden && !pPop.contains(e.target) && e.target !== pBtn) {
+          pPop.hidden = true;
+          pBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

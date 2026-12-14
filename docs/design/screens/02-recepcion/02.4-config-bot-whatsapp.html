@@ -1,0 +1,623 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración Asistente IA — Clínica Médica La Reforma · Zona 10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navegación lateral izquierda: idéntica al shell, WhatsApp activo -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10" aria-hidden="true"></div>
+
+      <nav aria-label="Secciones de la clínica" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../agenda/AgendaDelDia.html" aria-label="Agenda" title="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+
+        <a href="../pacientes/Pacientes.html" aria-label="Pacientes" title="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+
+        <a href="../mensajes/Mensajes.html" aria-label="Bandeja de WhatsApp" aria-current="page" title="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+
+        <a href="../expediente/Expediente.html" aria-label="Expediente" title="Expediente" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">folder_open</span>
+        </a>
+      </nav>
+
+      <div class="relative">
+        <button id="profile-trigger" type="button" aria-label="Perfil de usuario" aria-expanded="false" aria-haspopup="dialog" class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-md">AR</span>
+        </button>
+
+        <div id="profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute left-12 bottom-0 w-60 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-20 flex flex-col gap-gutter-sm">
+          <div class="pb-gutter-sm border-b border-outline-subtle">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ana Rodríguez</p>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Recepción · Turno matutino</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-xl">
+
+      <!-- Encabezado white-label + contextual -->
+      <header class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="relative">
+            <button id="org-switcher-btn" type="button" aria-expanded="false" aria-haspopup="dialog" class="inline-flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs -ml-gutter-xs rounded-lg hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0" aria-hidden="true">
+                <span id="org-initials" data-design-text-token="label-md">LR</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span id="org-name-label" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Clínica Médica La Reforma</span>
+                <span id="org-branch-label" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap" data-design-text-token="label-sm">Zona 10</span>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">expand_more</span>
+            </button>
+
+            <div id="org-switcher-popover" hidden role="dialog" aria-label="Cambiar de organización o clínica" class="absolute left-0 mt-gutter-xs w-96 p-gutter-md rounded-xl bg-surface border border-outline-subtle z-30 flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Organización activa</span>
+                <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+                    <div class="min-w-0">
+                      <p class="font-title text-title-md text-on-surface truncate">Clínica Médica La Reforma</p>
+                      <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 10 · Recepción</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-label="Activa" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 500;">check</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Otras organizaciones</span>
+                <button type="button" data-org-switch="Consultorio Privado Dra. Montes|Zona 14|DM" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">DM</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Consultorio Privado Dra. Montes</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 14 · Propietaria / Médico</p>
+                  </div>
+                </button>
+                <button type="button" data-org-switch="Centro Médico Vista Hermosa|Zona 15|VH" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">VH</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Centro Médico Vista Hermosa</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 15 · Médico invitado</p>
+                  </div>
+                </button>
+              </div>
+              <div id="org-pending-invitations" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Invitaciones pendientes</span>
+                <div id="invite-san-lucas" class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+                  <div>
+                    <p class="font-body text-body-md text-on-surface">Clínica San Lucas · Antigua</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Invitación como Médico · Cardiología</p>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" data-invite-action="accept" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Aceptar</button>
+                    <button type="button" data-invite-action="reject" class="px-gutter-sm py-gutter-xs rounded bg-surface text-on-surface-muted font-label text-label-sm border border-outline-subtle hover:bg-surface-neutral">Rechazar</button>
+                  </div>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted pt-gutter-xs border-t border-outline-subtle">
+                Al cambiar de organización se actualizan agenda, pacientes y permisos de esa clínica.
+              </p>
+            </div>
+          </div>
+
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Ana Rodríguez · Recepción</span>
+        </div>
+
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="../mensajes/Mensajes.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary w-fit" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">arrow_back</span>
+              <span>Volver a Bandeja de WhatsApp</span>
+            </a>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Asistente IA de la clínica
+            </h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Configura herramientas de agenda, base de conocimiento y límites estrictos (guardrails) editable por doctores o recepción.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span id="save-feedback" hidden class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Cambios guardados</span>
+            <a href="../admin-whatsapp/AdminWhatsApp.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-md hover:bg-surface-hover transition-colors duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">hub</span>
+              <span data-design-text-token="label-md">WhatsApp del centro</span>
+            </a>
+            <button id="save-ai-config-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">save</span>
+              <span data-design-text-token="label-lg">Guardar configuración</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Cuerpo principal: 2 columnas balanceadas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Columna izquierda: Identidad + Herramientas conectadas -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-xl">
+
+          <!-- 1. Identidad y permisos -->
+          <section aria-labelledby="sec-identity" class="p-gutter-lg rounded-xl bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 id="sec-identity" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Identidad y tono</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm" data-design-text-token="label-sm">Activo en WhatsApp</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="ai-name" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Nombre del asistente</label>
+                <input id="ai-name" type="text" value="Sofía · Asistente Virtual" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="ai-tone" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Tono de comunicación</label>
+                <select id="ai-tone" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option selected>Cálido y profesional (Guatemala)</option>
+                  <option>Directo y ejecutivo</option>
+                  <option>Cercano y empático</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ai-welcome" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Saludo inicial automático</label>
+              <input id="ai-welcome" type="text" value="Hola, soy Sofía de Clínica Médica La Reforma · Zona 10. ¿En qué puedo ayudarte hoy?" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-subtle">
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Permiso de edición:</span>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Doctores y Recepción</span>
+            </div>
+          </section>
+
+          <!-- 2. Herramientas conectadas (capacidades del agente) -->
+          <section aria-labelledby="sec-tools" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="sec-tools" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Herramientas del agente</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Define qué acciones puede ejecutar el asistente directamente sobre la agenda de la clínica.</p>
+            </div>
+
+            <div class="flex flex-col divide-y divide-outline-subtle border border-outline-subtle rounded-xl bg-surface">
+              <!-- Tool 1 -->
+              <label class="p-gutter-md flex items-start justify-between gap-gutter-md cursor-pointer hover:bg-surface-hover">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">calendar_month</span>
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Consultar calendario del doctor</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Lee horarios disponibles en tiempo real por especialidad y médico sin exponer nombres de otros pacientes.</p>
+                </div>
+                <input type="checkbox" checked class="mt-1 rounded border-outline-strong text-primary focus:ring-primary">
+              </label>
+
+              <!-- Tool 2 -->
+              <label class="p-gutter-md flex items-start justify-between gap-gutter-md cursor-pointer hover:bg-surface-hover">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">event_available</span>
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Agendar nuevas citas automáticamente</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Registra la cita en la Agenda como Confirmada cuando el paciente elige horario y brinda nombre y teléfono.</p>
+                </div>
+                <input type="checkbox" checked class="mt-1 rounded border-outline-strong text-primary focus:ring-primary">
+              </label>
+
+              <!-- Tool 3 -->
+              <label class="p-gutter-md flex items-start justify-between gap-gutter-md cursor-pointer hover:bg-surface-hover">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">notifications_active</span>
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recordatorios y reprogramación (&gt;24h)</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Envía recordatorio 24h antes y permite mover citas futuras. Cambios del mismo día se transfieren a recepción.</p>
+                </div>
+                <input type="checkbox" checked class="mt-1 rounded border-outline-strong text-primary focus:ring-primary">
+              </label>
+
+              <!-- Tool 4: Consultar recetas médicas -->
+              <label class="p-gutter-md flex items-start justify-between gap-gutter-md cursor-pointer hover:bg-surface-hover">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">prescriptions</span>
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Consultar recetas médicas vigentes</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Permite al paciente consultar sus recetas guardadas e indicaciones de toma por WhatsApp previa verificación con DPI.</p>
+                </div>
+                <input type="checkbox" checked class="mt-1 rounded border-outline-strong text-primary focus:ring-primary">
+              </label>
+
+              <!-- Tool 5 (Bloqueada por seguridad) -->
+              <label class="p-gutter-md flex items-start justify-between gap-gutter-md cursor-pointer bg-surface-neutral/40">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">lock</span>
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Acceso a notas y diagnósticos clínicos</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm" data-design-text-token="label-sm">Restringido</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Desactivado por privacidad médica: la IA nunca lee evolución clínica, diagnósticos ni resultados.</p>
+                </div>
+                <input type="checkbox" class="mt-1 rounded border-outline-strong text-primary focus:ring-primary">
+              </label>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Columna derecha: Base de conocimiento + Guardrails (qué NO decir) -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-xl">
+
+          <!-- 3. Base de conocimiento de la clínica -->
+          <section aria-labelledby="sec-knowledge" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="sec-knowledge" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Base de conocimiento</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Información oficial que el asistente consulta para responder preguntas.</p>
+              </div>
+              <button id="add-kb-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-on-surface border border-outline-subtle font-label text-label-md hover:bg-surface-hover whitespace-nowrap">
+                <span data-design-text-token="label-md">+ Agregar bloque</span>
+              </button>
+            </div>
+
+            <div id="kb-list" class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Horarios, dirección y parqueo</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm" data-design-text-token="label-sm">Activo</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Lunes a viernes 07:30–18:00, sábados 08:00–13:00. 6a Av. 12-40 Zona 10, nivel 4. Parqueo tarifado en sótano.</p>
+              </div>
+
+              <div class="p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Especialidades y tarifas de consulta</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm" data-design-text-token="label-sm">Activo</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Cardiología (Dra. Montes): Q450 · Neumología (Dr. Rodas): Q450 · Medicina Interna: Q350. Incluye seguimiento por 8 días.</p>
+              </div>
+
+              <div class="p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Preparación para estudios clínicos</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm" data-design-text-token="label-sm">Activo</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Espirometría: evitar broncodilatadores 6h antes si el médico lo indicó. Ecocardiograma: no requiere ayuno.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Guardrails: Qué NO decir ni hacer -->
+          <section aria-labelledby="sec-guardrails" class="p-gutter-lg rounded-xl border border-outline-strong bg-surface flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-on-status-pending" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">shield</span>
+                  <h2 id="sec-guardrails" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Guardrails (qué NO decir ni hacer)</h2>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Límites estrictos que el asistente nunca puede cruzar. Si el paciente insiste, transfiere a recepción.</p>
+              </div>
+            </div>
+
+            <ul id="guardrails-list" class="flex flex-col gap-gutter-sm">
+              <li class="p-gutter-sm rounded-md bg-status-pending/60 flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nunca dar diagnósticos médicos, interpretar síntomas ni recetar o ajustar medicamentos.</span>
+                <button type="button" class="remove-guardrail text-on-surface-muted hover:text-error shrink-0" aria-label="Eliminar regla">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+                </button>
+              </li>
+              <li class="p-gutter-sm rounded-md bg-status-pending/60 flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nunca compartir notas clínicas, diagnósticos ni resultados de laboratorio por WhatsApp (solo recetas autorizadas si la herramienta está activa).</span>
+                <button type="button" class="remove-guardrail text-on-surface-muted hover:text-error shrink-0" aria-label="Eliminar regla">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+                </button>
+              </li>
+              <li class="p-gutter-sm rounded-md bg-status-pending/60 flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nunca inventar tarifas, coberturas de seguro médico ni prometer descuentos.</span>
+                <button type="button" class="remove-guardrail text-on-surface-muted hover:text-error shrink-0" aria-label="Eliminar regla">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+                </button>
+              </li>
+              <li class="p-gutter-sm rounded-md bg-status-pending/60 flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Si menciona dolor torácico o dificultad respiratoria aguda, indicar acudir a emergencias de inmediato y alertar a recepción.</span>
+                <button type="button" class="remove-guardrail text-on-surface-muted hover:text-error shrink-0" aria-label="Eliminar regla">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+                </button>
+              </li>
+            </ul>
+
+            <form id="add-guardrail-form" class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <input id="new-guardrail-input" type="text" placeholder="Agregar nuevo límite (ej. Nunca confirmar cirugías…)" class="flex-1 rounded border-outline-subtle bg-surface font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-primary">
+              <button type="submit" class="px-gutter-sm py-gutter-sm rounded bg-surface-neutral text-on-surface border border-outline-subtle font-label text-label-md hover:bg-surface-hover whitespace-nowrap">
+                <span data-design-text-token="label-md">Agregar límite</span>
+              </button>
+            </form>
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal centrado: Agregar bloque a la base de conocimiento -->
+  <div id="kb-modal" hidden role="dialog" aria-modal="true" aria-labelledby="kb-modal-title" class="hidden fixed inset-0 z-30 flex items-center justify-center p-gutter-lg bg-on-surface/15 backdrop-blur-sm">
+    <form id="kb-form" class="w-full max-w-lg bg-surface rounded-xl border border-outline-subtle p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h2 id="kb-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Agregar bloque de conocimiento</h2>
+        <button id="close-kb-btn" type="button" aria-label="Cerrar" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-neutral">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="kb-title" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Tema o título</label>
+          <input id="kb-title" type="text" required placeholder="Ej. Seguros médicos aceptados" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="kb-content" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Información oficial para el asistente</label>
+          <textarea id="kb-content" rows="3" required placeholder="Describe horarios, requisitos, precios o indicaciones exactas…" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary"></textarea>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-subtle">
+        <button id="cancel-kb-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-lg border border-outline-subtle">Cancelar</button>
+        <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Agregar bloque</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      // Guardar configuración
+      document.getElementById('save-ai-config-btn').addEventListener('click', function () {
+        const feedback = document.getElementById('save-feedback');
+        feedback.hidden = false;
+        setTimeout(function () { feedback.hidden = true; }, 2500);
+      });
+
+      // Agregar guardrail
+      document.getElementById('add-guardrail-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('new-guardrail-input');
+        const text = input.value.trim();
+        if (!text) return;
+        const li = document.createElement('li');
+        li.className = 'p-gutter-sm rounded-md bg-status-pending/60 flex items-center justify-between gap-gutter-sm';
+        li.innerHTML =
+          '<span class="font-body text-body-sm text-on-surface"></span>' +
+          '<button type="button" class="remove-guardrail text-on-surface-muted hover:text-error shrink-0" aria-label="Eliminar regla">' +
+          '<span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: \'FILL\' 0, \'wght\' 300;">close</span></button>';
+        li.querySelector('span').textContent = text;
+        li.querySelector('.remove-guardrail').addEventListener('click', function () { li.remove(); });
+        document.getElementById('guardrails-list').appendChild(li);
+        input.value = '';
+      });
+
+      document.querySelectorAll('.remove-guardrail').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.closest('li').remove();
+        });
+      });
+
+      // Modal base de conocimiento
+      const kbModal = document.getElementById('kb-modal');
+      document.getElementById('add-kb-btn').addEventListener('click', function () {
+        kbModal.hidden = false;
+        kbModal.classList.remove('hidden');
+      });
+      function closeKbModal() {
+        kbModal.hidden = true;
+        kbModal.classList.add('hidden');
+      }
+      document.getElementById('close-kb-btn').addEventListener('click', closeKbModal);
+      document.getElementById('cancel-kb-btn').addEventListener('click', closeKbModal);
+      kbModal.addEventListener('click', function (e) { if (e.target === kbModal) closeKbModal(); });
+
+      document.getElementById('kb-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = document.getElementById('kb-title').value.trim();
+        const content = document.getElementById('kb-content').value.trim();
+        if (!title || !content) return;
+        const card = document.createElement('div');
+        card.className = 'p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col gap-gutter-xs';
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-gutter-sm">' +
+          '<span class="font-title text-title-md text-on-surface"></span>' +
+          '<span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activo</span></div>' +
+          '<p class="font-body text-body-sm text-on-surface-muted"></p>';
+        card.querySelector('span.font-title').textContent = title;
+        card.querySelector('p').textContent = content;
+        document.getElementById('kb-list').appendChild(card);
+        this.reset();
+        closeKbModal();
+      });
+
+      const orgBtn = document.getElementById('org-switcher-btn');
+      const orgPop = document.getElementById('org-switcher-popover');
+      const profileBtn = document.getElementById('profile-trigger');
+      const profilePop = document.getElementById('profile-popover');
+
+      orgBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const willOpen = orgPop.hidden;
+        orgPop.hidden = !willOpen;
+        orgBtn.setAttribute('aria-expanded', String(willOpen));
+        profilePop.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      profileBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const willOpen = profilePop.hidden;
+        profilePop.hidden = !willOpen;
+        profileBtn.setAttribute('aria-expanded', String(willOpen));
+        orgPop.hidden = true;
+        orgBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      document.querySelectorAll('[data-org-switch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const parts = btn.dataset.orgSwitch.split('|');
+          document.getElementById('org-name-label').textContent = parts[0];
+          document.getElementById('org-branch-label').textContent = parts[1];
+          document.getElementById('org-initials').textContent = parts[2];
+          orgPop.hidden = true;
+          orgBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.querySelectorAll('[data-invite-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = document.getElementById('invite-san-lucas');
+          if (btn.dataset.inviteAction === 'accept') {
+            card.innerHTML = '<p class="font-body text-body-sm text-on-status-confirmed">Invitación aceptada. Ya puedes cambiar a Clínica San Lucas.</p>';
+          } else {
+            card.remove();
+          }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!orgPop.hidden && !orgPop.contains(e.target) && e.target !== orgBtn) {
+          orgPop.hidden = true;
+          orgBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (!profilePop.hidden && !profilePop.contains(e.target) && e.target !== profileBtn) {
+          profilePop.hidden = true;
+          profileBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+
+
+
+</body></html>

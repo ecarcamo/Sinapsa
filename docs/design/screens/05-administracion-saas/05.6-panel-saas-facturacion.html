@@ -1,0 +1,583 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facturación SaaS — Panel de Organizaciones y Cobros</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navegación lateral izquierda: Super Admin de Plataforma -->
+    <aside aria-label="Navegación de plataforma" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10" aria-hidden="true"></div>
+
+      <nav aria-label="Módulos de plataforma" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../administracion/Administracion.html" aria-label="Organizaciones" title="Administración de Organización" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">domain</span>
+        </a>
+
+        <a href="./FacturacionSaaS.html" aria-label="Facturación SaaS" aria-current="page" title="Facturación y Cobros a Clínicas" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">receipt_long</span>
+        </a>
+      </nav>
+
+      <div class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center">
+        <span>SA</span>
+      </div>
+    </aside>
+
+    <!-- Área principal: Consola Super Admin (Organizaciones + Facturación + Modo Visualización) -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-lg">
+
+      <!-- Banner persistente cuando el Super Admin entra en modo visualización de una clínica -->
+      <div id="superadmin-view-banner" hidden class="p-gutter-md rounded-lg bg-primary text-on-primary flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+          <div>
+            <p class="font-title text-title-md">
+              Modo visualización Super Admin · <span id="view-org-name">Clínica Médica La Reforma</span>
+            </p>
+            <p class="font-body text-body-sm opacity-85">
+              Estás inspeccionando esta organización en modo soporte (sin afectar datos reales).
+            </p>
+          </div>
+        </div>
+        <button id="exit-view-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface text-primary font-label text-label-md hover:bg-surface-hover whitespace-nowrap">
+          Salir del modo visualización
+        </button>
+      </div>
+
+      <!-- VISTA GLOBAL DE SUPER ADMIN -->
+      <div id="superadmin-console" class="flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">
+                <span>SA</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface">Consola de Plataforma · Super Admin</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted">Todas las organizaciones</span>
+              </div>
+            </div>
+
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">
+              Ciclo diciembre 2026
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Organizaciones y Facturación SaaS
+              </h1>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Supervisa todas las clínicas y centros médicos, entra en modo visualización de soporte o gestiona sus facturas FEL.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 KPIs globales -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Organizaciones activas</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">3</span>
+              <span class="font-body text-body-sm text-on-surface-muted">34 usuarios totales</span>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Cobrado este mes</span>
+              <span id="kpi-collected" class="font-headline text-headline-md text-on-surface tabular-nums">Q3,200.00</span>
+              <span class="font-body text-body-sm text-on-status-confirmed">Transferencia verificada</span>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Pendientes de cobro</span>
+              <span id="kpi-pending" class="font-headline text-headline-md text-on-surface tabular-nums">Q1,880.00</span>
+              <span class="font-body text-body-sm text-on-status-pending">2 clínicas por liquidar</span>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Facturas FEL subidas</span>
+              <span id="kpi-invoices" class="font-headline text-headline-md text-on-surface tabular-nums">2 / 3</span>
+              <span class="font-body text-body-sm text-on-surface-muted">1 pendiente de subir</span>
+            </div>
+          </div>
+
+          <!-- Pestañas Super Admin -->
+          <div role="tablist" aria-label="Vistas de Super Admin" class="flex flex-wrap items-center gap-gutter-xs border-b border-outline-subtle pb-gutter-sm">
+            <button type="button" role="tab" data-sa-tab="orgs" aria-selected="true" class="sa-tab px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">
+              Organizaciones (3)
+            </button>
+            <button type="button" role="tab" data-sa-tab="billing" aria-selected="false" class="sa-tab px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md">
+              Facturación y cobros
+            </button>
+          </div>
+        </header>
+
+        <!-- TAB 1: TODAS LAS ORGANIZACIONES + MODO VISUALIZACIÓN -->
+        <section id="sa-tab-orgs" aria-label="Listado de organizaciones" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <button type="button" data-org="Clínica Médica La Reforma" data-plan="Crecimiento" data-zone="Zona 10, Ciudad de Guatemala" data-users="5 usuarios (3 médicos, 1 recepción, 1 admin)" data-modules="Neumología · Cardiología" class="enter-view-btn text-left p-gutter-md rounded-lg border border-outline-subtle bg-surface hover:border-primary hover:bg-surface-hover flex flex-col justify-between gap-gutter-md transition-colors duration-state-change cursor-pointer">
+              <div class="w-full flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface">Clínica Médica La Reforma</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activa</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Zona 10 · NIT 9482103-4 · Plan Crecimiento</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">5 usuarios · Neumología y Cardiología · 1,420 conv. IA</p>
+              </div>
+              <div class="w-full pt-gutter-sm border-t border-outline-subtle flex items-center justify-between font-label text-label-sm text-primary">
+                <span>Entrar a la clínica</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </button>
+
+            <button type="button" data-org="Consultorio Dr. Paredes" data-plan="Esencial" data-zone="Antigua Guatemala" data-users="1 usuario (Dr. Paredes · Medicina General)" data-modules="Medicina General (Base)" class="enter-view-btn text-left p-gutter-md rounded-lg border border-outline-subtle bg-surface hover:border-primary hover:bg-surface-hover flex flex-col justify-between gap-gutter-md transition-colors duration-state-change cursor-pointer">
+              <div class="w-full flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface">Consultorio Dr. Paredes</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activa</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Antigua · NIT 5109283-1 · Plan Esencial</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">1 médico (Medicina General) · 310 conv. IA</p>
+              </div>
+              <div class="w-full pt-gutter-sm border-t border-outline-subtle flex items-center justify-between font-label text-label-sm text-primary">
+                <span>Entrar a la clínica</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </button>
+
+            <button type="button" data-org="Hospital Santa Clara" data-plan="Institucional" data-zone="Quetzaltenango" data-users="28 usuarios (18 médicos, 7 recepción, 3 admin)" data-modules="Neumología · Cardiología · Pediatría · +4 más" class="enter-view-btn text-left p-gutter-md rounded-lg border border-outline-subtle bg-surface hover:border-primary hover:bg-surface-hover flex flex-col justify-between gap-gutter-md transition-colors duration-state-change cursor-pointer">
+              <div class="w-full flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface">Hospital Santa Clara</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activa</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Quetzaltenango · NIT 7823104-9 · Plan Institucional</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">28 usuarios · 7 módulos activos · 6,840 conv. IA</p>
+              </div>
+              <div class="w-full pt-gutter-sm border-t border-outline-subtle flex items-center justify-between font-label text-label-sm text-primary">
+                <span>Entrar a la clínica</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 2: FACTURACIÓN Y COBROS -->
+        <section id="sa-tab-billing" hidden aria-label="Estado de consumo y facturación por organización" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <button id="spotlight-trigger" data-component-id="spotlight-trigger" type="button" class="inline-flex items-center justify-between gap-gutter-md px-gutter-sm py-gutter-xs rounded-lg bg-surface-neutral border border-outline-subtle hover:bg-surface-hover text-on-surface-muted transition-colors duration-state-change whitespace-nowrap">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+                <span>Buscar clínica, NIT o factura…</span>
+              </span>
+              <kbd class="px-gutter-xs py-0.5 rounded bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted tabular-nums">⌘K</kbd>
+            </button>
+            <span class="font-label text-label-sm text-on-surface-muted">Al subir la factura, aparece automáticamente en el panel del administrador de la clínica.</span>
+          </div>
+
+          <div class="rounded-lg border border-outline-subtle bg-surface overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-subtle bg-surface-hover font-label text-label-sm text-on-surface-muted">
+                  <th class="py-gutter-sm px-gutter-md">Organización</th>
+                  <th class="py-gutter-sm px-gutter-md">Plan</th>
+                  <th class="py-gutter-sm px-gutter-md">Consumo del ciclo</th>
+                  <th class="py-gutter-sm px-gutter-md">Monto a pagar</th>
+                  <th class="py-gutter-sm px-gutter-md">Estado</th>
+                  <th class="py-gutter-sm px-gutter-md text-right">Factura y cobro</th>
+                </tr>
+              </thead>
+              <tbody class="font-body text-body-sm text-on-surface divide-y divide-outline-subtle">
+                <tr class="org-row" data-org="Clínica Médica La Reforma">
+                  <td class="py-gutter-sm px-gutter-md">
+                    <p class="font-title text-title-md text-on-surface">Clínica Médica La Reforma</p>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">NIT 9482103-4 · Zona 10</p>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm">Crecimiento</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md text-on-surface-muted tabular-nums">
+                    5/10 usuarios · 2/5 mód. · 1,420/3,000 IA
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-title text-title-md tabular-nums">Q1,490.00</td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span class="org-status px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">Pendiente de factura</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md text-right">
+                    <button type="button" data-org="Clínica Médica La Reforma" data-amount="Q1,490.00" class="open-upload-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90 whitespace-nowrap">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">upload_file</span>
+                      <span>Subir factura</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="org-row" data-org="Consultorio Dr. Paredes">
+                  <td class="py-gutter-sm px-gutter-md">
+                    <p class="font-title text-title-md text-on-surface">Consultorio Dr. Paredes</p>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">NIT 5109283-1 · Antigua</p>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm">Esencial</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md text-on-surface-muted tabular-nums">
+                    1/1 médico · 1/1 mód. · 310/500 IA
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-title text-title-md tabular-nums">Q390.00</td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span class="org-status px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Factura enviada</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md text-right">
+                    <button type="button" class="mark-paid-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-on-surface hover:bg-surface-hover font-label text-label-sm whitespace-nowrap">
+                      <span>Marcar pagada</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="org-row" data-org="Hospital Santa Clara">
+                  <td class="py-gutter-sm px-gutter-md">
+                    <p class="font-title text-title-md text-on-surface">Hospital Santa Clara</p>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">NIT 7823104-9 · Quetzaltenango</p>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm">Institucional</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md text-on-surface-muted tabular-nums">
+                    28 usuarios · 7 módulos · 6,840 IA
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md font-title text-title-md tabular-nums">Q3,200.00</td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span class="org-status px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Pagada</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md text-right">
+                    <span class="font-label text-label-sm text-on-surface-muted">FEL-88412.pdf</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- MODO VISUALIZACIÓN DE ORGANIZACIÓN (IMPERSONACIÓN DE SOPORTE) -->
+      <section id="impersonation-preview" hidden aria-label="Vista previa en modo visualización" class="flex flex-col gap-gutter-lg">
+        <div class="p-gutter-lg rounded-xl border border-outline-subtle bg-surface-hover flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 id="preview-org-title" class="font-headline text-headline-lg text-on-surface">Clínica Médica La Reforma</h2>
+              <p id="preview-org-zone" class="font-body text-body-md text-on-surface-muted">Zona 10, Ciudad de Guatemala</p>
+            </div>
+            <span id="preview-org-plan" class="px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline-subtle font-label text-label-md text-primary">Plan Crecimiento</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Equipo en esta organización</span>
+              <p id="preview-org-users" class="font-body text-body-md text-on-surface">5 usuarios (3 médicos, 1 recepción, 1 admin)</p>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Módulos habilitados</span>
+              <p id="preview-org-modules" class="font-body text-body-md text-on-surface">Neumología · Cardiología</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <a href="../agenda/AgendaDelDia.html" class="px-gutter-md py-gutter-sm rounded bg-surface border border-outline-subtle text-on-surface hover:bg-surface-neutral font-label text-label-md">Inspeccionar Agenda</a>
+            <a href="../mensajes/Mensajes.html" class="px-gutter-md py-gutter-sm rounded bg-surface border border-outline-subtle text-on-surface hover:bg-surface-neutral font-label text-label-md">Inspeccionar WhatsApp e IA</a>
+            <a href="../administracion/Administracion.html" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Abrir Administración de esta clínica</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal para subir factura FEL/PDF a una organización -->
+  <div id="upload-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 backdrop-blur-sm flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+    <div class="w-full max-w-md rounded-xl bg-surface border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="upload-title" class="font-headline text-headline-md text-on-surface">Subir factura FEL / PDF</h2>
+          <p id="upload-org-sub" class="font-body text-body-sm text-on-surface-muted">Clínica Médica La Reforma · Q1,490.00</p>
+        </div>
+        <button id="close-upload-btn" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full hover:bg-surface-neutral flex items-center justify-center text-on-surface-muted">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="upload-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          Número de factura / Serie FEL
+          <input id="in-fel-num" type="text" required value="FEL-90421" class="rounded-md border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          Archivo PDF de factura
+          <input id="in-fel-file" type="file" accept=".pdf" class="rounded-md border border-outline-subtle bg-surface-hover px-gutter-sm py-gutter-xs font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          Estado del cobro
+          <select id="in-fel-status" class="rounded-md border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">
+            <option value="Factura enviada">Factura enviada (pendiente de transferencia)</option>
+            <option value="Pagada">Pagada (pago recibido por transferencia)</option>
+          </select>
+        </label>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-upload-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-md">Cancelar</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md">Publicar factura</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const saTabs = document.querySelectorAll('.sa-tab');
+    const saPanels = {
+      orgs: document.getElementById('sa-tab-orgs'),
+      billing: document.getElementById('sa-tab-billing')
+    };
+
+    saTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.saTab;
+        saTabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.className = active
+            ? 'sa-tab px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md'
+            : 'sa-tab px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md';
+        });
+        Object.entries(saPanels).forEach(([k, el]) => { el.hidden = k !== target; });
+      });
+    });
+
+    const viewBanner = document.getElementById('superadmin-view-banner');
+    const saConsole = document.getElementById('superadmin-console');
+    const impPreview = document.getElementById('impersonation-preview');
+
+    document.querySelectorAll('.enter-view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('view-org-name').textContent = btn.dataset.org;
+        document.getElementById('preview-org-title').textContent = btn.dataset.org;
+        document.getElementById('preview-org-zone').textContent = btn.dataset.zone;
+        document.getElementById('preview-org-plan').textContent = 'Plan ' + btn.dataset.plan;
+        document.getElementById('preview-org-users').textContent = btn.dataset.users;
+        document.getElementById('preview-org-modules').textContent = btn.dataset.modules;
+        saConsole.hidden = true;
+        viewBanner.hidden = false;
+        impPreview.hidden = false;
+      });
+    });
+
+    document.getElementById('exit-view-btn').addEventListener('click', () => {
+      viewBanner.hidden = true;
+      impPreview.hidden = true;
+      saConsole.hidden = false;
+    });
+
+    const uploadModal = document.getElementById('upload-modal');
+    let activeRow = null;
+
+    document.querySelectorAll('.open-upload-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeRow = btn.closest('.org-row');
+        document.getElementById('upload-org-sub').textContent = btn.dataset.org + ' · ' + btn.dataset.amount;
+        uploadModal.hidden = false;
+      });
+    });
+
+    document.getElementById('close-upload-btn').addEventListener('click', () => { uploadModal.hidden = true; });
+    document.getElementById('cancel-upload-btn').addEventListener('click', () => { uploadModal.hidden = true; });
+
+    document.getElementById('upload-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!activeRow) return;
+      const felNum = document.getElementById('in-fel-num').value.trim();
+      const status = document.getElementById('in-fel-status').value;
+      const badge = activeRow.querySelector('.org-status');
+      const actionCell = activeRow.querySelector('td:last-child');
+
+      if (status === 'Pagada') {
+        badge.className = 'org-status px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm';
+        badge.textContent = 'Pagada';
+        actionCell.innerHTML = '<span class="font-label text-label-sm text-on-surface-muted">' + felNum + '.pdf</span>';
+      } else {
+        badge.className = 'org-status px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm';
+        badge.textContent = 'Factura enviada';
+        actionCell.innerHTML = '<span class="font-label text-label-sm text-on-surface-muted">' + felNum + '.pdf · Por cobrar</span>';
+      }
+      document.getElementById('kpi-invoices').textContent = '3 / 3';
+      uploadModal.hidden = true;
+    });
+
+    document.querySelectorAll('.mark-paid-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.org-row');
+        const badge = row.querySelector('.org-status');
+        badge.className = 'org-status px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm';
+        badge.textContent = 'Pagada';
+        btn.replaceWith(Object.assign(document.createElement('span'), {
+          className: 'font-label text-label-sm text-on-surface-muted',
+          textContent: 'Pagada · FEL-88901.pdf'
+        }));
+      });
+    });
+  </script>
+
+  <!-- Módulo reutilizable: Spotlight de búsqueda (⌘K) -->
+  <div id="spotlight-modal" hidden role="dialog" aria-modal="true" aria-label="Búsqueda rápida en Superadmin" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-gutter-md bg-on-surface/20">
+    <div data-component-id="spotlight-panel" class="w-full max-w-xl bg-surface rounded-xl border border-outline-subtle overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm border-b border-outline-subtle">
+        <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+        <input id="spotlight-input" type="search" aria-label="Buscar clínica, NIT o factura" placeholder="Buscar clínica, NIT o factura…" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap">Superadmin</span>
+        <button id="spotlight-close" type="button" aria-label="Cerrar" class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm text-on-surface-muted hover:text-on-surface">ESC</button>
+      </div>
+      <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <button type="button" data-sp-item class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Clínica Médica La Reforma</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums truncate">NIT 9482103-4 · Plan Crecimiento · Q 1,290.00</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm shrink-0">Activa</span>
+        </button>
+        <button type="button" data-sp-item class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Consultorio Dr. Paredes</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums truncate">NIT 5109283-1 · Plan Esencial · Q 490.00</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-pending text-on-status-pending font-label text-label-sm shrink-0">Por facturar</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-hover border-t border-outline-subtle font-label text-label-sm text-on-surface-muted">
+        <span>↑↓ Navegar · ↵ Abrir</span>
+        <span>⌘K</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const modal = document.getElementById('spotlight-modal');
+      const input = document.getElementById('spotlight-input');
+      const items = Array.from(modal.querySelectorAll('[data-sp-item]'));
+      function openSp() { modal.hidden = false; modal.classList.remove('hidden'); setTimeout(() => input.focus(), 20); }
+      function closeSp() { modal.hidden = true; modal.classList.add('hidden'); }
+      document.getElementById('spotlight-trigger').addEventListener('click', openSp);
+      document.getElementById('spotlight-close').addEventListener('click', closeSp);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSp(); });
+      input.addEventListener('input', () => {
+        const q = (input.value || '').trim().toLowerCase();
+        items.forEach((it) => { it.hidden = !(!q || it.textContent.toLowerCase().includes(q)); });
+      });
+      items.forEach((it) => it.addEventListener('click', closeSp));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.hidden ? openSp() : closeSp(); }
+        else if (e.key === 'Escape' && !modal.hidden) closeSp();
+      });
+    })();
+  </script>
+
+
+</body></html>

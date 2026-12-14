@@ -1,0 +1,774 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacientes — Clínica Médica La Reforma · Zona 10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navegación lateral izquierda: Recepción solo navega Agenda, Pacientes y WhatsApp -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10" aria-hidden="true"></div>
+
+      <nav aria-label="Secciones de la clínica" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../agenda/AgendaDelDia.html" aria-label="Agenda" title="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+
+        <a href="./Pacientes.html" aria-label="Pacientes" aria-current="page" title="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+
+        <a href="../mensajes/Mensajes.html" aria-label="Bandeja de WhatsApp" title="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+      </nav>
+
+      <div class="relative">
+        <button id="profile-trigger" type="button" aria-label="Perfil de Ana · Recepción" aria-expanded="false" title="Ana Rodríguez · Recepción" class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-md">AR</span>
+        </button>
+
+        <div id="profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute left-12 bottom-0 w-60 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-20 flex flex-col gap-gutter-sm">
+          <div class="pb-gutter-sm border-b border-outline-subtle">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ana Rodríguez</p>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Recepción · Turno matutino</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-xl">
+
+      <!-- Encabezado white-label -->
+      <header class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="relative">
+            <button id="org-switcher-btn" type="button" aria-expanded="false" aria-haspopup="dialog" class="inline-flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs -ml-gutter-xs rounded-lg hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0" aria-hidden="true">
+                <span id="org-initials" data-design-text-token="label-md">LR</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span id="org-name-label" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Clínica Médica La Reforma</span>
+                <span id="org-branch-label" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap" data-design-text-token="label-sm">Zona 10</span>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">expand_more</span>
+            </button>
+
+            <div id="org-switcher-popover" hidden role="dialog" aria-label="Cambiar de organización o clínica" class="absolute left-0 mt-gutter-xs w-96 p-gutter-md rounded-xl bg-surface border border-outline-subtle z-30 flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Organización activa</span>
+                <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+                    <div class="min-w-0">
+                      <p class="font-title text-title-md text-on-surface truncate">Clínica Médica La Reforma</p>
+                      <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 10 · Recepción</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-label="Activa" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 500;">check</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Otras organizaciones</span>
+                <button type="button" data-org-switch="Consultorio Privado Dra. Montes|Zona 14|DM" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">DM</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Consultorio Privado Dra. Montes</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 14 · Propietaria / Médico</p>
+                  </div>
+                </button>
+                <button type="button" data-org-switch="Centro Médico Vista Hermosa|Zona 15|VH" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">VH</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Centro Médico Vista Hermosa</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 15 · Médico invitado</p>
+                  </div>
+                </button>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Invitaciones pendientes</span>
+                <div id="invite-san-lucas" class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+                  <div>
+                    <p class="font-body text-body-md text-on-surface">Clínica San Lucas · Antigua</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Invitación como Médico · Cardiología</p>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" data-invite-action="accept" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Aceptar</button>
+                    <button type="button" data-invite-action="reject" class="px-gutter-sm py-gutter-xs rounded bg-surface text-on-surface-muted font-label text-label-sm border border-outline-subtle hover:bg-surface-neutral">Rechazar</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-muted pt-gutter-xs border-t border-outline-subtle">
+                Al cambiar de organización se actualizan agenda, pacientes y permisos de esa clínica.
+              </p>
+            </div>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-md">
+            <span id="active-role-label" data-design-text-token="label-md">Srta. Rodríguez · Recepción</span>
+          </div>
+        </div>
+
+        <!-- Título y acción principal -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Pacientes
+            </h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Directorio administrativo y control de fichas de la clínica (sin acceso a notas clínicas)
+            </p>
+          </div>
+
+          <button id="new-patient-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">person_add</span>
+            <span data-design-text-token="label-lg">Nuevo paciente</span>
+          </button>
+        </div>
+
+        <!-- Pestañas de filtro por especialidad + buscador -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex items-center justify-between gap-gutter-lg border-b border-outline-subtle">
+          <div role="tablist" aria-label="Filtrar pacientes" class="flex items-center gap-gutter-lg">
+            <button role="tab" data-filter="todos" aria-selected="true" tabindex="0" class="pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Todos (6)</span>
+            </button>
+            <button role="tab" data-filter="Cardiología" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-muted font-label text-label-lg hover:text-on-surface whitespace-nowrap">
+              <span data-design-text-token="label-lg">Cardiología (4)</span>
+            </button>
+            <button role="tab" data-filter="Neumología" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-muted font-label text-label-lg hover:text-on-surface whitespace-nowrap">
+              <span data-design-text-token="label-lg">Neumología (4)</span>
+            </button>
+            <button role="tab" data-filter="compartido" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-muted font-label text-label-lg hover:text-on-surface whitespace-nowrap">
+              <span data-design-text-token="label-lg">Compartidos (2)</span>
+            </button>
+          </div>
+
+          <button id="spotlight-trigger" data-component-id="spotlight-trigger" type="button" class="mb-gutter-xs inline-flex items-center justify-between gap-gutter-md px-gutter-sm py-gutter-xs rounded-lg bg-surface-neutral border border-outline-subtle hover:bg-surface-hover text-on-surface-muted transition-colors duration-state-change whitespace-nowrap">
+            <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+              <span>Buscar paciente, DPI o seguro…</span>
+            </span>
+            <kbd class="px-gutter-xs py-0.5 rounded bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted tabular-nums">⌘K</kbd>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tabla de pacientes (vista Recepción: sin alertas clínicas ni acceso a expediente médico) -->
+      <section aria-label="Directorio de pacientes" class="w-full">
+        <div data-component-id="table-roomy" data-component-type="table" data-component-variant="roomy" class="w-full overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-outline-subtle">
+                <th scope="col" class="py-gutter-sm pr-gutter-md font-label text-label-md text-on-surface-muted">
+                  <span data-design-text-token="label-md">Paciente</span>
+                </th>
+                <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-muted">
+                  <span data-design-text-token="label-md">Áreas de atención</span>
+                </th>
+                <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-muted">
+                  <span data-design-text-token="label-md">Última visita</span>
+                </th>
+                <th scope="col" class="py-gutter-sm pl-gutter-md font-label text-label-md text-on-surface-muted text-right">
+                  <span data-design-text-token="label-md">Ficha administrativa</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="patients-tbody" class="divide-y divide-outline-subtle">
+              <!-- Paciente 1 -->
+              <tr data-patient-id="pac-1" data-specialties="Cardiología,Neumología,Gastroenterología,Medicina Interna" data-shared="true" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">María José Castellanos</div>
+                  <div class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">54 años · DPI 2384 91023 0101 · +502 5514-8920</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm" data-design-text-token="label-sm">Cardiología</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Neumología</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-hover border border-outline-subtle text-on-surface font-label text-label-sm tabular-nums" title="Gastroenterología, Medicina Interna" data-design-text-token="label-sm">+2 más</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">14 dic 2026</div>
+                  <div class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dra. Valeria Montes</div>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <button type="button" data-open-ficha="pac-1" class="font-label text-label-md text-primary hover:underline whitespace-nowrap" data-design-text-token="label-md">Ver ficha →</button>
+                </td>
+              </tr>
+
+              <!-- Paciente 2 -->
+              <tr data-patient-id="pac-2" data-specialties="Cardiología,Neumología" data-shared="true" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Roberto Carlos Alvarado</div>
+                  <div class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">61 años · DPI 1945 33210 0101 · +502 5201-4418</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Neumología</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm" data-design-text-token="label-sm">Cardiología</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">14 dic 2026</div>
+                  <div class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dr. Alejandro Rodas</div>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <button type="button" data-open-ficha="pac-2" class="font-label text-label-md text-primary hover:underline whitespace-nowrap" data-design-text-token="label-md">Ver ficha →</button>
+                </td>
+              </tr>
+
+              <!-- Paciente 3 -->
+              <tr data-patient-id="pac-3" data-specialties="Neumología" data-shared="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Carlos Enrique Morales</div>
+                  <div class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">38 años · DPI 2810 44120 0101 · +502 4219-3041</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Neumología</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">10 dic 2026</div>
+                  <div class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dr. Alejandro Rodas</div>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <button type="button" data-open-ficha="pac-3" class="font-label text-label-md text-primary hover:underline whitespace-nowrap" data-design-text-token="label-md">Ver ficha →</button>
+                </td>
+              </tr>
+
+              <!-- Paciente 4 -->
+              <tr data-patient-id="pac-4" data-specialties="Cardiología" data-shared="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Lucía Fernanda Asturias</div>
+                  <div class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">49 años · DPI 2103 77412 0101 · +502 5890-1123</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm" data-design-text-token="label-sm">Cardiología</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">02 dic 2026</div>
+                  <div class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dra. Valeria Montes</div>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <button type="button" data-open-ficha="pac-4" class="font-label text-label-md text-primary hover:underline whitespace-nowrap" data-design-text-token="label-md">Ver ficha →</button>
+                </td>
+              </tr>
+
+              <!-- Paciente 5 -->
+              <tr data-patient-id="pac-5" data-specialties="Neumología" data-shared="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">José Miguel Tzoc</div>
+                  <div class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">34 años · DPI 2941 18290 0701 · +502 3145-7709</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Neumología</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">28 nov 2026</div>
+                  <div class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dr. Alejandro Rodas</div>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <button type="button" data-open-ficha="pac-5" class="font-label text-label-md text-primary hover:underline whitespace-nowrap" data-design-text-token="label-md">Ver ficha →</button>
+                </td>
+              </tr>
+
+              <!-- Paciente 6 -->
+              <tr data-patient-id="pac-6" data-specialties="Cardiología" data-shared="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Sofía Isabel Méndez</div>
+                  <div class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">29 años · DPI 3012 55419 0101 · +502 4782-6530</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm" data-design-text-token="label-sm">Cardiología</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Primera consulta</div>
+                  <div class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dra. Valeria Montes</div>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <button type="button" data-open-ficha="pac-6" class="font-label text-label-md text-primary hover:underline whitespace-nowrap" data-design-text-token="label-md">Ver ficha →</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de Ficha administrativa del paciente (solo datos administrativos, cero notas clínicas) -->
+  <div id="ficha-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ficha-modal-title" class="hidden fixed inset-0 z-30 flex items-center justify-center p-gutter-lg bg-on-surface/15 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-surface rounded-xl border border-outline-subtle p-gutter-xl flex flex-col gap-gutter-lg max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Ficha administrativa</span>
+          <h2 id="ficha-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">María José Castellanos</h2>
+          <p id="ficha-contact" class="font-body text-body-sm text-on-surface-muted tabular-nums">+502 5514-8920 · DPI 2384 91023 0101</p>
+        </div>
+        <button id="close-ficha-btn" type="button" aria-label="Cerrar ficha" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-neutral">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+        </button>
+      </div>
+
+      <dl class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-subtle">
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-on-surface-muted">NIT o CF</dt>
+          <dd id="ficha-nit" class="font-body text-body-md text-on-surface tabular-nums">4589210-4</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-on-surface-muted">Aseguradora</dt>
+          <dd id="ficha-insurer" class="font-body text-body-md text-on-surface">Seguros El Roble</dd>
+        </div>
+        <div class="col-span-2 flex flex-col gap-gutter-xs p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle">
+          <dt class="font-label text-label-sm text-on-surface-muted">Tutor / Representante legal</dt>
+          <dd id="ficha-tutor" class="font-body text-body-sm text-on-surface">Ricardo Castellanos · Hijo · +502 5514-0011</dd>
+        </div>
+        <div class="col-span-2 flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-on-surface-muted">Próximas citas</dt>
+          <dd id="ficha-next-appt" class="font-body text-body-sm text-on-surface tabular-nums">Hoy 14 dic · 08:30 con Dra. Valeria Montes (Cardiología)</dd>
+        </div>
+      </dl>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+        <span class="font-label text-label-sm text-on-surface-muted">Consentimientos digitales</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Expediente electrónico</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">WhatsApp</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Grabación de consulta</span>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-gutter-sm border-t border-outline-subtle">
+        <button id="done-ficha-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-md border border-outline-subtle hover:bg-surface-hover">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal centrado de Nuevo Paciente (campos adaptados a Guatemala) -->
+  <div id="new-patient-modal" hidden role="dialog" aria-modal="true" aria-labelledby="new-patient-title" class="hidden fixed inset-0 z-30 flex items-center justify-center p-gutter-lg bg-on-surface/15 backdrop-blur-sm">
+    <form id="new-patient-form" class="w-full max-w-xl bg-surface rounded-xl border border-outline-subtle p-gutter-xl flex flex-col gap-gutter-lg max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between">
+        <h2 id="new-patient-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Nuevo paciente</h2>
+        <button id="close-new-patient-btn" type="button" aria-label="Cerrar" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-neutral">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+          <label for="np-name" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Nombre completo</label>
+          <input id="np-name" type="text" required placeholder="Nombre y apellidos" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="np-dpi" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">DPI / CUI <span class="text-body-sm font-normal">(opcional en menores de edad)</span></label>
+          <input id="np-dpi" type="text" placeholder="0000 00000 0101" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="np-phone" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Teléfono WhatsApp</label>
+          <input id="np-phone" type="tel" required placeholder="+502 5500-0000" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="np-nit" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">NIT o CF</label>
+          <input id="np-nit" type="text" placeholder="CF o 1234567-8" value="CF" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="np-insurer" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Aseguradora</label>
+          <select id="np-insurer" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            <option value="Particular / Sin seguro">Particular / Sin seguro</option>
+            <option value="Seguros El Roble">Seguros El Roble</option>
+            <option value="Seguros G&amp;T">Seguros G&amp;T</option>
+            <option value="PALIG">PALIG</option>
+            <option value="Aseguradora General">Aseguradora General</option>
+            <option value="Universales">Universales</option>
+          </select>
+        </div>
+
+        <!-- Bloque opcional: Tutor / Representante legal -->
+        <div class="sm:col-span-2 p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface">Tutor / Representante legal <span class="text-on-surface-muted font-normal">(opcional)</span></span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <input type="text" aria-label="Nombre del tutor" placeholder="Nombre completo" class="rounded border-outline-subtle bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+            <select aria-label="Parentesco del tutor" class="rounded border-outline-subtle bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value>Parentesco…</option>
+              <option value="Padre">Padre</option>
+              <option value="Madre">Madre</option>
+              <option value="Hijo">Hijo</option>
+              <option value="Cuidador">Cuidador</option>
+            </select>
+            <input type="tel" aria-label="WhatsApp del tutor" placeholder="+502 5500-0000" class="rounded border-outline-subtle bg-surface font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Consentimientos digitales -->
+        <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-muted">Consentimientos digitales</span>
+          <div class="flex flex-wrap gap-gutter-md pt-gutter-xs">
+            <label class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" checked class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>Expediente electrónico</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" checked class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>WhatsApp</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-on-surface cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-strong text-primary focus:ring-primary">
+              <span>Grabación de consulta</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-subtle">
+        <button id="cancel-new-patient-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-lg border border-outline-subtle">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Guardar ficha</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      const fichas = {
+        'pac-1': { name: 'María José Castellanos', contact: '+502 5514-8920 · DPI 2384 91023 0101', nit: '4589210-4', insurer: 'Seguros El Roble', tutor: 'Ricardo Castellanos · Hijo · +502 5514-0011', next: 'Hoy 14 dic · 08:30 con Dra. Valeria Montes (Cardiología)' },
+        'pac-2': { name: 'Roberto Carlos Alvarado', contact: '+502 5201-4418 · DPI 1945 33210 0101', nit: '3312094-2', insurer: 'Seguros G&T', tutor: 'No registrado', next: 'Hoy 14 dic · 08:00 con Dr. Alejandro Rodas (Neumología)' },
+        'pac-3': { name: 'Carlos Enrique Morales', contact: '+502 4219-3041 · DPI 2810 44120 0101', nit: 'CF', insurer: 'Particular / Sin seguro', tutor: 'No registrado', next: 'Hoy 14 dic · 09:15 con Dr. Alejandro Rodas (Neumología)' },
+        'pac-4': { name: 'Lucía Fernanda Asturias', contact: '+502 5890-1123 · DPI 2103 77412 0101', nit: '8821903-1', insurer: 'PALIG', tutor: 'No registrado', next: 'Hoy 14 dic · 10:00 con Dra. Valeria Montes (Cardiología)' },
+        'pac-5': { name: 'José Miguel Tzoc', contact: '+502 3145-7709 · DPI 2941 18290 0701', nit: 'CF', insurer: 'Aseguradora General', tutor: 'No registrado', next: 'Hoy 14 dic · 10:45 con Dr. Alejandro Rodas (Neumología)' },
+        'pac-6': { name: 'Sofía Isabel Méndez', contact: '+502 4782-6530 · DPI 3012 55419 0101', nit: 'CF', insurer: 'Universales', tutor: 'No registrado', next: 'Hoy 14 dic · 11:30 con Dra. Valeria Montes (Cardiología)' }
+      };
+
+      const fichaModal = document.getElementById('ficha-modal');
+      const newPatientModal = document.getElementById('new-patient-modal');
+      const rows = Array.from(document.querySelectorAll('#patients-tbody tr'));
+      const filterTabs = Array.from(document.querySelectorAll('[role="tab"][data-filter]'));
+      let activeFilter = 'todos';
+
+      function openFicha(id) {
+        const f = fichas[id];
+        if (!f) return;
+        document.getElementById('ficha-modal-title').textContent = f.name;
+        document.getElementById('ficha-contact').textContent = f.contact;
+        document.getElementById('ficha-nit').textContent = f.nit;
+        document.getElementById('ficha-insurer').textContent = f.insurer;
+        document.getElementById('ficha-tutor').textContent = f.tutor;
+        document.getElementById('ficha-next-appt').textContent = f.next;
+        fichaModal.hidden = false;
+        fichaModal.classList.remove('hidden');
+      }
+      function closeFicha() {
+        fichaModal.hidden = true;
+        fichaModal.classList.add('hidden');
+      }
+      document.getElementById('close-ficha-btn').addEventListener('click', closeFicha);
+      document.getElementById('done-ficha-btn').addEventListener('click', closeFicha);
+      fichaModal.addEventListener('click', function (e) { if (e.target === fichaModal) closeFicha(); });
+
+      function applyFilters() {
+        rows.forEach(function (row) {
+          const specs = row.getAttribute('data-specialties') || '';
+          const isShared = row.getAttribute('data-shared') === 'true';
+          const matchesTab =
+            activeFilter === 'todos' ||
+            (activeFilter === 'compartido' && isShared) ||
+            specs.indexOf(activeFilter) !== -1;
+          row.hidden = !matchesTab;
+        });
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter');
+          filterTabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('border-primary', active);
+            t.classList.toggle('text-primary', active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-on-surface-muted', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          openFicha(row.getAttribute('data-patient-id'));
+        });
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openFicha(row.getAttribute('data-patient-id'));
+          }
+        });
+      });
+
+      // Nuevo paciente modal
+      document.getElementById('new-patient-btn').addEventListener('click', function () {
+        newPatientModal.hidden = false;
+        newPatientModal.classList.remove('hidden');
+      });
+      function closeNewPatient() {
+        newPatientModal.hidden = true;
+        newPatientModal.classList.add('hidden');
+      }
+      document.getElementById('close-new-patient-btn').addEventListener('click', closeNewPatient);
+      document.getElementById('cancel-new-patient-btn').addEventListener('click', closeNewPatient);
+      newPatientModal.addEventListener('click', function (e) { if (e.target === newPatientModal) closeNewPatient(); });
+      document.getElementById('new-patient-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        closeNewPatient();
+      });
+
+      // Selector multi-tenant de organización
+      const orgBtn = document.getElementById('org-switcher-btn');
+      const orgPopover = document.getElementById('org-switcher-popover');
+      orgBtn.addEventListener('click', function () {
+        const nextHidden = !orgPopover.hidden;
+        orgPopover.hidden = nextHidden;
+        orgBtn.setAttribute('aria-expanded', String(!nextHidden));
+      });
+      orgPopover.querySelectorAll('[data-org-switch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const parts = btn.getAttribute('data-org-switch').split('|');
+          document.getElementById('org-name-label').textContent = parts[0];
+          document.getElementById('org-branch-label').textContent = parts[1];
+          document.getElementById('org-initials').textContent = parts[2];
+          orgPopover.hidden = true;
+          orgBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      orgPopover.querySelectorAll('[data-invite-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = document.getElementById('invite-san-lucas');
+          if (card) card.hidden = true;
+        });
+      });
+
+      // Perfil AR
+      const profileTrigger = document.getElementById('profile-trigger');
+      const profilePopover = document.getElementById('profile-popover');
+      profileTrigger.addEventListener('click', function () {
+        const nextHidden = !profilePopover.hidden;
+        profilePopover.hidden = nextHidden;
+        profileTrigger.setAttribute('aria-expanded', String(!nextHidden));
+      });
+
+      window.__openFichaFromSpotlight = openFicha;
+    })();
+  </script>
+
+  <!-- Módulo reutilizable: Spotlight de búsqueda (⌘K) -->
+  <div id="spotlight-modal" hidden role="dialog" aria-modal="true" aria-label="Búsqueda rápida en Pacientes" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-gutter-md bg-on-surface/20">
+    <div data-component-id="spotlight-panel" class="w-full max-w-xl bg-surface rounded-xl border border-outline-subtle overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm border-b border-outline-subtle">
+        <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+        <input id="spotlight-input" type="search" aria-label="Buscar paciente, DPI, NIT o aseguradora" placeholder="Buscar paciente, DPI, NIT o aseguradora…" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap">Pacientes</span>
+        <button id="spotlight-close" type="button" aria-label="Cerrar" class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm text-on-surface-muted hover:text-on-surface">ESC</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-hover border-b border-outline-subtle">
+        <button type="button" data-sp-cat="all" class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Todo</button>
+        <button type="button" data-sp-cat="ficha" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Pacientes</button>
+        <button type="button" data-sp-cat="seguro" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Con seguro</button>
+      </div>
+      <div id="spotlight-results" class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <button type="button" data-sp-item data-cat="ficha seguro" data-pick="pac-1" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">María José Castellanos</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums truncate">DPI 2384 91023 0101 · Seguros El Roble · NIT 4829103-4</p>
+          </div>
+          <span class="font-label text-label-sm text-primary shrink-0">Ver ficha →</span>
+        </button>
+        <button type="button" data-sp-item data-cat="ficha" data-pick="pac-2" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Roberto Carlos Alvarado</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums truncate">DPI 1945 33210 0101 · Particular · NIT CF</p>
+          </div>
+          <span class="font-label text-label-sm text-primary shrink-0">Ver ficha →</span>
+        </button>
+        <button type="button" data-sp-item data-cat="ficha seguro" data-pick="pac-3" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Carlos Enrique Morales</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums truncate">DPI 2810 44120 0101 · Seguros G&amp;T</p>
+          </div>
+          <span class="font-label text-label-sm text-primary shrink-0">Ver ficha →</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-hover border-t border-outline-subtle font-label text-label-sm text-on-surface-muted">
+        <span>Solo datos administrativos · Recepción</span>
+        <span>⌘K</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const modal = document.getElementById('spotlight-modal');
+      const input = document.getElementById('spotlight-input');
+      const items = Array.from(modal.querySelectorAll('[data-sp-item]'));
+      const cats = Array.from(modal.querySelectorAll('[data-sp-cat]'));
+      let activeCat = 'all';
+      function openSp() { modal.hidden = false; modal.classList.remove('hidden'); setTimeout(() => input.focus(), 20); }
+      function closeSp() { modal.hidden = true; modal.classList.add('hidden'); }
+      function filterSp() {
+        const q = (input.value || '').trim().toLowerCase();
+        items.forEach((it) => {
+          const okCat = activeCat === 'all' || (it.dataset.cat || '').includes(activeCat);
+          const okQ = !q || it.textContent.toLowerCase().includes(q);
+          it.hidden = !(okCat && okQ);
+        });
+      }
+      document.getElementById('spotlight-trigger').addEventListener('click', openSp);
+      document.getElementById('spotlight-close').addEventListener('click', closeSp);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSp(); });
+      input.addEventListener('input', filterSp);
+      cats.forEach((c) => c.addEventListener('click', () => {
+        activeCat = c.dataset.spCat;
+        cats.forEach((b) => {
+          const on = b === c;
+          b.className = on ? 'px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm' : 'px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm';
+        });
+        filterSp();
+      }));
+      items.forEach((it) => it.addEventListener('click', () => { closeSp(); if (window.__openFichaFromSpotlight) window.__openFichaFromSpotlight(it.dataset.pick); }));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.hidden ? openSp() : closeSp(); }
+        else if (e.key === 'Escape' && !modal.hidden) closeSp();
+      });
+    })();
+  </script>
+
+
+
+</body></html>

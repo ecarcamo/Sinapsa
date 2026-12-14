@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentos Móvil — Clínica Médica La Reforma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-gutter-md pt-gutter-md pb-gutter-md flex flex-col gap-gutter-md border-b border-outline-subtle">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <a href="../especialidades-alt-a-movil/EspecialidadUnificadaMovil.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">arrow_back</span>
+          <span>Consulta</span>
+        </a>
+        <div class="relative shrink-0">
+          <button id="m-profile-btn" type="button" aria-label="Cuenta de Dr. Rodas" class="w-8 h-8 rounded-full bg-surface-nav text-on-surface font-label text-label-sm flex items-center justify-center">DR</button>
+          <div id="m-profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute right-0 mt-gutter-xs w-56 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-30 flex flex-col gap-gutter-sm">
+            <div class="pb-gutter-xs border-b border-outline-subtle">
+              <p class="font-title text-title-md text-on-surface">Dr. Carlos Rodas</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Médico · Neumología</p>
+            </div>
+            <button type="button" class="w-full text-left px-gutter-xs py-gutter-xs rounded font-label text-label-sm text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm text-on-surface-muted" aria-hidden="true">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-xs py-gutter-xs rounded font-label text-label-sm text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm text-on-surface-muted" aria-hidden="true">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-xs py-gutter-xs rounded font-label text-label-sm text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Documentos y estudios</h1>
+          <p class="font-body text-body-sm text-on-surface-muted truncate">María José Castellanos · 54 años</p>
+        </div>
+        <button id="m-upload-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm shrink-0">+ Subir</button>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-surface-neutral">
+        <span class="material-symbols-outlined text-body-sm text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+        <input id="m-doc-search" type="search" aria-label="Buscar documento" placeholder="Buscar archivo o texto…" class="w-full border-0 bg-transparent p-0 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+      </div>
+
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+        <button type="button" data-m-doc-cat="all" class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">Todos</button>
+        <button type="button" data-m-doc-cat="lab" class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap">Laboratorios</button>
+        <button type="button" data-m-doc-cat="img" class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap">Imágenes</button>
+        <button type="button" data-m-doc-cat="espiro" class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap">Espirometrías</button>
+        <button type="button" data-m-doc-cat="receta" class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap">Recetas</button>
+      </div>
+    </header>
+
+    <main id="m-doc-list" class="px-gutter-md py-gutter-sm flex flex-col divide-y divide-outline-subtle">
+      <div data-m-cat="espiro" class="py-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-on-surface truncate">Espirometria_Castellanos_14dic.pdf</span>
+          <button type="button" data-m-open-doc="Espirometria_Castellanos_14dic.pdf|FEV1/FVC 81% · SpO₂ 97%|14 dic · Dr. Rodas|9f4e…c82a" class="font-label text-label-sm text-primary shrink-0">Ver →</button>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Espirometrías · 14 dic 2026 · SHA-256 verificado</span>
+        <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Compartido: Sí</span>
+        </div>
+      </div>
+
+      <div data-m-cat="lab" class="py-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-on-surface truncate">Perfil_Lipidico_y_HbA1c.pdf</span>
+          <button type="button" data-m-open-doc="Perfil_Lipidico_y_HbA1c.pdf|Colesterol 182 · LDL 104 · HbA1c 5.6%|04 dic · Lab. Tecnilab|3a7d…901b" class="font-label text-label-sm text-primary shrink-0">Ver →</button>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Laboratorios · 04 dic 2026 · SHA-256 verificado</span>
+        <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Compartido: Sí</span>
+        </div>
+      </div>
+
+      <div data-m-cat="img" class="py-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-on-surface truncate">Rx_Torax_PA_18feb2026.dcm</span>
+          <button type="button" data-m-open-doc="Rx_Torax_PA_18feb2026.dcm|Campos pulmonares aireados, sin infiltrados.|18 feb · Radiología|8c1b…77d0" class="font-label text-label-sm text-primary shrink-0">Ver →</button>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Imágenes · 18 feb 2026 · SHA-256 verificado</span>
+        <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Solo clínica</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Navegación inferior flotante tipo pill -->
+    <nav aria-label="Navegación móvil" class="fixed bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav z-20">
+      <a href="../agenda-movil/AgendaMovil.html" aria-label="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+      </a>
+      <a href="../pacientes-movil/PacientesMovil.html" aria-label="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+      </a>
+      <a href="../mensajes-movil/MensajesMovil.html" aria-label="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+      </a>
+      <a href="../especialidades-alt-a-movil/EspecialidadUnificadaMovil.html" aria-label="Expediente" aria-current="page" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">folder_open</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Modal Visor móvil -->
+  <div id="m-doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-dv-title" class="hidden fixed inset-0 z-50 bg-on-surface/20 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-sm rounded-xl bg-surface border border-outline-subtle p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="m-dv-title" class="font-title text-title-md text-on-surface truncate">Espirometria.pdf</h2>
+        <button id="m-dv-close" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full hover:bg-surface-neutral flex items-center justify-center text-on-surface-muted">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-sm rounded bg-surface-hover border border-outline-subtle font-body text-body-sm text-on-surface" id="m-dv-preview">FEV1/FVC 81%</div>
+      <p class="font-body text-body-sm text-on-surface-muted tabular-nums" id="m-dv-meta">14 dic · SHA-256: 9f4e…c82a</p>
+      <button id="m-dv-ai" type="button" class="w-full py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">auto_awesome</span>
+        <span>Extraer valores al borrador con IA</span>
+      </button>
+      <p id="m-dv-fb" hidden class="font-label text-label-sm text-on-status-confirmed">Valores extraídos al borrador SOAP.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const mBtn = document.getElementById('m-profile-btn');
+      const mPop = document.getElementById('m-profile-popover');
+      mBtn.addEventListener('click', (e) => { e.stopPropagation(); mPop.hidden = !mPop.hidden; });
+      document.addEventListener('click', (e) => { if (!mPop.hidden && !mPop.contains(e.target) && e.target !== mBtn) mPop.hidden = true; });
+
+      const modal = document.getElementById('m-doc-modal');
+      document.querySelectorAll('[data-m-open-doc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [t, p, m, h] = btn.dataset.mOpenDoc.split('|');
+          document.getElementById('m-dv-title').textContent = t;
+          document.getElementById('m-dv-preview').textContent = p;
+          document.getElementById('m-dv-meta').textContent = m + ' · SHA-256: ' + h;
+          document.getElementById('m-dv-fb').hidden = true;
+          modal.hidden = false;
+          modal.classList.remove('hidden');
+        });
+      });
+      document.getElementById('m-dv-close').addEventListener('click', () => { modal.hidden = true; modal.classList.add('hidden'); });
+      document.getElementById('m-dv-ai').addEventListener('click', () => { document.getElementById('m-dv-fb').hidden = false; });
+    })();
+  </script>
+
+
+
+</body></html>

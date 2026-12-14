@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kura — Abierto en Recepción · Clínica Médica La Reforma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navegación lateral izquierda -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10" aria-hidden="true"></div>
+      <nav aria-label="Secciones de la clínica" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../agenda/AgendaDelDia.html" aria-label="Agenda" aria-current="page" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+        <a href="../pacientes/Pacientes.html" aria-label="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+        <a href="../mensajes/Mensajes.html" aria-label="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+      </nav>
+      <div class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center">AR</div>
+    </aside>
+
+    <!-- Fondo: Agenda de Recepción -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-xl">
+      <header class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="inline-flex items-center gap-gutter-sm min-w-0">
+            <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+            <span class="font-title text-title-md text-on-surface truncate">Clínica Médica La Reforma</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted shrink-0">Zona 10</span>
+          </div>
+          <div class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-md">
+            <span>Srta. Rodríguez · Recepción</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface">Bienvenida, Srta. Rodríguez</h1>
+            <p class="font-body text-body-md text-on-surface-muted tabular-nums">Agenda · Lunes 14 de diciembre · 2 doctores</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded bg-surface-neutral font-label text-label-md text-on-surface">Lunes 14 de diciembre</span>
+            <span class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md">+ Nueva cita</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="p-gutter-md rounded-xl border border-outline-subtle bg-surface-hover flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-on-surface">Dra. Valeria Montes</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Cardiología · Clínica 204</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface border border-outline-subtle font-label text-label-sm tabular-nums">5 citas hoy</span>
+        </div>
+        <div class="p-gutter-md rounded-xl border border-outline-subtle bg-surface-hover flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-on-surface">Dr. Alejandro Rodas</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Neumología · Clínica 208</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface border border-outline-subtle font-label text-label-sm tabular-nums">4 citas hoy</span>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-outline-subtle bg-surface overflow-hidden">
+        <div class="px-gutter-md py-gutter-sm bg-surface-hover border-b border-outline-subtle flex items-center justify-between">
+          <span class="font-title text-title-md text-on-surface">Citas de hoy</span>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums">9 programadas</span>
+        </div>
+        <div class="divide-y divide-outline-subtle">
+          <div class="px-gutter-md py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-lg">
+              <span class="font-label text-label-md text-primary tabular-nums w-14">08:30</span>
+              <div>
+                <p class="font-title text-title-md text-on-surface">María José Castellanos</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Dra. Montes · Control Cardiología</p>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">En sala</span>
+          </div>
+          <div class="px-gutter-md py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-lg">
+              <span class="font-label text-label-md text-on-surface-muted tabular-nums w-14">09:30</span>
+              <div>
+                <p class="font-title text-title-md text-on-surface">Carlos Enrique Morales</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Dr. Rodas · Espirometría y control</p>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Confirmada</span>
+          </div>
+          <div class="px-gutter-md py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-lg">
+              <span class="font-label text-label-md text-on-surface-muted tabular-nums w-14">10:00</span>
+              <div>
+                <p class="font-title text-title-md text-on-surface">Lucía Fernanda Asturias</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Dra. Montes · Evaluación preoperatoria</p>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Confirmada</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Velo suave y difuminado sobre la Agenda para contraste y foco claro -->
+    <div class="fixed inset-0 bg-on-surface/12 backdrop-blur-[3px] z-30" aria-hidden="true"></div>
+
+    <!-- VENTANA FLOTANTE DE KURA: 410px, margen 20px (top-5 right-5 bottom-5), esquinas 24px, crema #FAF2EF, sombra cálida -->
+    <aside aria-label="Kura" class="fixed top-5 right-5 bottom-5 w-[410px] z-40 rounded-3xl bg-surface-hover border border-outline-subtle shadow-[0_20px_50px_rgba(67,42,30,0.12)] flex flex-col justify-between overflow-hidden">
+
+      <!-- Encabezado respirable -->
+      <div class="px-gutter-lg pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-outline-subtle bg-surface-hover">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <!-- Mascota oficial de Kura (42px) -->
+          <div class="w-[42px] h-[42px] rounded-full overflow-hidden bg-surface-neutral shrink-0">
+            <img src="../../../../frontend/src/assets/kura-mascot.jpg" alt="Kura" class="w-full h-full object-cover object-center">
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">Kura</h2>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Agenda de hoy · 2 doctores</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" title="Nueva charla" aria-label="Nueva charla" class="w-9 h-9 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_square</span>
+          </button>
+          <a href="../kura-cerrado/KuraCerrado.html" title="Cerrar" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface flex items-center justify-center font-title text-title-md">×</a>
+        </div>
+      </div>
+
+      <!-- Hilo espacioso con burbujas muy redondeadas (rounded-2xl) -->
+      <div id="kura-thread" class="flex-1 overflow-y-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+        <!-- Saludo cálido de Kura -->
+        <div class="self-start max-w-[88%] px-gutter-md py-gutter-sm rounded-2xl bg-surface border border-outline-subtle font-body text-body-sm text-on-surface">
+          Hola Ana, ¿en qué te ayudo con la agenda hoy?
+        </div>
+
+        <!-- Pregunta de recepción -->
+        <div class="self-end max-w-[88%] px-gutter-md py-gutter-sm rounded-2xl bg-primary text-on-primary font-body text-body-sm">
+          ¿Cuándo tienen espacio seguido la Dra. Montes y el Dr. Rodas esta semana?
+        </div>
+
+        <!-- Respuesta de Kura con 2 opciones limpias -->
+        <div class="self-start w-full p-gutter-md rounded-2xl bg-surface border border-outline-subtle flex flex-col gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface">Tienen estos dos bloques seguidos:</p>
+          <div class="p-gutter-sm rounded-xl bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+            <div class="font-body text-body-sm text-on-surface tabular-nums">
+              <p class="font-title text-label-md">Jueves 17 dic</p>
+              <p class="text-on-surface-muted">09:00 Dra. Montes · 09:30 Dr. Rodas</p>
+            </div>
+            <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0">Agendar esta opción</button>
+          </div>
+          <div class="p-gutter-sm rounded-xl bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+            <div class="font-body text-body-sm text-on-surface tabular-nums">
+              <p class="font-title text-label-md">Viernes 18 dic</p>
+              <p class="text-on-surface-muted">10:30 Dra. Montes · 11:00 Dr. Rodas</p>
+            </div>
+            <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm shrink-0">Agendar esta opción</button>
+          </div>
+        </div>
+
+        <!-- Petición de agendar a Carlos Morales -->
+        <div class="self-end max-w-[88%] px-gutter-md py-gutter-sm rounded-2xl bg-primary text-on-primary font-body text-body-sm">
+          Agéndale a Carlos Morales con el Dr. Rodas mañana a las 10:00 y mándale confirmación.
+        </div>
+
+        <!-- Tarjeta blanca redondeada de confirmación -->
+        <div class="self-start w-full p-gutter-md rounded-2xl bg-surface border border-outline-strong flex flex-col gap-gutter-sm">
+          <p class="font-title text-title-md text-on-surface">Confirmar cita para Carlos Morales</p>
+          <p class="font-body text-body-sm text-on-surface-muted tabular-nums">
+            Mar 15 dic, 10:00 · Dr. Rodas + aviso por WhatsApp
+          </p>
+          <div id="rec-actions" class="flex items-center justify-end gap-gutter-xs pt-gutter-xs">
+            <button id="rec-cancel" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-hover border border-outline-subtle text-on-surface font-label text-label-sm">Cancelar</button>
+            <button id="rec-confirm" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Confirmar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie: 2 sugerencias discretas + cápsula de entrada + micro-nota -->
+      <div class="px-gutter-lg pt-gutter-sm pb-gutter-md border-t border-outline-subtle bg-surface-hover flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" class="kura-pill px-gutter-sm py-0.5 rounded-full bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted hover:text-on-surface">Pacientes sin confirmar</button>
+          <button type="button" class="kura-pill px-gutter-sm py-0.5 rounded-full bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted hover:text-on-surface">Próximo hueco libre</button>
+        </div>
+
+        <form id="kura-form" class="pl-gutter-md pr-gutter-xs py-gutter-xs rounded-full bg-surface border border-outline-strong flex items-center gap-gutter-xs">
+          <input id="kura-input" type="text" placeholder="Escríbele a Kura…" class="flex-1 min-w-0 border-0 bg-transparent px-0 py-gutter-xs font-body text-body-sm text-on-surface focus:ring-0">
+          <button type="button" aria-label="Dictar por voz" class="w-8 h-8 rounded-full hover:bg-surface-hover text-on-surface-muted flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">mic</span>
+          </button>
+          <button type="submit" aria-label="Enviar" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+          </button>
+        </form>
+
+        <p class="font-body text-label-sm text-on-surface-muted text-center">
+          Solo muestra agenda y recepción (sin datos clínicos).
+        </p>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const actions = document.getElementById('rec-actions');
+      document.getElementById('rec-confirm').addEventListener('click', () => {
+        actions.innerHTML = '<span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Cita confirmada y WhatsApp enviado</span>';
+      });
+      document.getElementById('rec-cancel').addEventListener('click', () => {
+        actions.innerHTML = '<span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Cancelada</span>';
+      });
+      document.querySelectorAll('.kura-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('kura-input');
+          inp.value = btn.textContent;
+          inp.focus();
+        });
+      });
+      document.getElementById('kura-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('kura-input');
+        const q = inp.value.trim();
+        if (!q) return;
+        const msg = document.createElement('div');
+        msg.className = 'self-end max-w-[88%] px-gutter-md py-gutter-sm rounded-2xl bg-primary text-on-primary font-body text-body-sm';
+        msg.textContent = q;
+        document.getElementById('kura-thread').appendChild(msg);
+        inp.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

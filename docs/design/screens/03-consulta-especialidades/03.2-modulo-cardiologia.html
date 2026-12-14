@@ -1,0 +1,984 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo de Cardiología — Expediente Unificado · Clínica Médica La Reforma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navegación lateral izquierda: idéntica al shell, Expediente activo -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10" aria-hidden="true"></div>
+
+      <nav aria-label="Secciones de la clínica" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../agenda/AgendaDelDia.html" aria-label="Agenda" title="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+
+        <a href="../pacientes/Pacientes.html" aria-label="Pacientes" title="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+
+        <a href="../mensajes/Mensajes.html" aria-label="Bandeja de WhatsApp" title="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+
+        <a href="../expediente/Expediente.html" aria-label="Expediente" aria-current="page" title="Expediente" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">folder_open</span>
+        </a>
+      </nav>
+
+      <div class="relative">
+        <button id="profile-trigger" type="button" aria-label="Perfil Dra. Montes" aria-expanded="false" aria-haspopup="dialog" class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center hover:bg-surface-neutral transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">VM</span>
+        </button>
+
+        <div id="profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute left-12 bottom-0 w-60 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-20 flex flex-col gap-gutter-sm">
+          <div class="pb-gutter-sm border-b border-outline-subtle">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dra. Valeria Montes</p>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Médico · Cardiología</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal: Opción A adaptada a Cardiología -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-lg">
+
+      <!-- Barra superior white-label -->
+      <header class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="relative">
+            <button id="org-switcher-btn" type="button" aria-expanded="false" aria-haspopup="dialog" class="inline-flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs -ml-gutter-xs rounded-lg hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0" aria-hidden="true">
+                <span id="org-initials" data-design-text-token="label-md">LR</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span id="org-name-label" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Clínica Médica La Reforma</span>
+                <span id="org-branch-label" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap" data-design-text-token="label-sm">Zona 10</span>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">expand_more</span>
+            </button>
+
+            <div id="org-switcher-popover" hidden role="dialog" aria-label="Cambiar de organización o clínica" class="absolute left-0 mt-gutter-xs w-96 p-gutter-md rounded-xl bg-surface border border-outline-subtle z-30 flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Organización activa</span>
+                <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+                    <div class="min-w-0">
+                      <p class="font-title text-title-md text-on-surface truncate">Clínica Médica La Reforma</p>
+                      <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 10 · Cardiología</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-label="Activa" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 500;">check</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Otras organizaciones</span>
+                <button type="button" data-org-switch="Consultorio Privado Dra. Montes|Zona 14|DM" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">DM</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Consultorio Privado Dra. Montes</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 14 · Propietaria / Médico</p>
+                  </div>
+                </button>
+                <button type="button" data-org-switch="Centro Médico Vista Hermosa|Zona 15|VH" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">VH</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Centro Médico Vista Hermosa</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 15 · Médico invitado</p>
+                  </div>
+                </button>
+              </div>
+
+              <div id="org-pending-invitations" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Invitaciones pendientes</span>
+                <div id="invite-san-lucas" class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+                  <div>
+                    <p class="font-body text-body-md text-on-surface">Clínica San Lucas · Antigua</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Invitación como Médico · Cardiología</p>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" data-invite-action="accept" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Aceptar</button>
+                    <button type="button" data-invite-action="reject" class="px-gutter-sm py-gutter-xs rounded bg-surface text-on-surface-muted font-label text-label-sm border border-outline-subtle hover:bg-surface-neutral">Rechazar</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-muted pt-gutter-xs border-t border-outline-subtle">
+                Al cambiar de organización se actualizan agenda, pacientes y permisos de esa clínica.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Dra. Montes · Cardiología</span>
+          </div>
+        </div>
+
+        <!-- Cabecera del paciente + Control de Alcance -->
+        <div class="flex flex-col gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a href="../pacientes/Pacientes.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">arrow_back</span>
+                  <span data-design-text-token="label-md">Pacientes</span>
+                </a>
+                <span class="text-outline-strong" aria-hidden="true">/</span>
+                <span class="font-label text-label-sm text-on-surface-muted">Mismo paciente · Vista de Cardiología</span>
+                <button id="spotlight-trigger" data-component-id="spotlight-trigger" type="button" class="inline-flex items-center justify-between gap-gutter-md px-gutter-sm py-gutter-xs rounded-lg bg-surface-neutral border border-outline-subtle hover:bg-surface-hover text-on-surface-muted transition-colors duration-state-change whitespace-nowrap">
+                  <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+                    <span>Buscar paciente, receta o ECG…</span>
+                  </span>
+                  <kbd class="px-gutter-xs py-0.5 rounded bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted tabular-nums">⌘K</kbd>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                  María José Castellanos
+                </h1>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">
+                  Alergia: Penicilina
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">
+                54 años · Femenino · DPI 2384 91023 0101 · +502 5514-8920 · Sangre O+
+              </p>
+            </div>
+
+            <!-- Signos vitales más recientes -->
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <div class="px-gutter-md py-gutter-sm rounded-md bg-surface-hover border border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Presión arterial</span>
+                <p id="banner-bp" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">124/78 mmHg</p>
+              </div>
+              <div class="px-gutter-md py-gutter-sm rounded-md bg-surface-hover border border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">SpO₂ basal</span>
+                <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">97%</p>
+              </div>
+              <div class="px-gutter-md py-gutter-sm rounded-md bg-surface-hover border border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Frecuencia</span>
+                <p id="banner-hr" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">72 lpm</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerta clínica cruzada entre especialidades -->
+          <div role="status" class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-status-pending text-on-status-pending">
+            <div class="flex items-start sm:items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">warning</span>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">
+                <strong class="font-label">Alerta clínica cruzada · Neumología:</strong> Diagnóstico activo de Asma bronquial en control con Budesonida/Formoterol — evitar betabloqueadores no selectivos.
+              </p>
+            </div>
+            <button id="cross-alert-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface text-on-status-pending font-label text-label-sm whitespace-nowrap hover:opacity-90">
+              Ver contexto en expediente
+            </button>
+          </div>
+
+          <!-- Interruptor de alcance: Mi especialidad vs Expediente completo -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Alcance de vista:</span>
+              <div role="tablist" aria-label="Alcance del expediente" class="inline-flex items-center p-gutter-xs rounded-full bg-surface border border-outline-subtle gap-gutter-xs">
+                <button id="scope-mine-btn" type="button" role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+                  Mi especialidad: Cardiología
+                </button>
+                <button id="scope-all-btn" type="button" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+                  Expediente completo (4 especialidades)
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button id="add-cardio-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 whitespace-nowrap">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">add</span>
+                <span>Registrar ECG / control</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MÓDULO INTEGRADO DE CARDIOLOGÍA DENTRO DEL EXPEDIENTE -->
+      <section aria-label="Panel clínico de Cardiología" class="flex flex-col gap-gutter-lg">
+
+        <!-- 4 KPIs propios de Cardiología -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Fracción de eyección (FEVI)</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="kpi-fevi-val" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">62%</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Conservada</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Ecocardiograma · 04 dic</span>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Presión arterial</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="kpi-bp-val" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">124/78</span>
+              <span class="font-label text-label-sm text-on-status-confirmed">En meta</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Meta &lt;130/80 mmHg</span>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Frecuencia cardíaca</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="kpi-hr-val" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">72 lpm</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Sinusal</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">QTc 412 ms · Sin arritmias</span>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Colesterol LDL</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="kpi-ldl-val" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">94 mg/dL</span>
+              <span class="font-label text-label-sm text-on-status-confirmed tabular-nums">-18% vs ago</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Meta &lt;100 mg/dL</span>
+          </div>
+        </div>
+
+        <!-- GRÁFICA MAESTRA HEMODINÁMICA + LÍNEA DE TIEMPO FARMACOLÓGICA -->
+        <div class="p-gutter-md rounded-xl bg-surface border border-outline-subtle flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Gráfica Maestra Hemodinámica y Línea de Tiempo Farmacológica</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Presión sistólica (PAS), diastólica (PAD) y frecuencia cardíaca (FC) sincronizadas con cambios de tratamiento</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-muted">
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span> Toma en clínica</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-on-status-in-room inline-block"></span> AMPA en casa</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-0.5 bg-outline-strong inline-block"></span> FC (lpm)</span>
+            </div>
+          </div>
+
+          <!-- Serie temporal SVG -->
+          <div class="w-full rounded-lg bg-surface-hover p-gutter-md border border-outline-subtle flex flex-col gap-gutter-sm">
+            <svg viewBox="0 0 780 185" class="w-full h-44" role="img" aria-label="Evolución hemodinámica PAS, PAD y FC">
+              <line x1="50" y1="25" x2="750" y2="25" stroke="#E9E1DE" stroke-width="1"></line>
+              <line x1="50" y1="65" x2="750" y2="65" stroke="#E9E1DE" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="50" y1="105" x2="750" y2="105" stroke="#E9E1DE" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="50" y1="145" x2="750" y2="145" stroke="#D4C3BD" stroke-width="1"></line>
+              <text x="12" y="29" fill="#504440" font-size="10" font-family="Instrument Sans">150</text>
+              <text x="12" y="69" fill="#504440" font-size="10" font-family="Instrument Sans">130</text>
+              <text x="12" y="109" fill="#504440" font-size="10" font-family="Instrument Sans">90</text>
+              <text x="12" y="149" fill="#504440" font-size="10" font-family="Instrument Sans">60</text>
+
+              <!-- PAS -->
+              <polyline points="80,44 210,50 340,58 470,64 600,72 720,74" fill="none" stroke="#432A1E" stroke-width="2.5"></polyline>
+              <!-- PAD -->
+              <polyline points="80,106 210,110 340,114 470,116 600,120 720,122" fill="none" stroke="#1B3434" stroke-width="2"></polyline>
+              <!-- FC -->
+              <polyline points="80,121 210,124 340,126 470,129 600,130 720,131" fill="none" stroke="#D4C3BD" stroke-width="1.5" stroke-dasharray="4 3"></polyline>
+
+              <!-- Marcadores Clínica (#432A1E) vs AMPA (#1B3434) -->
+              <circle cx="80" cy="44" r="4.5" fill="#432A1E"></circle>
+              <circle cx="210" cy="50" r="4.5" fill="#1B3434"></circle>
+              <circle cx="340" cy="58" r="4.5" fill="#432A1E"></circle>
+              <circle cx="470" cy="64" r="4.5" fill="#1B3434"></circle>
+              <circle cx="600" cy="72" r="4.5" fill="#432A1E"></circle>
+              <circle cx="720" cy="74" r="4.5" fill="#1B3434"></circle>
+
+              <circle cx="80" cy="106" r="3.5" fill="#432A1E"></circle>
+              <circle cx="210" cy="110" r="3.5" fill="#1B3434"></circle>
+              <circle cx="340" cy="114" r="3.5" fill="#432A1E"></circle>
+              <circle cx="470" cy="116" r="3.5" fill="#1B3434"></circle>
+              <circle cx="600" cy="120" r="3.5" fill="#432A1E"></circle>
+              <circle cx="720" cy="122" r="3.5" fill="#1B3434"></circle>
+
+              <text x="65" y="168" fill="#504440" font-size="10" font-family="Instrument Sans">10 abr</text>
+              <text x="195" y="168" fill="#504440" font-size="10" font-family="Instrument Sans">12 jun</text>
+              <text x="325" y="168" fill="#504440" font-size="10" font-family="Instrument Sans">15 ago</text>
+              <text x="455" y="168" fill="#504440" font-size="10" font-family="Instrument Sans">04 oct</text>
+              <text x="585" y="168" fill="#504440" font-size="10" font-family="Instrument Sans">04 dic</text>
+              <text x="705" y="168" fill="#504440" font-size="10" font-family="Instrument Sans">14 dic</text>
+            </svg>
+
+            <!-- Línea de tiempo farmacológica sincronizada -->
+            <div class="pt-gutter-xs border-t border-outline-subtle flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Esquema farmacológico por período</span>
+              <div class="grid grid-cols-12 gap-gutter-xs font-label text-label-sm tabular-nums">
+                <div class="col-span-5 px-gutter-sm py-1 rounded bg-surface border border-outline-subtle text-on-surface truncate">Abr–Ago: Losartán 50 mg c/24h</div>
+                <div class="col-span-7 px-gutter-sm py-1 rounded bg-primary text-on-primary truncate">Ago–Dic: Valsartán / Amlodipino 160/5 mg + Atorvastatina 20 mg</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trazado ECG + Resumen Ecocardiograma + Holter/MAPA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-5 p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Electrocardiograma (DII)</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Ritmo sinusal · PR 160 ms · QRS 88 ms · QTc 412 ms</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Normal</span>
+            </div>
+
+            <div class="w-full rounded-md bg-surface-hover p-gutter-md border border-outline-subtle">
+              <svg viewBox="0 0 460 150" class="w-full h-32" role="img" aria-label="Trazado electrocardiográfico en derivación II">
+                <line x1="0" y1="38" x2="460" y2="38" stroke="#E9E1DE" stroke-width="1"></line>
+                <line x1="0" y1="75" x2="460" y2="75" stroke="#E9E1DE" stroke-width="1"></line>
+                <line x1="0" y1="112" x2="460" y2="112" stroke="#E9E1DE" stroke-width="1"></line>
+                <path d="M 10 85 L 35 85 Q 42 75 49 85 L 62 85 L 67 93 L 74 28 L 81 102 L 87 85 L 105 85 Q 116 68 128 85 L 160 85 Q 167 75 174 85 L 187 85 L 192 93 L 199 28 L 206 102 L 212 85 L 230 85 Q 241 68 253 85 L 285 85 Q 292 75 299 85 L 312 85 L 317 93 L 324 28 L 331 102 L 337 85 L 355 85 Q 366 68 378 85 L 445 85" fill="none" stroke="#432A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ecocardiograma 2D</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">04 dic 2026 · Estudio basal</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted">Eco 2D</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-sm rounded-md bg-surface-hover border border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted">FEVI</span>
+                <p class="font-title text-title-md text-on-surface tabular-nums">62%</p>
+              </div>
+              <div class="p-gutter-sm rounded-md bg-surface-hover border border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted">TAPSE</span>
+                <p class="font-title text-title-md text-on-surface tabular-nums">21 mm</p>
+              </div>
+              <div class="p-gutter-sm rounded-md bg-surface-hover border border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted">PSAP estimada</span>
+                <p class="font-title text-title-md text-on-surface tabular-nums">24 mmHg</p>
+              </div>
+              <div class="p-gutter-sm rounded-md bg-surface-hover border border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted">Valvulopatías</span>
+                <p class="font-title text-title-md text-on-surface">Sin lesión</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Holter 24h y MAPA</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Monitorización ambulatoria</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs font-body text-body-sm tabular-nums">
+              <div class="flex items-center justify-between py-gutter-xs border-b border-outline-subtle">
+                <span class="text-on-surface-muted">Carga extrasístoles</span>
+                <span class="font-medium text-on-surface">0.4% EV aisladas</span>
+              </div>
+              <div class="flex items-center justify-between py-gutter-xs border-b border-outline-subtle">
+                <span class="text-on-surface-muted">Pausas &gt;2.0 s</span>
+                <span class="font-medium text-on-status-confirmed">0 pausas</span>
+              </div>
+              <div class="flex items-center justify-between py-gutter-xs">
+                <span class="text-on-surface-muted">Patrón nocturno MAPA</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Dipper (-14%)</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted">Opciones de patrón: Dipper / Non-dipper / Riser.</p>
+          </div>
+        </div>
+
+        <!-- CALCULADORAS CLÍNICAS DE CARDIOLOGÍA -->
+        <div class="p-gutter-md rounded-xl bg-surface border border-outline-subtle flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Calculadoras clínicas de Cardiología</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted">Cálculo determinista · Auto-alimentado del expediente</span>
+            </div>
+            <button id="insert-cardio-calc-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Insertar en nota SOAP</button>
+          </div>
+
+          <div role="tablist" aria-label="Calculadoras de Cardiología" class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" role="tab" data-ccalc="score2" aria-selected="true" class="ccalc-tab px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">SCORE2 / ASCVD</button>
+            <button type="button" role="tab" data-ccalc="chad" aria-selected="false" class="ccalc-tab px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">CHA₂DS₂-VASc + HAS-BLED</button>
+            <button type="button" role="tab" data-ccalc="nyha" aria-selected="false" class="ccalc-tab px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">NYHA / AHA-ACC</button>
+            <button type="button" role="tab" data-ccalc="qtc" aria-selected="false" class="ccalc-tab px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">QTc (Fridericia/Bazett)</button>
+            <button type="button" role="tab" data-ccalc="tfg" aria-selected="false" class="ccalc-tab px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">TFG (CKD-EPI)</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle">
+            <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm font-body text-body-sm tabular-nums">
+              <div>
+                <span class="block font-label text-label-sm text-on-surface-muted">Edad / Sexo</span>
+                <span id="ccalc-p1" class="font-title text-title-md text-on-surface">54 años · Fem</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-sm text-on-surface-muted">PAS actual</span>
+                <span id="ccalc-p2" class="font-title text-title-md text-on-surface">124 mmHg</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-sm text-on-surface-muted">Col. Total / HDL</span>
+                <span id="ccalc-p3" class="font-title text-title-md text-on-surface">178 / 52 mg/dL</span>
+              </div>
+              <div>
+                <span class="block font-label text-label-sm text-on-surface-muted">Tabaquismo / DM</span>
+                <span id="ccalc-p4" class="font-title text-title-md text-on-surface">No / No</span>
+              </div>
+            </div>
+            <div class="lg:col-span-4 p-gutter-sm rounded-md bg-surface border border-outline-subtle flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-muted">Resultado</span>
+                <span id="ccalc-result" class="font-headline text-headline-md text-primary tabular-nums">3.8%</span>
+              </div>
+              <p id="ccalc-interp" class="font-body text-body-sm text-on-surface-muted">Riesgo cardiovascular a 10 años moderado. Mantener meta LDL &lt;100 mg/dL.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla cardiovascular + Compositor de nota y receta -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Histórico cardiovascular</h2>
+                <span id="cardio-count" class="font-label text-label-sm text-on-surface-muted tabular-nums">3 controles</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-subtle font-label text-label-sm text-on-surface-muted">
+                      <th class="py-gutter-sm pr-gutter-md">Fecha</th>
+                      <th class="py-gutter-sm pr-gutter-md">PA</th>
+                      <th class="py-gutter-sm pr-gutter-md">FC</th>
+                      <th class="py-gutter-sm pr-gutter-md">FEVI</th>
+                      <th class="py-gutter-sm">LDL</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cardio-tbody" class="font-body text-body-sm text-on-surface tabular-nums divide-y divide-outline-subtle">
+                    <tr>
+                      <td class="py-gutter-sm pr-gutter-md font-medium">04 dic 2026</td>
+                      <td class="py-gutter-sm pr-gutter-md">124/78</td>
+                      <td class="py-gutter-sm pr-gutter-md">72 lpm</td>
+                      <td class="py-gutter-sm pr-gutter-md">62%</td>
+                      <td class="py-gutter-sm">94 mg/dL</td>
+                    </tr>
+                    <tr>
+                      <td class="py-gutter-sm pr-gutter-md">15 ago 2026</td>
+                      <td class="py-gutter-sm pr-gutter-md">132/84</td>
+                      <td class="py-gutter-sm pr-gutter-md">76 lpm</td>
+                      <td class="py-gutter-sm pr-gutter-md">60%</td>
+                      <td class="py-gutter-sm">115 mg/dL</td>
+                    </tr>
+                    <tr>
+                      <td class="py-gutter-sm pr-gutter-md">10 abr 2026</td>
+                      <td class="py-gutter-sm pr-gutter-md">138/88</td>
+                      <td class="py-gutter-sm pr-gutter-md">79 lpm</td>
+                      <td class="py-gutter-sm pr-gutter-md">60%</td>
+                      <td class="py-gutter-sm">128 mg/dL</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Contexto de otras especialidades (visible solo en Expediente completo) -->
+            <div id="other-specialties-panel" hidden class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Notas de otras especialidades</h2>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted">Vista interdisciplinaria</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <article class="p-gutter-md rounded-md bg-surface border border-outline-subtle flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-primary">Neumología · Dr. Rodas</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums">14 dic 2026</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface">
+                    Espirometría con FEV1 86% y relación FEV1/FVC 81%. Asma leve controlada con Budesonida/Formoterol.
+                  </p>
+                </article>
+
+                <article class="p-gutter-md rounded-md bg-surface border border-outline-subtle flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-primary">Gastroenterología · Dr. Mejía</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums">12 oct 2026</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface">
+                    ERGE leve tratado con Esomeprazol 20 mg en ayunas. Sin episodios de dolor torácico atípico.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documentar en Cardiología -->
+          <div class="lg:col-span-5 p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-md h-fit">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Documentar en Cardiología</h2>
+              <span class="font-label text-label-sm text-on-surface-muted">Hoy · 10:30</span>
+            </div>
+
+            <form id="note-form" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="clinical-note" class="font-label text-label-md text-on-surface">Evolución clínica</label>
+                <textarea id="clinical-note" rows="3" class="w-full rounded-md border border-outline-subtle bg-surface px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">Sin disnea de esfuerzo ni palpitaciones. Ruidos cardíacos rítmicos sin soplos. Presión arterial en meta terapéutica.</textarea>
+              </div>
+
+              <div class="p-gutter-sm rounded-md bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface">Receta médica vinculada</span>
+                  <label class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-muted cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline-strong text-primary focus:ring-0">
+                    <span>Consultable por IA</span>
+                  </label>
+                </div>
+                <input type="text" aria-label="Medicamento y posología" value="Losartán 50 mg · 1 tableta cada 24 h + Atorvastatina 20 mg nocturna" class="w-full rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </div>
+
+              <div class="flex items-center justify-end gap-gutter-sm">
+                <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">
+                  Guardar en expediente
+                </button>
+              </div>
+            </form>
+
+            <div id="saved-toast" hidden class="p-gutter-sm rounded-md bg-status-confirmed text-on-status-confirmed font-label text-label-sm">
+              Nota y receta de Cardiología guardadas en el expediente.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal interactivo para registrar ECG / Control Cardiovascular -->
+  <div id="cardio-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 backdrop-blur-sm flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="cardio-modal-title">
+    <div class="w-full max-w-lg rounded-xl bg-surface border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="cardio-modal-title" class="font-headline text-headline-md text-on-surface">Registrar control cardiovascular</h2>
+          <p class="font-body text-body-sm text-on-surface-muted">Módulo de Cardiología · Actualiza KPIs e histórico al guardar</p>
+        </div>
+        <button id="close-cardio-btn" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full hover:bg-surface-neutral flex items-center justify-center text-on-surface-muted">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="cardio-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          Presión arterial (mmHg)
+          <input id="in-bp" type="text" value="120/76" class="rounded-md border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm tabular-nums focus:border-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          Frecuencia cardíaca (lpm)
+          <input id="in-hr" type="number" value="68" class="rounded-md border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm tabular-nums focus:border-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          FEVI (%)
+          <input id="in-fevi" type="number" value="63" class="rounded-md border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm tabular-nums focus:border-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          Colesterol LDL (mg/dL)
+          <input id="in-ldl" type="number" value="88" class="rounded-md border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm tabular-nums focus:border-primary focus:ring-0">
+        </label>
+
+        <div class="sm:col-span-2 flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-cardio-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-md hover:bg-surface-hover">Cancelar</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Guardar en módulo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const scopeMineBtn = document.getElementById('scope-mine-btn');
+    const scopeAllBtn = document.getElementById('scope-all-btn');
+    const otherPanel = document.getElementById('other-specialties-panel');
+
+    function setScope(mode) {
+      const isMine = mode === 'mine';
+      scopeMineBtn.setAttribute('aria-selected', String(isMine));
+      scopeAllBtn.setAttribute('aria-selected', String(!isMine));
+      if (isMine) {
+        scopeMineBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+        scopeAllBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+        otherPanel.hidden = true;
+      } else {
+        scopeAllBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+        scopeMineBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+        otherPanel.hidden = false;
+      }
+    }
+
+    scopeMineBtn.addEventListener('click', () => setScope('mine'));
+    scopeAllBtn.addEventListener('click', () => setScope('all'));
+
+    document.getElementById('note-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('saved-toast').hidden = false;
+    });
+
+    const cardioModal = document.getElementById('cardio-modal');
+    document.getElementById('add-cardio-btn').addEventListener('click', () => { cardioModal.hidden = false; });
+    document.getElementById('close-cardio-btn').addEventListener('click', () => { cardioModal.hidden = true; });
+    document.getElementById('cancel-cardio-btn').addEventListener('click', () => { cardioModal.hidden = true; });
+
+    document.getElementById('cardio-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bp = document.getElementById('in-bp').value.trim();
+      const hr = document.getElementById('in-hr').value.trim();
+      const fevi = document.getElementById('in-fevi').value.trim();
+      const ldl = document.getElementById('in-ldl').value.trim();
+
+      document.getElementById('kpi-fevi-val').textContent = fevi + '%';
+      document.getElementById('kpi-bp-val').textContent = bp;
+      document.getElementById('banner-bp').textContent = bp + ' mmHg';
+      document.getElementById('kpi-hr-val').textContent = hr + ' lpm';
+      document.getElementById('banner-hr').textContent = hr + ' lpm';
+      document.getElementById('kpi-ldl-val').textContent = ldl + ' mg/dL';
+
+      const tbody = document.getElementById('cardio-tbody');
+      const tr = document.createElement('tr');
+      tr.className = 'bg-surface-hover';
+      tr.innerHTML =
+        '<td class="py-gutter-sm pr-gutter-md font-medium">Hoy (nuevo)</td>' +
+        '<td class="py-gutter-sm pr-gutter-md">' + bp + '</td>' +
+        '<td class="py-gutter-sm pr-gutter-md">' + hr + ' lpm</td>' +
+        '<td class="py-gutter-sm pr-gutter-md">' + fevi + '%</td>' +
+        '<td class="py-gutter-sm">' + ldl + ' mg/dL</td>';
+      tbody.prepend(tr);
+
+      document.getElementById('cardio-count').textContent = tbody.children.length + ' controles';
+      cardioModal.hidden = true;
+    });
+
+    const orgBtn = document.getElementById('org-switcher-btn');
+    const orgPop = document.getElementById('org-switcher-popover');
+    const profileBtn = document.getElementById('profile-trigger');
+    const profilePop = document.getElementById('profile-popover');
+
+    orgBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = orgPop.hidden;
+      orgPop.hidden = !willOpen;
+      orgBtn.setAttribute('aria-expanded', String(willOpen));
+      profilePop.hidden = true;
+      profileBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = profilePop.hidden;
+      profilePop.hidden = !willOpen;
+      profileBtn.setAttribute('aria-expanded', String(willOpen));
+      orgPop.hidden = true;
+      orgBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    document.querySelectorAll('[data-org-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [name, branch, initials] = btn.dataset.orgSwitch.split('|');
+        document.getElementById('org-name-label').textContent = name;
+        document.getElementById('org-branch-label').textContent = branch;
+        document.getElementById('org-initials').textContent = initials;
+        orgPop.hidden = true;
+        orgBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.querySelectorAll('[data-invite-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = document.getElementById('invite-san-lucas');
+        if (btn.dataset.inviteAction === 'accept') {
+          card.innerHTML = '<p class="font-body text-body-sm text-on-status-confirmed">Invitación aceptada. Ya puedes cambiar a Clínica San Lucas.</p>';
+        } else {
+          card.remove();
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!orgPop.hidden && !orgPop.contains(e.target) && e.target !== orgBtn) {
+        orgPop.hidden = true;
+        orgBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!profilePop.hidden && !profilePop.contains(e.target) && e.target !== profileBtn) {
+        profilePop.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('cross-alert-btn').addEventListener('click', () => {
+      setScope('all');
+      otherPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    (function () {
+      const calcData = {
+        score2: {
+          p1: '54 años · Fem', p2: '124 mmHg', p3: '178 / 52 mg/dL', p4: 'No / No',
+          res: '3.8%', interp: 'Riesgo cardiovascular a 10 años moderado. Mantener meta LDL <100 mg/dL.',
+          soap: 'SCORE2: 3.8% (riesgo moderado a 10 años).'
+        },
+        chad: {
+          p1: '54 años · Fem', p2: 'HTA: Sí (1 pt)', p3: 'IC / ACV: No', p4: 'Función renal normal',
+          res: '2 pts / 1 pt', interp: 'CHA₂DS₂-VASc 2 (HTA + sexo) · HAS-BLED 1 (bajo riesgo hemorrágico).',
+          soap: 'CHA₂DS₂-VASc: 2 pts · HAS-BLED: 1 pt.'
+        },
+        nyha: {
+          p1: 'Disnea habitual: No', p2: 'FEVI: 62%', p3: 'Eco: Sin lesión', p4: 'NT-proBNP: Normal',
+          res: 'NYHA I · Est. B', interp: 'Sin limitación física (NYHA I) · Estadío B AHA/ACC por HTA controlada.',
+          soap: 'Clase funcional NYHA I · Estadío B AHA/ACC.'
+        },
+        qtc: {
+          p1: 'QT medido: 376 ms', p2: 'FC: 72 lpm', p3: 'RR: 833 ms', p4: 'K+ 4.3 mEq/L',
+          res: '412 ms', interp: 'QTc Fridericia 400 ms / Bazett 412 ms. Dentro de rango normal (<460 ms).',
+          soap: 'QTc Bazett: 412 ms (Fridericia 400 ms, normal).'
+        },
+        tfg: {
+          p1: '54 años · Fem', p2: 'Creatinina: 0.82', p3: 'Peso: 64 kg', p4: 'Albuminuria: <30',
+          res: '84 mL/min', interp: 'TFG CKD-EPI 2021: 84 mL/min/1.73m² (G2). Sin ajuste renal requerido.',
+          soap: 'TFG (CKD-EPI): 84 mL/min/1.73m².'
+        }
+      };
+      let activeKey = 'score2';
+      document.querySelectorAll('.ccalc-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeKey = tab.dataset.ccalc;
+          document.querySelectorAll('.ccalc-tab').forEach((t) => {
+            const on = t === tab;
+            t.setAttribute('aria-selected', String(on));
+            t.className = on
+              ? 'ccalc-tab px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm'
+              : 'ccalc-tab px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm';
+          });
+          const d = calcData[activeKey];
+          document.getElementById('ccalc-p1').textContent = d.p1;
+          document.getElementById('ccalc-p2').textContent = d.p2;
+          document.getElementById('ccalc-p3').textContent = d.p3;
+          document.getElementById('ccalc-p4').textContent = d.p4;
+          document.getElementById('ccalc-result').textContent = d.res;
+          document.getElementById('ccalc-interp').textContent = d.interp;
+        });
+      });
+
+      document.getElementById('insert-cardio-calc-btn').addEventListener('click', () => {
+        const note = document.getElementById('clinical-note');
+        const snippet = calcData[activeKey].soap;
+        if (!note.value.includes(snippet)) {
+          note.value = note.value.trim() + ' ' + snippet;
+        }
+        const toast = document.getElementById('saved-toast');
+        toast.textContent = 'Cálculo insertado en la nota clínica.';
+        toast.hidden = false;
+      });
+    })();
+  </script>
+
+  <!-- Módulo reutilizable: Spotlight de búsqueda (⌘K) -->
+  <div id="spotlight-modal" hidden role="dialog" aria-modal="true" aria-label="Búsqueda rápida en Cardiología" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-gutter-md bg-on-surface/20">
+    <div data-component-id="spotlight-panel" class="w-full max-w-xl bg-surface rounded-xl border border-outline-subtle overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm border-b border-outline-subtle">
+        <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+        <input id="spotlight-input" type="search" aria-label="Buscar paciente, receta o ECG" placeholder="Buscar paciente, receta o ECG…" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap">Cardiología</span>
+        <button id="spotlight-close" type="button" aria-label="Cerrar" class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm text-on-surface-muted hover:text-on-surface">ESC</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-hover border-b border-outline-subtle">
+        <button type="button" data-sp-cat="all" class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Todo</button>
+        <button type="button" data-sp-cat="paciente" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Pacientes</button>
+        <button type="button" data-sp-cat="receta" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Recetas</button>
+        <button type="button" data-sp-cat="estudio" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">ECG / Eco</button>
+      </div>
+      <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <button type="button" data-sp-item data-cat="paciente" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">María José Castellanos</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums truncate">DPI 2384 91023 0101 · FEVI 62%</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm shrink-0">Paciente</span>
+        </button>
+        <button type="button" data-sp-item data-cat="receta" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Losartán 50 mg + Atorvastatina 20 mg</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Receta vigente · Dra. Montes</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm shrink-0">Receta</span>
+        </button>
+        <button type="button" data-sp-item data-cat="estudio" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Ecocardiograma Transtorácico · 04 dic 2026</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Ritmo sinusal · QTc 412 ms</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm shrink-0">Estudio</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-hover border-t border-outline-subtle font-label text-label-sm text-on-surface-muted">
+        <span>↑↓ Navegar · ↵ Abrir</span>
+        <span>⌘K</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const modal = document.getElementById('spotlight-modal');
+      const input = document.getElementById('spotlight-input');
+      const items = Array.from(modal.querySelectorAll('[data-sp-item]'));
+      const cats = Array.from(modal.querySelectorAll('[data-sp-cat]'));
+      let activeCat = 'all';
+      function openSp() { modal.hidden = false; modal.classList.remove('hidden'); setTimeout(() => input.focus(), 20); }
+      function closeSp() { modal.hidden = true; modal.classList.add('hidden'); }
+      function filterSp() {
+        const q = (input.value || '').trim().toLowerCase();
+        items.forEach((it) => {
+          const okCat = activeCat === 'all' || (it.dataset.cat || '').includes(activeCat);
+          const okQ = !q || it.textContent.toLowerCase().includes(q);
+          it.hidden = !(okCat && okQ);
+        });
+      }
+      document.getElementById('spotlight-trigger').addEventListener('click', openSp);
+      document.getElementById('spotlight-close').addEventListener('click', closeSp);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSp(); });
+      input.addEventListener('input', filterSp);
+      cats.forEach((c) => c.addEventListener('click', () => {
+        activeCat = c.dataset.spCat;
+        cats.forEach((b) => {
+          const on = b === c;
+          b.className = on ? 'px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm' : 'px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm';
+        });
+        filterSp();
+      }));
+      items.forEach((it) => it.addEventListener('click', closeSp));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.hidden ? openSp() : closeSp(); }
+        else if (e.key === 'Escape' && !modal.hidden) closeSp();
+      });
+    })();
+  </script>
+
+
+</body></html>

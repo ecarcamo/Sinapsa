@@ -1,0 +1,1337 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda — Clínica Médica La Reforma · Zona 10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navegación lateral izquierda: sin línea divisoria vertical, todo sobre el mismo lienzo blanco -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Espaciador superior para centrar verticalmente la cápsula principal -->
+      <div class="w-10 h-10" aria-hidden="true"></div>
+
+      <!-- Cápsula vertical flotante centrada: Recepción solo navega Agenda, Pacientes y WhatsApp -->
+      <nav aria-label="Secciones de la clínica" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="./AgendaDelDia.html" aria-label="Agenda" aria-current="page" title="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+
+        <a href="../pacientes/Pacientes.html" aria-label="Pacientes" title="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+
+        <a href="../mensajes/Mensajes.html" aria-label="Bandeja de WhatsApp" title="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+      </nav>
+
+      <!-- Burbuja circular independiente en la esquina inferior izquierda para perfil -->
+      <div class="relative">
+        <button id="profile-trigger" type="button" aria-label="Perfil de Ana · Recepción" aria-expanded="false" title="Ana Rodríguez · Recepción" class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-md">AR</span>
+        </button>
+
+        <div id="profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute left-12 bottom-0 w-60 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-20 flex flex-col gap-gutter-sm">
+          <div class="pb-gutter-sm border-b border-outline-subtle">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ana Rodríguez</p>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Recepción · Turno matutino</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal continua -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-xl">
+
+      <!-- Encabezado del contenido principal -->
+      <header class="flex flex-col gap-gutter-lg">
+        <!-- Barra superior white-label: selector multi-tenant de organización e indicador estático de usuario -->
+        <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="relative">
+            <button id="org-switcher-btn" type="button" aria-expanded="false" aria-haspopup="dialog" class="inline-flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs -ml-gutter-xs rounded-lg hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0" aria-hidden="true">
+                <span id="org-initials" data-design-text-token="label-md">LR</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span id="org-name-label" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Clínica Médica La Reforma</span>
+                <span id="org-branch-label" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap" data-design-text-token="label-sm">Zona 10</span>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">expand_more</span>
+            </button>
+
+            <div id="org-switcher-popover" hidden role="dialog" aria-label="Cambiar de organización o clínica" class="absolute left-0 mt-gutter-xs w-96 p-gutter-md rounded-xl bg-surface border border-outline-subtle z-30 flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Organización activa</span>
+                <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+                    <div class="min-w-0">
+                      <p class="font-title text-title-md text-on-surface truncate">Clínica Médica La Reforma</p>
+                      <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 10 · Recepción</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-label="Activa" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 500;">check</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Otras organizaciones</span>
+                <button type="button" data-org-switch="Consultorio Privado Dra. Montes|Zona 14|DM" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">DM</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Consultorio Privado Dra. Montes</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 14 · Propietaria / Médico</p>
+                  </div>
+                </button>
+                <button type="button" data-org-switch="Centro Médico Vista Hermosa|Zona 15|VH" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">VH</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Centro Médico Vista Hermosa</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 15 · Médico invitado</p>
+                  </div>
+                </button>
+              </div>
+
+              <div id="org-pending-invitations" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Invitaciones pendientes</span>
+                <div id="invite-san-lucas" class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+                  <div>
+                    <p class="font-body text-body-md text-on-surface">Clínica San Lucas · Antigua</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Invitación como Médico · Cardiología</p>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" data-invite-action="accept" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Aceptar</button>
+                    <button type="button" data-invite-action="reject" class="px-gutter-sm py-gutter-xs rounded bg-surface text-on-surface-muted font-label text-label-sm border border-outline-subtle hover:bg-surface-neutral">Rechazar</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-muted pt-gutter-xs border-t border-outline-subtle">
+                Al cambiar de organización se actualizan agenda, pacientes y permisos de esa clínica.
+              </p>
+            </div>
+          </div>
+
+          <!-- Indicador limpio y estático del usuario y rol activo -->
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-md">
+            <span id="active-role-label" data-design-text-token="label-md">Srta. Rodríguez · Recepción</span>
+          </div>
+        </div>
+
+        <!-- Saludo personalizado protagonista + selector único de fecha + botón primario -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="personalized-greeting" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Bienvenida, Srta. Rodríguez
+            </h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Agenda del día
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <!-- Selector único de fecha -->
+            <div class="relative">
+              <div class="inline-flex items-center rounded bg-surface-neutral p-gutter-xs gap-gutter-xs">
+                <button id="prev-day-btn" type="button" aria-label="Día anterior" class="w-7 h-7 rounded-sm flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chevron_left</span>
+                </button>
+
+                <button id="calendar-toggle-btn" type="button" aria-expanded="false" aria-haspopup="dialog" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+                  <span id="selected-date-label" data-design-text-token="label-lg">Lunes 14 de diciembre</span>
+                </button>
+
+                <button id="next-day-btn" type="button" aria-label="Día siguiente" class="w-7 h-7 rounded-sm flex items-center justify-center text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chevron_right</span>
+                </button>
+              </div>
+
+              <!-- Calendario desplegable limpio -->
+              <div id="calendar-popover" hidden role="dialog" aria-label="Seleccionar fecha" class="absolute right-0 mt-gutter-sm w-72 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-20">
+                <div class="flex items-center justify-between mb-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Diciembre 2026</span>
+                </div>
+                <div class="grid grid-cols-7 gap-gutter-xs text-center mb-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Lu</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Ma</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Mi</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Ju</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Vi</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sá</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Do</span>
+                </div>
+                <div id="calendar-days" class="grid grid-cols-7 gap-gutter-xs text-center tabular-nums">
+                  <!-- Generado dinámicamente -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Botón primario sobrio -->
+            <!-- COMPONENT: button-with-icon -->
+            <button id="new-appointment-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">add</span>
+              <span data-design-text-token="label-lg">Nueva cita</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de pestañas horizontales por profesional + selector de vista Lista/Multi-doctor + buscador -->
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-subtle">
+          <div role="tablist" aria-label="Filtrar por profesional" class="flex items-center gap-gutter-lg">
+            <button role="tab" id="tab-todos" data-filter="todos" aria-selected="true" tabindex="0" class="pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+              <span data-design-text-token="label-lg">Todos (8)</span>
+            </button>
+            <button role="tab" id="tab-montes" data-filter="Dra. Valeria Montes" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-muted font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+              <span data-design-text-token="label-lg">Dra. Valeria Montes (4)</span>
+            </button>
+            <button role="tab" id="tab-rodas" data-filter="Dr. Alejandro Rodas" aria-selected="false" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-muted font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+              <span data-design-text-token="label-lg">Dr. Alejandro Rodas (4)</span>
+            </button>
+          </div>
+
+          <div class="pb-gutter-xs flex items-center gap-gutter-md">
+            <!-- Selector de vista: Lista vs Multi-doctor -->
+            <div role="group" aria-label="Modo de vista de agenda" class="inline-flex items-center rounded bg-surface-neutral p-gutter-xs gap-gutter-xs">
+              <button id="view-list-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">view_list</span>
+                <span>Lista</span>
+              </button>
+              <button id="view-multi-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">view_column</span>
+                <span>Multi-doctor</span>
+              </button>
+            </div>
+
+            <button id="spotlight-trigger" data-component-id="spotlight-trigger" type="button" class="inline-flex items-center justify-between gap-gutter-md px-gutter-sm py-gutter-xs rounded-lg bg-surface-neutral border border-outline-subtle hover:bg-surface-hover text-on-surface-muted transition-colors duration-state-change whitespace-nowrap">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+                <span>Buscar cita, paciente o médico…</span>
+              </span>
+              <kbd class="px-gutter-xs py-0.5 rounded bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted tabular-nums">⌘K</kbd>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Tabla espaciosa de citas del día -->
+      <section aria-label="Citas del día" class="w-full">
+        <!-- COMPONENT: table-roomy -->
+        <div data-component-id="table-roomy" data-component-type="table" data-component-variant="roomy" class="w-full overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-outline-subtle">
+                <th scope="col" class="py-gutter-sm pr-gutter-md font-label text-label-md text-on-surface-muted whitespace-nowrap">
+                  <span data-design-text-token="label-md">Hora</span>
+                </th>
+                <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-muted">
+                  <span data-design-text-token="label-md">Paciente</span>
+                </th>
+                <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-muted">
+                  <span data-design-text-token="label-md">Profesional</span>
+                </th>
+                <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-md text-on-surface-muted">
+                  <span data-design-text-token="label-md">Motivo administrativo</span>
+                </th>
+                <th scope="col" class="py-gutter-sm pl-gutter-md font-label text-label-md text-on-surface-muted text-right whitespace-nowrap">
+                  <span data-design-text-token="label-md">Estado</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="appointments-tbody" class="divide-y divide-outline-subtle">
+              <!-- Fila 1 -->
+              <tr data-appointment-id="cita-1" data-professional="Dr. Alejandro Rodas" aria-selected="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top tabular-nums font-label text-label-lg text-on-surface whitespace-nowrap">
+                  <span data-design-text-token="label-lg">08:00 – 08:30</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface font-medium" data-design-text-token="body-md">Roberto Carlos Alvarado</div>
+                  <div class="text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 5201-4418</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface" data-design-text-token="body-md">Dr. Alejandro Rodas</div>
+                  <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Neumología</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top text-body-md text-on-surface-muted">
+                  <span data-design-text-token="body-md">Consulta de control</span>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <!-- COMPONENT: badge-status-attended -->
+                  <span data-component-id="badge-status-attended" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-attended text-on-status-attended font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">Atendida</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Fila 2 (seleccionada inicialmente) -->
+              <tr data-appointment-id="cita-2" data-professional="Dra. Valeria Montes" aria-selected="true" tabindex="0" class="bg-surface-hover cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top tabular-nums font-label text-label-lg text-on-surface whitespace-nowrap">
+                  <span data-design-text-token="label-lg">08:30 – 09:00</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface font-medium" data-design-text-token="body-md">María José Castellanos</div>
+                  <div class="text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 5514-8920</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface" data-design-text-token="body-md">Dra. Valeria Montes</div>
+                  <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Cardiología</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top text-body-md text-on-surface-muted">
+                  <span data-design-text-token="body-md">Consulta de control</span>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <!-- COMPONENT: badge-status-in-room -->
+                  <span data-component-id="badge-status-in-room" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">En sala</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Fila 3 -->
+              <tr data-appointment-id="cita-3" data-professional="Dr. Alejandro Rodas" aria-selected="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top tabular-nums font-label text-label-lg text-on-surface whitespace-nowrap">
+                  <span data-design-text-token="label-lg">09:15 – 09:45</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface font-medium" data-design-text-token="body-md">Carlos Enrique Morales</div>
+                  <div class="text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 4219-3041</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface" data-design-text-token="body-md">Dr. Alejandro Rodas</div>
+                  <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Neumología</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top text-body-md text-on-surface-muted">
+                  <span data-design-text-token="body-md">Primera vez</span>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <!-- COMPONENT: badge-status-confirmed -->
+                  <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">Confirmada</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Fila 4 -->
+              <tr data-appointment-id="cita-4" data-professional="Dra. Valeria Montes" aria-selected="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top tabular-nums font-label text-label-lg text-on-surface whitespace-nowrap">
+                  <span data-design-text-token="label-lg">10:00 – 10:30</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface font-medium" data-design-text-token="body-md">Lucía Fernanda Asturias</div>
+                  <div class="text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 5890-1123</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface" data-design-text-token="body-md">Dra. Valeria Montes</div>
+                  <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Cardiología</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top text-body-md text-on-surface-muted">
+                  <span data-design-text-token="body-md">Evaluación preoperatoria</span>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">Confirmada</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Fila 5 -->
+              <tr data-appointment-id="cita-5" data-professional="Dr. Alejandro Rodas" aria-selected="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top tabular-nums text-body-md text-on-surface font-medium whitespace-nowrap">
+                  <span data-design-text-token="body-md">10:45 – 11:15</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">José Miguel Tzoc</div>
+                  <div class="text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 3145-7709</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface" data-design-text-token="body-md">Dr. Alejandro Rodas</div>
+                  <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Neumología</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top text-body-md text-on-surface-muted">
+                  <span data-design-text-token="body-md">Entrega de resultados</span>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <!-- COMPONENT: badge-status-pending -->
+                  <span data-component-id="badge-status-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">Pendiente</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Fila 6 -->
+              <tr data-appointment-id="cita-6" data-professional="Dra. Valeria Montes" aria-selected="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top tabular-nums text-body-md text-on-surface font-medium whitespace-nowrap">
+                  <span data-design-text-token="body-md">11:30 – 12:00</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Sofía Isabel Méndez</div>
+                  <div class="text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 4782-6530</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface" data-design-text-token="body-md">Dra. Valeria Montes</div>
+                  <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Cardiología</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top text-body-md text-on-surface-muted">
+                  <span data-design-text-token="body-md">Primera vez</span>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <span data-component-id="badge-status-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">Pendiente</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Fila 7: Reprogramada -->
+              <tr data-appointment-id="cita-7" data-professional="Dr. Alejandro Rodas" aria-selected="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top tabular-nums text-body-md text-on-surface font-medium whitespace-nowrap">
+                  <span data-design-text-token="body-md">12:00 – 12:30</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Fernando José Paiz</div>
+                  <div class="text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 5541-9082</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface" data-design-text-token="body-md">Dr. Alejandro Rodas</div>
+                  <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Neumología</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top text-body-md text-on-surface-muted">
+                  <span data-design-text-token="body-md">Consulta de control</span>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">Reprogramada</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Fila 8: No asistió -->
+              <tr data-appointment-id="cita-8" data-professional="Dra. Valeria Montes" aria-selected="false" tabindex="0" class="bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="py-gutter-md pr-gutter-md align-top tabular-nums text-body-md text-on-surface font-medium whitespace-nowrap">
+                  <span data-design-text-token="body-md">07:30 – 08:00</span>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Andrea Sofía Lemus</div>
+                  <div class="text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 4102-8834</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top">
+                  <div class="text-body-md text-on-surface" data-design-text-token="body-md">Dra. Valeria Montes</div>
+                  <div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Cardiología</div>
+                </td>
+                <td class="py-gutter-md px-gutter-md align-top text-body-md text-on-surface-muted">
+                  <span data-design-text-token="body-md">Entrega de resultados</span>
+                </td>
+                <td class="py-gutter-md pl-gutter-md align-top text-right">
+                  <span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-soft text-on-error-soft font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">No asistió</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Vista Multi-doctor: columnas paralelas por médico para comparar espacios disponibles -->
+        <div id="multi-doctor-view" hidden class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <!-- Columna Dra. Valeria Montes -->
+          <div class="p-gutter-md rounded-xl bg-surface border border-outline-subtle flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-subtle">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Dra. Valeria Montes</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Cardiología · Consultorio 204</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted tabular-nums">4 citas</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">07:30 – 08:00</span>
+                  <p class="font-body text-body-md text-on-surface">Andrea Sofía Lemus</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Entrega de resultados</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-soft text-on-error-soft font-label text-label-sm whitespace-nowrap">No asistió</span>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">08:30 – 09:00</span>
+                  <p class="font-body text-body-md text-on-surface">María José Castellanos</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Consulta de control</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm whitespace-nowrap">En sala</span>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg border border-dashed border-outline-strong flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface-muted tabular-nums">09:15 – 09:45</span>
+                  <p class="font-body text-body-sm text-on-surface-muted">Espacio disponible</p>
+                </div>
+                <button type="button" data-quick-slot="09:15 – 09:45|Dra. Valeria Montes" class="px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-primary font-label text-label-sm hover:bg-surface-hover whitespace-nowrap">+ Agendar</button>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">10:00 – 10:30</span>
+                  <p class="font-body text-body-md text-on-surface">Lucía Fernanda Asturias</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Evaluación preoperatoria</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm whitespace-nowrap">Confirmada</span>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">11:30 – 12:00</span>
+                  <p class="font-body text-body-md text-on-surface">Sofía Isabel Méndez</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Primera vez</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm whitespace-nowrap">Pendiente</span>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg border border-dashed border-outline-strong flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface-muted tabular-nums">12:00 – 12:30</span>
+                  <p class="font-body text-body-sm text-on-surface-muted">Espacio disponible</p>
+                </div>
+                <button type="button" data-quick-slot="12:00 – 12:30|Dra. Valeria Montes" class="px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-primary font-label text-label-sm hover:bg-surface-hover whitespace-nowrap">+ Agendar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Dr. Alejandro Rodas -->
+          <div class="p-gutter-md rounded-xl bg-surface border border-outline-subtle flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-subtle">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Dr. Alejandro Rodas</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Neumología · Consultorio 108</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted tabular-nums">4 citas</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">08:00 – 08:30</span>
+                  <p class="font-body text-body-md text-on-surface">Roberto Carlos Alvarado</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Consulta de control</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-attended text-on-status-attended font-label text-label-sm whitespace-nowrap">Atendida</span>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">09:15 – 09:45</span>
+                  <p class="font-body text-body-md text-on-surface">Carlos Enrique Morales</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Primera vez</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm whitespace-nowrap">Confirmada</span>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg border border-dashed border-outline-strong flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface-muted tabular-nums">10:00 – 10:30</span>
+                  <p class="font-body text-body-sm text-on-surface-muted">Espacio disponible</p>
+                </div>
+                <button type="button" data-quick-slot="10:00 – 10:30|Dr. Alejandro Rodas" class="px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-primary font-label text-label-sm hover:bg-surface-hover whitespace-nowrap">+ Agendar</button>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">10:45 – 11:15</span>
+                  <p class="font-body text-body-md text-on-surface">José Miguel Tzoc</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Entrega de resultados</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm whitespace-nowrap">Pendiente</span>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface tabular-nums">12:00 – 12:30</span>
+                  <p class="font-body text-body-md text-on-surface">Fernando José Paiz</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Consulta de control</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap">Reprogramada</span>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg border border-dashed border-outline-strong flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-md text-on-surface-muted tabular-nums">14:00 – 14:30</span>
+                  <p class="font-body text-body-sm text-on-surface-muted">Espacio disponible</p>
+                </div>
+                <button type="button" data-quick-slot="14:00 – 14:30|Dr. Alejandro Rodas" class="px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-primary font-label text-label-sm hover:bg-surface-hover whitespace-nowrap">+ Agendar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Modal centrado de Resumen de cita con difuminado de fondo -->
+  <div id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" class="hidden fixed inset-0 z-30 flex items-center justify-center p-gutter-lg bg-on-surface/15 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-surface rounded-xl border border-outline-subtle p-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Cabecera del modal -->
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h2 id="detail-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          Resumen de cita
+        </h2>
+        <!-- COMPONENT: button-icon -->
+        <button id="close-panel-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cerrar resumen de cita" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted transition-colors duration-state-change ease-state-change hover:bg-surface-neutral hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+        </button>
+      </div>
+
+      <!-- Estado y horario -->
+      <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+        <span id="detail-time" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">
+          08:30 – 09:00
+        </span>
+        <span id="detail-status-badge" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-md whitespace-nowrap">
+          <span id="detail-status-text" data-design-text-token="label-md">En sala</span>
+        </span>
+      </div>
+
+      <!-- Datos administrativos -->
+      <dl class="grid grid-cols-2 gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs col-span-2">
+          <dt class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Paciente</dt>
+          <dd id="detail-patient" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">María José Castellanos</dd>
+          <dd id="detail-phone" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 5514-8920</dd>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs col-span-2">
+          <dt class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Profesional</dt>
+          <dd id="detail-professional" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Dra. Valeria Montes</dd>
+          <dd id="detail-specialty" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Cardiología · Consultorio 204</dd>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Motivo administrativo</dt>
+          <dd id="detail-reason" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Consulta de control</dd>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Confirmación</dt>
+          <dd id="detail-channel" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">WhatsApp verificado</dd>
+        </div>
+      </dl>
+
+      <!-- Tres acciones claras -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-subtle">
+        <!-- COMPONENT: button-primary -->
+        <button id="action-in-room" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg">Marcar en sala</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button id="action-reschedule" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-lg border border-outline-subtle transition-colors duration-state-change ease-state-change hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg">Reprogramar</span>
+          </button>
+
+          <button id="action-no-show" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface text-on-surface-muted font-label text-label-lg border border-outline-subtle transition-colors duration-state-change ease-state-change hover:bg-error-soft hover:text-on-error-soft">
+            <span data-design-text-token="label-lg">No asistió</span>
+          </button>
+
+          <!-- COMPONENT: button-destructive -->
+          <button id="action-cancel" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="col-span-2 w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface text-error font-label text-label-lg border border-outline-subtle transition-colors duration-state-change ease-state-change hover:bg-error-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error">
+            <span data-design-text-token="label-lg">Cancelar cita</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal centrado de Nueva cita con difuminado de fondo -->
+  <div id="new-appointment-modal" hidden role="dialog" aria-modal="true" aria-labelledby="new-modal-title" class="hidden fixed inset-0 z-30 flex items-center justify-center p-gutter-lg bg-on-surface/15 backdrop-blur-sm">
+    <form id="new-appointment-form" class="w-full max-w-lg bg-surface rounded-xl border border-outline-subtle p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h2 id="new-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          Nueva cita
+        </h2>
+        <button id="close-new-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cerrar nueva cita" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted transition-colors duration-state-change ease-state-change hover:bg-surface-neutral hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+        </button>
+      </div>
+
+      <!-- Banner inline de validación de traslape de horario -->
+      <div id="new-conflict-banner" hidden role="alert" class="p-gutter-sm rounded-lg bg-error-soft text-on-error-soft border border-error/20 flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">error</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md">Conflicto de horario detectado</span>
+          <span id="new-conflict-text" class="font-body text-body-sm">El profesional seleccionado ya tiene una cita en ese horario. Ajusta la hora o cambia de médico.</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs col-span-2">
+          <label for="new-patient" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Paciente</label>
+          <input id="new-patient" name="patient" type="text" required placeholder="Nombre completo del paciente" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-phone" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Teléfono</label>
+          <input id="new-phone" name="phone" type="tel" required placeholder="+502 5500-0000" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-time" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Horario</label>
+          <select id="new-time" name="time" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+            <option value="09:15 – 09:45">09:15 – 09:45</option>
+            <option value="10:00 – 10:30">10:00 – 10:30</option>
+            <option value="10:45 – 11:15">10:45 – 11:15</option>
+            <option value="12:00 – 12:30" selected>12:00 – 12:30</option>
+            <option value="12:30 – 13:00">12:30 – 13:00</option>
+            <option value="14:00 – 14:30">14:00 – 14:30</option>
+            <option value="14:30 – 15:00">14:30 – 15:00</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-professional" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Profesional</label>
+          <select id="new-professional" name="professional" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            <option value="Dra. Valeria Montes">Dra. Valeria Montes · Cardiología</option>
+            <option value="Dr. Alejandro Rodas">Dr. Alejandro Rodas · Neumología</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-reason" class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Motivo administrativo</label>
+          <select id="new-reason" name="reason" class="w-full rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            <option value="Primera vez">Primera vez</option>
+            <option value="Consulta de control">Consulta de control</option>
+            <option value="Entrega de resultados">Entrega de resultados</option>
+            <option value="Evaluación preoperatoria">Evaluación preoperatoria</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-subtle">
+        <button id="cancel-new-modal-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-lg border border-outline-subtle transition-colors duration-state-change ease-state-change hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg">Agendar cita</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      const appointments = {
+        'cita-1': {
+          time: '08:00 – 08:30',
+          patient: 'Roberto Carlos Alvarado',
+          phone: '+502 5201-4418',
+          professional: 'Dr. Alejandro Rodas',
+          specialty: 'Neumología · Consultorio 108',
+          reason: 'Consulta de control',
+          channel: 'Recepción presencial',
+          status: 'Atendida'
+        },
+        'cita-2': {
+          time: '08:30 – 09:00',
+          patient: 'María José Castellanos',
+          phone: '+502 5514-8920',
+          professional: 'Dra. Valeria Montes',
+          specialty: 'Cardiología · Consultorio 204',
+          reason: 'Consulta de control',
+          channel: 'WhatsApp verificado',
+          status: 'En sala'
+        },
+        'cita-3': {
+          time: '09:15 – 09:45',
+          patient: 'Carlos Enrique Morales',
+          phone: '+502 4219-3041',
+          professional: 'Dr. Alejandro Rodas',
+          specialty: 'Neumología · Consultorio 108',
+          reason: 'Primera vez',
+          channel: 'WhatsApp verificado',
+          status: 'Confirmada'
+        },
+        'cita-4': {
+          time: '10:00 – 10:30',
+          patient: 'Lucía Fernanda Asturias',
+          phone: '+502 5890-1123',
+          professional: 'Dra. Valeria Montes',
+          specialty: 'Cardiología · Consultorio 204',
+          reason: 'Evaluación preoperatoria',
+          channel: 'Llamada telefónica',
+          status: 'Confirmada'
+        },
+        'cita-5': {
+          time: '10:45 – 11:15',
+          patient: 'José Miguel Tzoc',
+          phone: '+502 3145-7709',
+          professional: 'Dr. Alejandro Rodas',
+          specialty: 'Neumología · Consultorio 108',
+          reason: 'Entrega de resultados',
+          channel: 'Recordatorio pendiente',
+          status: 'Pendiente'
+        },
+        'cita-6': {
+          time: '11:30 – 12:00',
+          patient: 'Sofía Isabel Méndez',
+          phone: '+502 4782-6530',
+          professional: 'Dra. Valeria Montes',
+          specialty: 'Cardiología · Consultorio 204',
+          reason: 'Primera vez',
+          channel: 'Recordatorio pendiente',
+          status: 'Pendiente'
+        },
+        'cita-7': {
+          time: '12:00 – 12:30',
+          patient: 'Fernando José Paiz',
+          phone: '+502 5541-9082',
+          professional: 'Dr. Alejandro Rodas',
+          specialty: 'Neumología · Consultorio 108',
+          reason: 'Consulta de control',
+          channel: 'WhatsApp verificado',
+          status: 'Reprogramada'
+        },
+        'cita-8': {
+          time: '07:30 – 08:00',
+          patient: 'Andrea Sofía Lemus',
+          phone: '+502 4102-8834',
+          professional: 'Dra. Valeria Montes',
+          specialty: 'Cardiología · Consultorio 204',
+          reason: 'Entrega de resultados',
+          channel: 'Sin respuesta',
+          status: 'No asistió'
+        }
+      };
+
+      const statusClasses = {
+        'En sala': 'bg-status-in-room text-on-status-in-room',
+        'Confirmada': 'bg-status-confirmed text-on-status-confirmed',
+        'Pendiente': 'bg-status-pending text-on-status-pending',
+        'Atendida': 'bg-status-attended text-on-status-attended',
+        'Reprogramada': 'bg-surface-neutral text-on-surface-muted',
+        'No asistió': 'bg-error-soft text-on-error-soft'
+      };
+
+      let selectedId = 'cita-2';
+
+      const detailModal = document.getElementById('detail-modal');
+      const newModal = document.getElementById('new-appointment-modal');
+      const tbody = document.getElementById('appointments-tbody');
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const listContainer = document.querySelector('[data-component-id="table-roomy"]');
+      const multiView = document.getElementById('multi-doctor-view');
+      const viewListBtn = document.getElementById('view-list-btn');
+      const viewMultiBtn = document.getElementById('view-multi-btn');
+
+      // Selector de vista Lista vs Multi-doctor
+      function setViewMode(mode) {
+        const isMulti = mode === 'multi';
+        listContainer.hidden = isMulti;
+        multiView.hidden = !isMulti;
+        viewListBtn.setAttribute('aria-pressed', String(!isMulti));
+        viewMultiBtn.setAttribute('aria-pressed', String(isMulti));
+        viewListBtn.classList.toggle('bg-surface', !isMulti);
+        viewListBtn.classList.toggle('text-on-surface', !isMulti);
+        viewListBtn.classList.toggle('text-on-surface-muted', isMulti);
+        viewMultiBtn.classList.toggle('bg-surface', isMulti);
+        viewMultiBtn.classList.toggle('text-on-surface', isMulti);
+        viewMultiBtn.classList.toggle('text-on-surface-muted', !isMulti);
+      }
+
+      viewListBtn.addEventListener('click', function () { setViewMode('list'); });
+      viewMultiBtn.addEventListener('click', function () { setViewMode('multi'); });
+
+      document.querySelectorAll('[data-quick-slot]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const parts = btn.getAttribute('data-quick-slot').split('|');
+          document.getElementById('new-time').value = parts[0];
+          document.getElementById('new-professional').value = parts[1];
+          document.getElementById('new-conflict-banner').hidden = true;
+          newModal.hidden = false;
+          newModal.classList.remove('hidden');
+        });
+      });
+
+      function getRows() {
+        return Array.from(tbody.querySelectorAll('tr'));
+      }
+
+      function applyStatusStyle(el, status) {
+        el.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-md whitespace-nowrap ' + (statusClasses[status] || statusClasses['Pendiente']);
+      }
+
+      function selectAppointment(id) {
+        selectedId = id;
+        const data = appointments[id];
+        if (!data) return;
+
+        getRows().forEach(function (row) {
+          const isMatch = row.getAttribute('data-appointment-id') === id;
+          row.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          row.classList.toggle('bg-surface-hover', isMatch);
+          row.classList.toggle('bg-surface', !isMatch);
+        });
+
+        document.getElementById('detail-time').textContent = data.time;
+        document.getElementById('detail-patient').textContent = data.patient;
+        document.getElementById('detail-phone').textContent = data.phone;
+        document.getElementById('detail-professional').textContent = data.professional;
+        document.getElementById('detail-specialty').textContent = data.specialty;
+        document.getElementById('detail-reason').textContent = data.reason;
+        document.getElementById('detail-channel').textContent = data.channel;
+
+        const badge = document.getElementById('detail-status-badge');
+        document.getElementById('detail-status-text').textContent = data.status;
+        applyStatusStyle(badge, data.status);
+
+        detailModal.hidden = false;
+        detailModal.classList.remove('hidden');
+      }
+
+      function bindRowEvents(row) {
+        row.addEventListener('click', function () {
+          selectAppointment(row.getAttribute('data-appointment-id'));
+        });
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectAppointment(row.getAttribute('data-appointment-id'));
+          }
+        });
+      }
+
+      getRows().forEach(bindRowEvents);
+
+      let activeFilter = 'todos';
+      const searchInput = document.getElementById('search-patient-input');
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        getRows().forEach(function (row) {
+          const prof = row.getAttribute('data-professional');
+          const matchesProf = activeFilter === 'todos' || prof === activeFilter;
+          const matchesQuery = !query || row.textContent.toLowerCase().indexOf(query) !== -1;
+          row.hidden = !(matchesProf && matchesQuery);
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.classList.toggle('border-primary', active);
+            t.classList.toggle('text-primary', active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-on-surface-muted', !active);
+          });
+
+          applyFilters();
+        });
+      });
+
+      // Cierre de modales (botón X, clic fuera, tecla Escape)
+      document.getElementById('close-panel-btn').addEventListener('click', function () {
+        detailModal.hidden = true; detailModal.classList.add('hidden');
+      });
+      detailModal.addEventListener('click', function (e) {
+        if (e.target === detailModal) { detailModal.hidden = true; detailModal.classList.add('hidden'); }
+      });
+
+      document.getElementById('new-appointment-btn').addEventListener('click', function () {
+        detailModal.hidden = true; detailModal.classList.add('hidden');
+        document.getElementById('new-conflict-banner').hidden = true;
+        newModal.hidden = false;
+        newModal.classList.remove('hidden');
+      });
+      document.getElementById('close-new-modal-btn').addEventListener('click', function () {
+        newModal.hidden = true; newModal.classList.add('hidden');
+      });
+      document.getElementById('cancel-new-modal-btn').addEventListener('click', function () {
+        newModal.hidden = true; newModal.classList.add('hidden');
+      });
+      newModal.addEventListener('click', function (e) {
+        if (e.target === newModal) { newModal.hidden = true; newModal.classList.add('hidden'); }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          detailModal.hidden = true; detailModal.classList.add('hidden');
+          newModal.hidden = true; newModal.classList.add('hidden');
+        }
+      });
+
+      // Crear nueva cita desde el modal con detección inline de traslape
+      const conflictBanner = document.getElementById('new-conflict-banner');
+      const conflictText = document.getElementById('new-conflict-text');
+      document.getElementById('new-time').addEventListener('change', function () { conflictBanner.hidden = true; });
+      document.getElementById('new-professional').addEventListener('change', function () { conflictBanner.hidden = true; });
+
+      document.getElementById('new-appointment-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const patient = document.getElementById('new-patient').value.trim();
+        const phone = document.getElementById('new-phone').value.trim();
+        const time = document.getElementById('new-time').value;
+        const professional = document.getElementById('new-professional').value;
+        const reason = document.getElementById('new-reason').value;
+        if (!patient || !phone) return;
+
+        const existingConflict = Object.values(appointments).find(function (a) {
+          return a.professional === professional && a.time === time && a.status !== 'No asistió' && a.status !== 'Reprogramada';
+        });
+        if (existingConflict) {
+          conflictText.textContent = professional + ' ya tiene una cita con ' + existingConflict.patient + ' de ' + time + '. Ajusta el horario o cambia de médico.';
+          conflictBanner.hidden = false;
+          return;
+        }
+        conflictBanner.hidden = true;
+
+        const specialtyShort = professional.indexOf('Valeria') !== -1 ? 'Cardiología' : 'Neumología';
+        const specialtyFull = professional.indexOf('Valeria') !== -1 ? 'Cardiología · Consultorio 204' : 'Neumología · Consultorio 108';
+        const newId = 'cita-' + (Object.keys(appointments).length + 1);
+
+        appointments[newId] = {
+          time: time,
+          patient: patient,
+          phone: phone,
+          professional: professional,
+          specialty: specialtyFull,
+          reason: reason,
+          channel: 'Recepción presencial',
+          status: 'Confirmada'
+        };
+
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-appointment-id', newId);
+        tr.setAttribute('data-professional', professional);
+        tr.setAttribute('aria-selected', 'false');
+        tr.setAttribute('tabindex', '0');
+        tr.className = 'bg-surface hover:bg-surface-hover cursor-pointer transition-colors duration-state-change ease-state-change';
+        tr.innerHTML =
+          '<td class="py-gutter-md pr-gutter-md align-top tabular-nums font-label text-label-lg text-on-surface whitespace-nowrap"><span data-design-text-token="label-lg">' + time + '</span></td>' +
+          '<td class="py-gutter-md px-gutter-md align-top"><div class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg"></div><div class="text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm"></div></td>' +
+          '<td class="py-gutter-md px-gutter-md align-top"><div class="text-body-md text-on-surface" data-design-text-token="body-md">' + professional + '</div><div class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">' + specialtyShort + '</div></td>' +
+          '<td class="py-gutter-md px-gutter-md align-top text-body-md text-on-surface-muted"><span data-design-text-token="body-md">' + reason + '</span></td>' +
+          '<td class="py-gutter-md pl-gutter-md align-top text-right"><span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Confirmada</span></span></td>';
+        tr.querySelectorAll('td')[1].children[0].textContent = patient;
+        tr.querySelectorAll('td')[1].children[1].textContent = phone;
+        tbody.appendChild(tr);
+        bindRowEvents(tr);
+
+        e.target.reset();
+        newModal.hidden = true;
+        newModal.classList.add('hidden');
+      });
+
+      function updateSelectedStatus(newStatus) {
+        if (!appointments[selectedId]) return;
+        appointments[selectedId].status = newStatus;
+        const row = document.querySelector('tr[data-appointment-id="' + selectedId + '"]');
+        if (row) {
+          const rowBadge = row.querySelector('[role="status"]');
+          rowBadge.querySelector('span').textContent = newStatus;
+          applyStatusStyle(rowBadge, newStatus);
+        }
+        selectAppointment(selectedId);
+      }
+
+      document.getElementById('action-in-room').addEventListener('click', function () { updateSelectedStatus('En sala'); });
+      document.getElementById('action-reschedule').addEventListener('click', function () { updateSelectedStatus('Reprogramada'); });
+      document.getElementById('action-no-show').addEventListener('click', function () { updateSelectedStatus('No asistió'); });
+
+      // Selector multi-tenant de organización / clínica
+      const orgBtn = document.getElementById('org-switcher-btn');
+      const orgPopover = document.getElementById('org-switcher-popover');
+      orgBtn.addEventListener('click', function () {
+        const nextHidden = !orgPopover.hidden;
+        orgPopover.hidden = nextHidden;
+        orgBtn.setAttribute('aria-expanded', String(!nextHidden));
+      });
+      orgPopover.querySelectorAll('[data-org-switch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const parts = btn.getAttribute('data-org-switch').split('|');
+          document.getElementById('org-name-label').textContent = parts[0];
+          document.getElementById('org-branch-label').textContent = parts[1];
+          document.getElementById('org-initials').textContent = parts[2];
+          orgPopover.hidden = true;
+          orgBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      orgPopover.querySelectorAll('[data-invite-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = document.getElementById('invite-san-lucas');
+          if (card) card.hidden = true;
+        });
+      });
+
+      // Selector de fecha y calendario
+      const dayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      let currentDay = 14;
+      const dateLabel = document.getElementById('selected-date-label');
+      const calendarPopover = document.getElementById('calendar-popover');
+      const calendarToggle = document.getElementById('calendar-toggle-btn');
+      const calendarDays = document.getElementById('calendar-days');
+
+      function updateDateDisplay(day) {
+        currentDay = Math.max(1, Math.min(31, day));
+        const d = new Date(2026, 11, currentDay);
+        dateLabel.textContent = dayNames[d.getDay()] + ' ' + currentDay + ' de diciembre';
+        renderCalendar();
+      }
+
+      function renderCalendar() {
+        calendarDays.innerHTML = '';
+        const empty = document.createElement('span');
+        calendarDays.appendChild(empty);
+        for (let d = 1; d <= 31; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = String(d);
+          const isCurrent = d === currentDay;
+          btn.className = 'w-8 h-8 rounded-full font-label text-label-md flex items-center justify-center transition-colors duration-state-change ease-state-change ' +
+            (isCurrent ? 'bg-primary text-on-primary' : 'text-on-surface hover:bg-surface-neutral');
+          btn.addEventListener('click', function () {
+            updateDateDisplay(d);
+            calendarPopover.hidden = true;
+            calendarToggle.setAttribute('aria-expanded', 'false');
+          });
+          calendarDays.appendChild(btn);
+        }
+      }
+
+      renderCalendar();
+
+      calendarToggle.addEventListener('click', function () {
+        const nextHidden = !calendarPopover.hidden;
+        calendarPopover.hidden = nextHidden;
+        calendarToggle.setAttribute('aria-expanded', String(!nextHidden));
+      });
+
+      document.getElementById('prev-day-btn').addEventListener('click', function () {
+        updateDateDisplay(currentDay - 1);
+      });
+      document.getElementById('next-day-btn').addEventListener('click', function () {
+        updateDateDisplay(currentDay + 1);
+      });
+
+      // Perfil AR
+      const profileTrigger = document.getElementById('profile-trigger');
+      const profilePopover = document.getElementById('profile-popover');
+      profileTrigger.addEventListener('click', function () {
+        const nextHidden = !profilePopover.hidden;
+        profilePopover.hidden = nextHidden;
+        profileTrigger.setAttribute('aria-expanded', String(!nextHidden));
+      });
+    })();
+  </script>
+
+  <!-- Módulo reutilizable: Spotlight de búsqueda (⌘K) -->
+  <div id="spotlight-modal" hidden role="dialog" aria-modal="true" aria-label="Búsqueda rápida en Agenda" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-gutter-md bg-on-surface/20">
+    <div data-component-id="spotlight-panel" class="w-full max-w-xl bg-surface rounded-xl border border-outline-subtle overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm border-b border-outline-subtle">
+        <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+        <input id="spotlight-input" type="search" aria-label="Buscar cita, paciente o médico" placeholder="Buscar cita, paciente o médico…" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap">Agenda</span>
+        <button id="spotlight-close" type="button" aria-label="Cerrar" class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm text-on-surface-muted hover:text-on-surface">ESC</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-hover border-b border-outline-subtle">
+        <button type="button" data-sp-cat="all" class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Todo</button>
+        <button type="button" data-sp-cat="cita" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Citas de hoy</button>
+        <button type="button" data-sp-cat="medico" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Médicos</button>
+      </div>
+      <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <button type="button" data-sp-item data-cat="cita" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">08:30 – 09:00 · María José Castellanos</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Dra. Valeria Montes · Cardiología</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm shrink-0">En sala</span>
+        </button>
+        <button type="button" data-sp-item data-cat="cita" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">09:15 – 09:45 · Carlos Enrique Morales</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Dr. Alejandro Rodas · Neumología</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm shrink-0">Confirmada</span>
+        </button>
+        <button type="button" data-sp-item data-cat="medico" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Dra. Valeria Montes</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Filtrar agenda de Cardiología (4 citas)</p>
+          </div>
+          <span class="font-label text-label-sm text-primary shrink-0">Filtrar →</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-hover border-t border-outline-subtle font-label text-label-sm text-on-surface-muted">
+        <span>↑↓ Navegar · ↵ Abrir</span>
+        <span>⌘K</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const modal = document.getElementById('spotlight-modal');
+      const input = document.getElementById('spotlight-input');
+      const items = Array.from(modal.querySelectorAll('[data-sp-item]'));
+      const cats = Array.from(modal.querySelectorAll('[data-sp-cat]'));
+      let activeCat = 'all';
+      function openSp() { modal.hidden = false; modal.classList.remove('hidden'); setTimeout(() => input.focus(), 20); }
+      function closeSp() { modal.hidden = true; modal.classList.add('hidden'); }
+      function filterSp() {
+        const q = (input.value || '').trim().toLowerCase();
+        items.forEach((it) => {
+          const okCat = activeCat === 'all' || (it.dataset.cat || '').includes(activeCat);
+          const okQ = !q || it.textContent.toLowerCase().includes(q);
+          it.hidden = !(okCat && okQ);
+        });
+      }
+      document.getElementById('spotlight-trigger').addEventListener('click', openSp);
+      document.getElementById('spotlight-close').addEventListener('click', closeSp);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSp(); });
+      input.addEventListener('input', filterSp);
+      cats.forEach((c) => c.addEventListener('click', () => {
+        activeCat = c.dataset.spCat;
+        cats.forEach((b) => {
+          const on = b === c;
+          b.className = on ? 'px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm' : 'px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm';
+        });
+        filterSp();
+      }));
+      items.forEach((it) => it.addEventListener('click', closeSp));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.hidden ? openSp() : closeSp(); }
+        else if (e.key === 'Escape' && !modal.hidden) closeSp();
+      });
+    })();
+  </script>
+
+
+
+</body></html>

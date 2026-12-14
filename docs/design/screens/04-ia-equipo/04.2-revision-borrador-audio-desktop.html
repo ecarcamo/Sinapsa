@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revisión de borrador de audio — Clínica Médica La Reforma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div>
+      <!-- Cabecera contextual -->
+      <header class="px-gutter-xl py-gutter-md border-b border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../especialidades-alt-a/EspecialidadUnificada.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">arrow_back</span>
+            <span>Expediente</span>
+          </a>
+          <span class="text-outline-strong">|</span>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Revisión de borrador desde audio</h1>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums">María José Castellanos · Cita 10:30 · Duración 08:42</p>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted">Clínica Médica La Reforma · Zona 10</span>
+      </header>
+
+      <!-- Banda superior legal y de seguridad -->
+      <div class="mx-gutter-xl mt-gutter-md px-gutter-md py-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface">Borrador generado desde audio · Nada entra al expediente sin tu firma</span>
+        <span class="font-body text-body-sm text-on-surface-muted">El archivo de audio se eliminará automáticamente al firmar esta consulta.</span>
+      </div>
+
+      <div id="review-toast" hidden class="mx-gutter-xl mt-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-status-confirmed text-on-status-confirmed font-label text-label-sm">
+        Consulta aprobada y firmada. Archivo de audio temporal eliminado de forma permanente.
+      </div>
+
+      <!-- Layout dividido en 2 columnas -->
+      <main class="px-gutter-xl py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- COLUMNA IZQUIERDA: Borrador clínico editable -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg" aria-label="Borrador clínico editable">
+
+          <!-- 1) Datos de ficha detectados -->
+          <div class="p-gutter-md rounded-xl border border-outline-subtle bg-surface flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-on-surface">1. Datos de ficha detectados</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Presión arterial</span>
+                <input type="text" value="150/95 mmHg" class="w-full rounded border border-outline-subtle bg-surface px-gutter-xs py-0.5 font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-0">
+                <button type="button" data-jump="03:18" class="ev-pill w-fit px-gutter-xs py-0.5 rounded-full bg-surface border border-outline-subtle font-label text-label-sm text-primary tabular-nums hover:bg-surface-neutral">03:18 · Médico</button>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Medicación referida</span>
+                <input type="text" value="Metformina 850 mg c/12h" class="w-full rounded border border-outline-subtle bg-surface px-gutter-xs py-0.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+                <button type="button" data-jump="02:14" class="ev-pill w-fit px-gutter-xs py-0.5 rounded-full bg-surface border border-outline-subtle font-label text-label-sm text-primary tabular-nums hover:bg-surface-neutral">02:14 · Paciente</button>
+              </div>
+
+              <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Alergia</span>
+                <input type="text" value="Penicilina" class="w-full rounded border border-outline-subtle bg-surface px-gutter-xs py-0.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+                <button type="button" data-jump="01:05" class="ev-pill w-fit px-gutter-xs py-0.5 rounded-full bg-surface border border-outline-subtle font-label text-label-sm text-primary tabular-nums hover:bg-surface-neutral">01:05 · Paciente</button>
+              </div>
+            </div>
+
+            <!-- 2) Dato dudoso resaltado en terracota suave -->
+            <div role="alert" class="p-gutter-sm rounded-lg bg-status-pending text-on-status-pending flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">help</span>
+                <span class="font-label text-label-sm">Dato dudoso — ¿Presión 150/95 o 115/95? Verificar en 03:18</span>
+              </div>
+              <button type="button" data-jump="03:18" class="ev-pill px-gutter-sm py-0.5 rounded bg-surface text-on-status-pending font-label text-label-sm tabular-nums">Escuchar 03:18</button>
+            </div>
+          </div>
+
+          <!-- 3) Borrador de Nota SOAP -->
+          <div class="p-gutter-md rounded-xl border border-outline-subtle bg-surface flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-on-surface">2. Borrador de Nota SOAP</h2>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">S · Subjetivo (referido por el paciente)</span>
+                  <button type="button" data-jump="02:14" class="ev-pill px-gutter-xs py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-primary tabular-nums">02:14 · Paciente</button>
+                </div>
+                <textarea rows="2" class="w-full rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">Refiere cefalea occipital vespertina leve desde hace 4 días y toma regular de Metformina 850 mg cada 12 h.</textarea>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">O · Objetivo (hallazgos del médico)</span>
+                  <button type="button" data-jump="03:18" class="ev-pill px-gutter-xs py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-primary tabular-nums">03:18 · Médico</button>
+                </div>
+                <textarea rows="2" class="w-full rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">PA en brazo derecho sentado: 150/95 mmHg (verificar). FC 74 lpm regular, sin soplos ni edema maleolar.</textarea>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">A · Análisis</span>
+                  <button type="button" data-jump="05:40" class="ev-pill px-gutter-xs py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-primary tabular-nums">05:40 · Médico</button>
+                </div>
+                <textarea rows="2" class="w-full rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">Descontrol tensional leve vs. efecto de bata blanca. Solicitar registro AMPA en casa por 7 días.</textarea>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface">P · Plan</span>
+                  <button type="button" data-jump="06:55" class="ev-pill px-gutter-xs py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-primary tabular-nums">06:55 · Médico</button>
+                </div>
+                <textarea rows="2" class="w-full rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">Mantener tratamiento actual, bitácora AMPA matutina/nocturna y reevaluar en 10 días con creatinina.</textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4) Sugerencias CIE-10 (opcional) -->
+          <div class="p-gutter-md rounded-xl border border-outline-subtle bg-surface flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-on-surface">3. Sugerencias CIE-10 (opcional)</h2>
+              <span class="font-label text-label-sm text-on-surface-muted">Requiere confirmación</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="cie-row p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm text-on-surface-muted">Sugerencia IA</span>
+                  <span class="font-body text-body-sm text-on-surface">I10 · Hipertensión esencial primaria</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="cie-accept px-gutter-sm py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">Aceptar</button>
+                  <button type="button" class="cie-dismiss px-gutter-sm py-0.5 rounded bg-surface border border-outline-subtle text-on-surface-muted font-label text-label-sm">Descartar</button>
+                </div>
+              </div>
+
+              <div class="cie-row p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm text-on-surface-muted">Sugerencia IA</span>
+                  <span class="font-body text-body-sm text-on-surface">R51 · Cefalea</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="cie-accept px-gutter-sm py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">Aceptar</button>
+                  <button type="button" class="cie-dismiss px-gutter-sm py-0.5 rounded bg-surface border border-outline-subtle text-on-surface-muted font-label text-label-sm">Descartar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- COLUMNA DERECHA: Transcripción diarizada y audio temporal -->
+        <aside class="lg:col-span-5 p-gutter-md rounded-xl border border-outline-subtle bg-surface flex flex-col gap-gutter-md" aria-label="Transcripción diarizada y audio temporal">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface">Transcripción y audio temporal</h2>
+            <span id="player-pos" class="font-label text-label-sm text-primary tabular-nums">03:18 / 08:42</span>
+          </div>
+
+          <!-- Reproductor compacto plano -->
+          <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center gap-gutter-sm">
+            <button id="play-btn" type="button" aria-label="Reproducir audio" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+            </button>
+            <div class="flex-1 h-1.5 rounded-full bg-surface-neutral overflow-hidden">
+              <div id="player-bar" class="h-full bg-primary rounded-full" style="width: 38%;"></div>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums">1.0x</span>
+          </div>
+
+          <!-- Diálogo diarizado -->
+          <div class="flex flex-col gap-gutter-xs font-body text-body-sm">
+            <div class="ut-line p-gutter-sm rounded-lg" data-ts="01:05">
+              <div class="flex items-center justify-between font-label text-label-sm text-on-surface-muted tabular-nums">
+                <span>Paciente</span><span>01:05</span>
+              </div>
+              <p class="text-on-surface">Doctor, le recuerdo que soy alérgica a la penicilina desde joven.</p>
+            </div>
+
+            <div class="ut-line p-gutter-sm rounded-lg" data-ts="02:14">
+              <div class="flex items-center justify-between font-label text-label-sm text-on-surface-muted tabular-nums">
+                <span>Paciente</span><span>02:14</span>
+              </div>
+              <p class="text-on-surface">He seguido tomando Metformina de 850 cada 12 horas, pero estos cuatro días me dio dolor de cabeza atrás en las tardes.</p>
+            </div>
+
+            <div class="ut-line p-gutter-sm rounded-lg bg-surface-neutral border border-outline-subtle" data-ts="03:18">
+              <div class="flex items-center justify-between font-label text-label-sm text-primary tabular-nums">
+                <span>Médico · Evidencia seleccionada</span><span>03:18</span>
+              </div>
+              <p class="text-on-surface">Vamos a tomar la presión sentada... está en ciento cincuenta sobre noventa y cinco (¿150/95 o 115/95?).</p>
+            </div>
+
+            <div class="ut-line p-gutter-sm rounded-lg" data-ts="05:40">
+              <div class="flex items-center justify-between font-label text-label-sm text-on-surface-muted tabular-nums">
+                <span>Médico</span><span>05:40</span>
+              </div>
+              <p class="text-on-surface">No hay soplos ni hinchazón en piernas. Necesito que anotes tu presión en casa durante siete días para decidir si ajustamos.</p>
+            </div>
+
+            <div class="ut-line p-gutter-sm rounded-lg" data-ts="06:55">
+              <div class="flex items-center justify-between font-label text-label-sm text-on-surface-muted tabular-nums">
+                <span>Acompañante</span><span>06:55</span>
+              </div>
+              <p class="text-on-surface">Perfecto doctor, yo le ayudo a apuntar las tomas de la mañana y la noche y regresamos en diez días.</p>
+            </div>
+          </div>
+
+          <!-- Bloque colapsable: plática descartada automáticamente -->
+          <details class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle">
+            <summary class="font-label text-label-sm text-on-surface-muted cursor-pointer">
+              Plática descartada automáticamente (4 fragmentos: saludos y tráfico)
+            </summary>
+            <p class="font-body text-body-sm text-on-surface-muted pt-gutter-xs">
+              00:00–00:42 Saludos iniciales y comentario sobre tráfico en Zona 10 · 08:10–08:42 Despedida.
+            </p>
+          </details>
+        </aside>
+
+      </main>
+    </div>
+
+    <!-- Barra inferior fija de acciones -->
+    <footer class="px-gutter-xl py-gutter-md border-t border-outline-subtle bg-surface flex flex-wrap items-center justify-between gap-gutter-md">
+      <button id="discard-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface-neutral text-on-surface-muted hover:text-error font-label text-label-md">Descartar borrador</button>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="../especialidades-alt-a/EspecialidadUnificada.html" class="px-gutter-md py-gutter-xs rounded border border-outline-subtle bg-surface text-on-surface font-label text-label-md hover:bg-surface-hover">Abrir en editor SOAP</a>
+        <button id="approve-sign-btn" type="button" class="px-gutter-lg py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95">Aprobar, firmar y borrar audio</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const pos = document.getElementById('player-pos');
+      const lines = document.querySelectorAll('.ut-line');
+      document.querySelectorAll('.ev-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ts = btn.dataset.jump;
+          pos.textContent = ts + ' / 08:42';
+          lines.forEach((l) => {
+            const match = l.dataset.ts === ts;
+            l.className = match
+              ? 'ut-line p-gutter-sm rounded-lg bg-surface-neutral border border-outline-subtle'
+              : 'ut-line p-gutter-sm rounded-lg';
+          });
+        });
+      });
+
+      document.querySelectorAll('.cie-accept').forEach((b) => {
+        b.addEventListener('click', () => {
+          b.textContent = 'Aceptado';
+          b.className = 'cie-accept px-gutter-sm py-0.5 rounded bg-status-confirmed text-on-status-confirmed font-label text-label-sm';
+        });
+      });
+      document.querySelectorAll('.cie-dismiss').forEach((b) => {
+        b.addEventListener('click', () => { b.closest('.cie-row').remove(); });
+      });
+
+      document.getElementById('approve-sign-btn').addEventListener('click', () => {
+        document.getElementById('review-toast').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

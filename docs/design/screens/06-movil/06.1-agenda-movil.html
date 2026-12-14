@@ -1,0 +1,477 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Móvil — Clínica Médica La Reforma · Zona 10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Encabezado móvil white-label -->
+    <header class="px-gutter-md pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md border-b border-outline-subtle">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <button id="m-org-switcher-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-gutter-xs min-w-0 text-left">
+          <div class="w-7 h-7 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-sm text-primary shrink-0" aria-hidden="true">
+            <span id="m-org-initials" data-design-text-token="label-sm">LR</span>
+          </div>
+          <span id="m-org-name" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Clínica Médica La Reforma</span>
+          <span id="m-org-branch" class="px-gutter-xs py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted shrink-0">Zona 10</span>
+          <span class="material-symbols-outlined text-body-md text-on-surface-muted shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">expand_more</span>
+        </button>
+
+        <div class="relative shrink-0">
+          <button id="m-profile-btn" type="button" aria-label="Perfil Dra. Montes" class="w-8 h-8 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md">VM</span>
+          </button>
+          <div id="m-profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute right-0 mt-gutter-xs w-56 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-30 flex flex-col gap-gutter-sm">
+            <div class="pb-gutter-xs border-b border-outline-subtle">
+              <p class="font-title text-title-md text-on-surface">Dra. Valeria Montes</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Médico · Cardiología</p>
+            </div>
+            <button type="button" class="w-full text-left px-gutter-xs py-gutter-xs rounded font-label text-label-sm text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm text-on-surface-muted" aria-hidden="true">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-xs py-gutter-xs rounded font-label text-label-sm text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm text-on-surface-muted" aria-hidden="true">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-xs py-gutter-xs rounded font-label text-label-sm text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Bienvenida, Dra. Montes
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Cardiología · 3 citas hoy
+          </p>
+        </div>
+
+        <button id="mobile-new-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">add</span>
+          <span data-design-text-token="label-md">Nueva cita</span>
+        </button>
+      </div>
+
+      <!-- Selector único de fecha + buscador móvil -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="inline-flex items-center rounded bg-surface-neutral p-gutter-xs gap-gutter-xs">
+          <button type="button" aria-label="Día anterior" class="w-6 h-6 rounded-sm flex items-center justify-center text-on-surface-muted hover:bg-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chevron_left</span>
+          </button>
+          <span class="px-gutter-xs font-label text-label-md text-on-surface whitespace-nowrap" data-design-text-token="label-md">Lun 14 dic</span>
+          <button type="button" aria-label="Día siguiente" class="w-6 h-6 rounded-sm flex items-center justify-center text-on-surface-muted hover:bg-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chevron_right</span>
+          </button>
+        </div>
+
+        <button id="spotlight-trigger" data-component-id="spotlight-trigger" type="button" class="flex-1 min-w-0 flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-surface-neutral text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="inline-flex items-center gap-gutter-xs min-w-0">
+            <span class="material-symbols-outlined text-body-sm shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+            <span class="font-body text-body-sm truncate">Buscar…</span>
+          </span>
+          <kbd class="px-gutter-xs py-0.5 rounded bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted shrink-0">⌘K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Lista limpia de citas para el doctor -->
+    <main class="px-gutter-md py-gutter-md flex flex-col divide-y divide-outline-subtle" id="mobile-list">
+      <button type="button" data-id="m1" class="w-full text-left py-gutter-md flex items-start justify-between gap-gutter-md hover:bg-surface-hover transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">08:30 – 09:00</span>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">María José Castellanos</span>
+          <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Consulta de control · +502 5514-8920</span>
+        </div>
+        <span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-md whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md">En sala</span>
+        </span>
+      </button>
+
+      <button type="button" data-id="m2" class="w-full text-left py-gutter-md flex items-start justify-between gap-gutter-md hover:bg-surface-hover transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">10:00 – 10:30</span>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lucía Fernanda Asturias</span>
+          <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Evaluación preoperatoria · +502 5890-1123</span>
+        </div>
+        <span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-md whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md">Confirmada</span>
+        </span>
+      </button>
+
+      <button type="button" data-id="m3" class="w-full text-left py-gutter-md flex items-start justify-between gap-gutter-md hover:bg-surface-hover transition-colors duration-state-change">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">11:30 – 12:00</span>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sofía Isabel Méndez</span>
+          <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Primera vez · +502 4782-6530</span>
+        </div>
+        <span role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-md whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md">Pendiente</span>
+        </span>
+      </button>
+    </main>
+
+    <!-- Navegación inferior flotante tipo pill -->
+    <nav aria-label="Navegación móvil" class="fixed bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav z-20">
+      <button type="button" aria-label="Agenda" aria-current="page" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+      </button>
+      <button type="button" aria-label="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+      </button>
+      <button type="button" aria-label="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+      </button>
+      <button type="button" aria-label="Expediente" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">folder_open</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Modal centrado móvil -->
+  <div id="mobile-detail-modal" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-30 flex items-center justify-center p-gutter-md bg-on-surface/15 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-surface rounded-xl border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Resumen de cita</h2>
+        <button id="mobile-close-modal" type="button" aria-label="Cerrar" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-neutral">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span id="m-patient" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">María José Castellanos</span>
+        <span id="m-meta" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">08:30 – 09:00 · Consulta de control</span>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <button type="button" class="w-full py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Marcar en sala</span>
+        </button>
+        <button type="button" class="w-full py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-lg border border-outline-subtle">
+          <span data-design-text-token="label-lg">Reprogramar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('mobile-detail-modal');
+      const data = {
+        m1: { p: 'María José Castellanos', m: '08:30 – 09:00 · Consulta de control' },
+        m2: { p: 'Lucía Fernanda Asturias', m: '10:00 – 10:30 · Evaluación preoperatoria' },
+        m3: { p: 'Sofía Isabel Méndez', m: '11:30 – 12:00 · Primera vez' }
+      };
+      document.querySelectorAll('#mobile-list button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = data[btn.getAttribute('data-id')];
+          if (!item) return;
+          document.getElementById('m-patient').textContent = item.p;
+          document.getElementById('m-meta').textContent = item.m;
+          modal.hidden = false;
+        });
+      });
+      document.getElementById('mobile-close-modal').addEventListener('click', function () {
+        modal.hidden = true;
+      });
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.hidden = true;
+      });
+
+      const pBtn = document.getElementById('m-profile-btn');
+      const pPop = document.getElementById('m-profile-popover');
+      pBtn.addEventListener('click', (e) => { e.stopPropagation(); pPop.hidden = !pPop.hidden; });
+      document.addEventListener('click', (e) => { if (!pPop.hidden && !pPop.contains(e.target) && e.target !== pBtn) pPop.hidden = true; });
+    })();
+  </script>
+
+  <!-- Hoja inferior móvil: Selector de organización multi-tenant -->
+  <div id="m-org-sheet" hidden class="hidden fixed inset-0 z-50 bg-on-surface/30 flex items-end justify-center" role="dialog" aria-modal="true" aria-label="Cambiar de organización o clínica">
+    <div class="w-full max-w-md rounded-t-2xl bg-surface border-t border-outline-subtle p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface">Organización</h2>
+        <button id="m-close-org-sheet" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full hover:bg-surface-neutral flex items-center justify-center text-on-surface-muted">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Organización activa</span>
+        <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-on-surface truncate">Clínica Médica La Reforma</p>
+              <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 10 · Cardiología</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-label="Activa" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 500;">check</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Otras organizaciones</span>
+        <button type="button" data-m-org-switch="Consultorio Privado Dra. Montes|Zona 14|DM" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">DM</div>
+          <div class="min-w-0">
+            <p class="font-body text-body-md text-on-surface truncate">Consultorio Privado Dra. Montes</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 14 · Propietaria / Médico</p>
+          </div>
+        </button>
+        <button type="button" data-m-org-switch="Centro Médico Vista Hermosa|Zona 15|VH" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">VH</div>
+          <div class="min-w-0">
+            <p class="font-body text-body-md text-on-surface truncate">Centro Médico Vista Hermosa</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 15 · Médico invitado</p>
+          </div>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+        <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Invitaciones pendientes</span>
+        <div id="m-invite-san-lucas" class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+          <div>
+            <p class="font-body text-body-md text-on-surface">Clínica San Lucas · Antigua</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Invitación como Médico · Cardiología</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-m-invite="accept" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Aceptar</button>
+            <button type="button" data-m-invite="reject" class="px-gutter-sm py-gutter-xs rounded bg-surface text-on-surface-muted font-label text-label-sm border border-outline-subtle">Rechazar</button>
+          </div>
+        </div>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted pt-gutter-xs border-t border-outline-subtle">
+        Al cambiar de organización se actualizan agenda, pacientes y permisos de esa clínica.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const mOrgSheet = document.getElementById('m-org-sheet');
+    document.getElementById('m-org-switcher-btn').addEventListener('click', () => { mOrgSheet.hidden = false; mOrgSheet.classList.remove('hidden'); });
+    document.getElementById('m-close-org-sheet').addEventListener('click', () => { mOrgSheet.hidden = true; mOrgSheet.classList.add('hidden'); });
+    document.querySelectorAll('[data-m-org-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [name, branch, initials] = btn.dataset.mOrgSwitch.split('|');
+        document.getElementById('m-org-name').textContent = name;
+        document.getElementById('m-org-branch').textContent = branch;
+        document.getElementById('m-org-initials').textContent = initials;
+        mOrgSheet.hidden = true;
+        mOrgSheet.classList.add('hidden');
+      });
+    });
+    document.querySelectorAll('[data-m-invite]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = document.getElementById('m-invite-san-lucas');
+        if (btn.dataset.mInvite === 'accept') card.innerHTML = '<p class="font-body text-body-sm text-on-status-confirmed">Invitación aceptada.</p>';
+        else card.remove();
+      });
+    });
+  </script>
+
+  <!-- Módulo reutilizable: Spotlight de búsqueda (⌘K) -->
+  <div id="spotlight-modal" hidden role="dialog" aria-modal="true" aria-label="Búsqueda rápida en Agenda" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-16 p-gutter-md bg-on-surface/20">
+    <div data-component-id="spotlight-panel" class="w-full max-w-sm bg-surface rounded-xl border border-outline-subtle overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm border-b border-outline-subtle">
+        <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+        <input id="spotlight-input" type="search" aria-label="Buscar cita o paciente" placeholder="Buscar cita, paciente o médico…" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <button id="spotlight-close" type="button" aria-label="Cerrar" class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm text-on-surface-muted">ESC</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-hover border-b border-outline-subtle">
+        <button type="button" data-sp-cat="all" class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Todo</button>
+        <button type="button" data-sp-cat="cita" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Citas de hoy</button>
+        <button type="button" data-sp-cat="medico" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Médicos</button>
+      </div>
+      <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <button type="button" data-sp-item data-cat="cita" data-open-cita="m1" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">María José Castellanos</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums truncate">08:30 – 09:00 · Consulta de control</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm shrink-0">En sala</span>
+        </button>
+        <button type="button" data-sp-item data-cat="cita" data-open-cita="m2" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Lucía Fernanda Asturias</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums truncate">10:00 – 10:30 · Preoperatoria</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm shrink-0">Confirmada</span>
+        </button>
+        <button type="button" data-sp-item data-cat="medico" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Dra. Valeria Montes · Cardiología</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">3 citas hoy · Clínica Zona 10</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm shrink-0">Médico</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-hover border-t border-outline-subtle font-label text-label-sm text-on-surface-muted">
+        <span>Agenda · Hoy</span>
+        <span>⌘K</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const spModal = document.getElementById('spotlight-modal');
+      const spInput = document.getElementById('spotlight-input');
+      const spCats = document.querySelectorAll('[data-sp-cat]');
+      const spItems = document.querySelectorAll('[data-sp-item]');
+      let spActiveCat = 'all';
+
+      function filterSpotlight() {
+        const q = spInput.value.trim().toLowerCase();
+        spItems.forEach((btn) => {
+          const matchCat = spActiveCat === 'all' || btn.dataset.cat === spActiveCat;
+          const matchText = !q || btn.textContent.toLowerCase().includes(q);
+          btn.hidden = !(matchCat && matchText);
+        });
+      }
+      function openSpotlight() { spModal.hidden = false; spModal.classList.remove('hidden'); spInput.value = ''; filterSpotlight(); spInput.focus(); }
+      function closeSpotlight() { spModal.hidden = true; spModal.classList.add('hidden'); }
+
+      document.getElementById('spotlight-trigger').addEventListener('click', openSpotlight);
+      document.getElementById('spotlight-close').addEventListener('click', closeSpotlight);
+      spModal.addEventListener('click', (e) => { if (e.target === spModal) closeSpotlight(); });
+      spInput.addEventListener('input', filterSpotlight);
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSpotlight(); }
+        else if (e.key === 'Escape' && !spModal.hidden) closeSpotlight();
+      });
+      spCats.forEach((catBtn) => {
+        catBtn.addEventListener('click', () => {
+          spActiveCat = catBtn.dataset.spCat;
+          spCats.forEach((b) => {
+            const active = b === catBtn;
+            b.className = active
+              ? 'px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm'
+              : 'px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm';
+          });
+          filterSpotlight();
+        });
+      });
+      spItems.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.openCita;
+          closeSpotlight();
+          if (id) {
+            const row = document.querySelector('#mobile-list button[data-id="' + id + '"]');
+            if (row) row.click();
+          }
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

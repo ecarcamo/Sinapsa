@@ -123,20 +123,14 @@ flowchart LR
 
 ---
 
-## 6. Inventario de Pantallas Stitch (32 Oficiales · 6 Descartadas)
+## 6. Ubicación de las 32 Pantallas Oficiales en el Repositorio
 
-### Pantallas exploratorias a eliminar del proyecto Stitch (ya reemplazadas)
-1. `propuesta_de_paleta_c_lida_y_tipograf_a`
-2. `opci_n_b_panel_master_detail_de_especialidad`
-3. `expediente_cl_nico_multi_especialidad` *(reemplazada por `opci_n_a_expediente_con_filtro_de_especialidad`)*
-4. `expediente_m_vil_doctores` *(reemplazada por `opci_n_a_m_vil_expediente_unificado`)*
-5. `m_dulo_por_especialidad_neumolog_a_y_cat_logo` *(integrada en Opción A + Admin > Módulos)*
-6. `m_dulo_por_especialidad_m_vil` *(reemplazada por `opci_n_a_m_vil_expediente_unificado`)*
+Todas las pantallas aprobadas y el sistema de diseño ya viven organizados en [`docs/design/`](./design/README.md):
 
-### Orden recomendado de filas en el canvas de Stitch (32 oficiales)
-- **Fila 01 · Acceso (4):** `iniciar_sesi_n_otp_por_correo`, `selector_de_cl_nica_post_login`, `iniciar_sesi_n_m_vil_otp_por_correo`, `selector_de_cl_nica_post_login_m_vil`
-- **Fila 02 · Operación Recepción (4):** `agenda_cl_nica_m_dica_la_reforma`, `pacientes_directorio_y_expediente_compartido`, `mensajes_whatsapp_recepci_n_e_ia`, `configuraci_n_asistente_ia_herramientas_y_guardrails`
-- **Fila 03 · Consulta y Especialidades (5):** `opci_n_a_expediente_con_filtro_de_especialidad`, `m_dulo_de_cardiolog_a_expediente_unificado`, `constructor_y_vista_previa_de_receta_pdf`, `plan_de_acci_n_de_asma_en_sem_foro_pdf`, `b_veda_de_documentos_y_estudios_del_paciente`
-- **Fila 04 · IA del Equipo (7):** `graba_y_transcribe_grabadora_m_vil_del_doctor`, `revisi_n_de_borrador_de_audio_con_evidencia`, `revisi_n_de_borrador_de_audio_m_vil`, `kura_estado_cerrado_sobre_agenda`, `kura_abierto_en_recepci_n`, `kura_abierto_en_consulta_expediente`, `kura_m_vil_ventana_flotante`
-- **Fila 05 · Administración y SaaS (6):** `administraci_n_de_organizaci_n_solo_admin`, `administraci_n_sedes_de_la_cl_nica_altitud_y_waze`, `administraci_n_horarios_y_recepci_n`, `administraci_n_whatsapp_del_centro_y_plantillas_meta`, `administraci_n_bit_cora_de_auditor_a_legal`, `facturaci_n_saas_cobros_y_facturas_a_cl_nicas`
-- **Fila 06 · Resto Móvil (6):** `agenda_m_vil_doctores`, `pacientes_m_vil_doctores`, `opci_n_a_m_vil_expediente_unificado`, `b_veda_de_documentos_y_estudios_m_vil`, `mensajes_whatsapp_m_vil`, `configuraci_n_asistente_ia_m_vil`
+- **Design System:** [`docs/design/design-system.md`](./design/design-system.md)
+- **Flujo 01 · Acceso (4):** [`docs/design/screens/01-acceso/`](./design/README.md#01--acceso-y-multi-clínica)
+- **Flujo 02 · Recepción (4):** [`docs/design/screens/02-recepcion/`](./design/README.md#02--operación-diaria-de-recepción)
+- **Flujo 03 · Consulta y Especialidades (5):** [`docs/design/screens/03-consulta-especialidades/`](./design/README.md#03--consulta-clínica-especialidades-y-bóveda)
+- **Flujo 04 · IA del Equipo («Graba y transcribe» + Kura) (7):** [`docs/design/screens/04-ia-equipo/`](./design/README.md#04--ia-del-equipo-graba-y-transcribe--kura)
+- **Flujo 05 · Administración y SaaS (6):** [`docs/design/screens/05-administracion-saas/`](./design/README.md#05--administración-del-centro-y-panel-saas)
+- **Flujo 06 · Resto Móvil (6):** [`docs/design/screens/06-movil/`](./design/README.md#06--vistas-móviles-complementarias)

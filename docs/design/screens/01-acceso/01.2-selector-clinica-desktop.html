@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elige una clínica — Portal Clínico</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex flex-col justify-between px-gutter-xl py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <main class="w-full max-w-xl mx-auto py-section flex flex-col gap-gutter-xl">
+
+      <header class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Elige una clínica para trabajar</h1>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Dra. Valeria Montes · v.montes@correo.gt</p>
+      </header>
+
+      <!-- Lista limpia de organizaciones activas -->
+      <section aria-label="Organizaciones activas" class="flex flex-col divide-y divide-outline-subtle border-y border-outline-subtle">
+        <a href="../agenda/AgendaDelDia.html" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-hover px-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Clínica Médica La Reforma · Zona 10</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Médico · Cardiología</p>
+            </div>
+          </div>
+          <span class="font-label text-label-md text-primary whitespace-nowrap shrink-0">Entrar →</span>
+        </a>
+
+        <a href="../agenda/AgendaDelDia.html" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-hover px-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">DM</div>
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Consultorio Privado Dra. Montes · Zona 14</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Propietaria / Médico</p>
+            </div>
+          </div>
+          <span class="font-label text-label-md text-primary whitespace-nowrap shrink-0">Entrar →</span>
+        </a>
+
+        <a href="../agenda/AgendaDelDia.html" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-hover px-gutter-sm transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">VH</div>
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Centro Médico Vista Hermosa · Zona 15</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Médico invitado · Cardiología</p>
+            </div>
+          </div>
+          <span class="font-label text-label-md text-primary whitespace-nowrap shrink-0">Entrar →</span>
+        </a>
+      </section>
+
+      <!-- Invitaciones pendientes -->
+      <section aria-labelledby="inv-title" class="p-gutter-lg rounded-xl bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-md">
+        <h2 id="inv-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Invitaciones pendientes</h2>
+
+        <div id="inv-card" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">SL</div>
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-on-surface">Clínica San Lucas · Antigua</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Invitada como Médico · Cardiología por Lic. Estrada</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button id="accept-inv-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md whitespace-nowrap">Aceptar y entrar</button>
+            <button id="reject-inv-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-md hover:text-on-surface whitespace-nowrap">Rechazar</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="w-full max-w-xl mx-auto">
+      <a href="../login/Login.html" class="font-label text-label-md text-on-surface-muted hover:text-error transition-colors duration-state-change">Cerrar sesión</a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const card = document.getElementById('inv-card');
+      document.getElementById('accept-inv-btn').addEventListener('click', () => {
+        card.innerHTML = '<p class="font-body text-body-sm text-on-status-confirmed">Invitación aceptada. Entrando a Clínica San Lucas · Antigua…</p>';
+      });
+      document.getElementById('reject-inv-btn').addEventListener('click', () => {
+        card.innerHTML = '<p class="font-body text-body-sm text-on-surface-muted">Invitación rechazada.</p>';
+      });
+    })();
+  </script>
+
+
+
+</body></html>

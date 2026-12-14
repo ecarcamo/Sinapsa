@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp del centro y plantillas Meta — Clínica Médica La Reforma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra lateral izquierda (sin Expediente por privacidad del Admin) -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10" aria-hidden="true"></div>
+
+      <nav aria-label="Secciones de la clínica" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../agenda/AgendaDelDia.html" aria-label="Agenda" title="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+        <a href="../pacientes/Pacientes.html" aria-label="Pacientes" title="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+        <a href="../mensajes/Mensajes.html" aria-label="Bandeja de WhatsApp" title="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+        <a href="../administracion/Administracion.html" aria-label="Administración de la organización" aria-current="page" title="Administración (Solo Admin)" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">admin_panel_settings</span>
+        </a>
+      </nav>
+
+      <div class="relative">
+        <button id="profile-trigger" type="button" aria-label="Perfil Lic. Estrada" aria-expanded="false" aria-haspopup="dialog" class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center hover:bg-surface-neutral">
+          <span data-design-text-token="label-md">RE</span>
+        </button>
+        <div id="profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute left-12 bottom-0 w-60 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-20 flex flex-col gap-gutter-sm">
+          <div class="pb-gutter-sm border-b border-outline-subtle">
+            <p class="font-title text-title-md text-on-surface">Lic. Rodrigo Estrada</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Administrador de organización</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-lg">
+
+      <header class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+            <span class="font-title text-title-md text-on-surface">Clínica Médica La Reforma</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted">Zona 10</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../asistente-ia/AsistenteIA.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-neutral font-label text-label-sm text-on-surface hover:bg-surface-hover">Configurar asistente IA →</a>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-md text-on-surface-muted">Lic. Estrada · Admin</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">WhatsApp del centro</h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Conexión oficial con Meta Cloud API, horario de atención de recepción y plantillas aprobadas.</p>
+          </div>
+          <button id="new-tpl-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 whitespace-nowrap">
+            <span>+ Nueva plantilla</span>
+          </button>
+        </div>
+
+        <nav aria-label="Secciones de administración" class="flex flex-wrap items-center gap-gutter-xs border-b border-outline-subtle pb-gutter-sm">
+          <a href="../administracion/Administracion.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md">Usuarios y roles</a>
+          <a href="../admin-sedes/AdminSedes.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md">Sedes</a>
+          <a href="../admin-horarios/AdminHorarios.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md">Horarios y recepción</a>
+          <a href="./AdminWhatsApp.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">WhatsApp del centro</a>
+          <a href="../admin-auditoria/AdminAuditoria.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md">Auditoría</a>
+        </nav>
+      </header>
+
+      <!-- Tarjeta plana superior de estado de conexión -->
+      <section aria-label="Estado de conexión WhatsApp" class="p-gutter-lg rounded-xl border border-outline-subtle bg-surface-hover grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">+502 2310-4400</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Conectado vía Meta Cloud API</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted">Coexistencia con WhatsApp Business activa · Número verificado de la clínica.</p>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between font-label text-label-sm">
+            <span class="text-on-surface-muted">Consumo del mes</span>
+            <span class="text-on-surface tabular-nums">1,420 / 3,000 mensajes</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-neutral overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width: 47%;"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 flex justify-start lg:justify-end">
+          <button id="meta-reconnect-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface border border-outline-subtle text-on-surface font-label text-label-md hover:bg-surface-neutral">Reconectar / Conectar número con Meta</button>
+        </div>
+      </section>
+
+      <div id="meta-toast" hidden class="px-gutter-md py-gutter-sm rounded-lg bg-status-in-room text-on-status-in-room font-label text-label-md">
+        Flujo de Embedded Signup de Meta listo para vincular o renovar el número del centro.
+      </div>
+
+      <!-- Horario de atención de recepción + aviso automático -->
+      <section aria-label="Horario de atención de recepción" class="p-gutter-lg rounded-xl border border-outline-subtle bg-surface grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">Horario de atención de recepción</h2>
+          <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-sm tabular-nums">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Lunes a viernes</span>
+              <input type="text" value="07:30–18:00" class="rounded border border-outline-subtle px-gutter-sm py-gutter-xs tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted">Sábado</span>
+              <input type="text" value="08:00–13:00" class="rounded border border-outline-subtle px-gutter-sm py-gutter-xs tabular-nums">
+            </label>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-muted">Vista previa del aviso automático fuera de horario</span>
+          <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle font-body text-body-md text-on-surface text-pretty">
+            &#34;Recepción le contesta mañana desde las 07:30; mientras tanto puedo ayudarle a agendar o confirmar citas.&#34;
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabla de Plantillas aprobadas por Meta -->
+      <section aria-label="Plantillas aprobadas por Meta" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">Plantillas aprobadas por Meta</h2>
+          <span class="font-body text-body-sm text-on-surface-muted">Para recordatorios y mensajes fuera de la ventana de 24 h.</span>
+        </div>
+
+        <div class="rounded-xl border border-outline-subtle bg-surface overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-subtle bg-surface-hover font-label text-label-sm text-on-surface-muted">
+                <th class="py-gutter-sm px-gutter-md">Plantilla</th>
+                <th class="py-gutter-sm px-gutter-md">Categoría</th>
+                <th class="py-gutter-sm px-gutter-md">Estado</th>
+                <th class="py-gutter-sm px-gutter-md">Mensaje con variables</th>
+                <th class="py-gutter-sm px-gutter-md">Botones interactivos</th>
+              </tr>
+            </thead>
+            <tbody id="tpl-tbody" class="font-body text-body-sm text-on-surface divide-y divide-outline-subtle">
+              <tr>
+                <td class="py-gutter-sm px-gutter-md font-title text-title-md">recordatorio_cita_24h</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Utility</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Aprobada</span></td>
+                <td class="py-gutter-sm px-gutter-md max-w-md text-on-surface-muted">Hola {{paciente}}, le recordamos su cita el {{fecha}} con {{doctor}}. Ubicación Waze: {{waze}}</td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm">Confirmar</span>
+                    <span class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm">Cambiar horario</span>
+                    <span class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm">Cancelar</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-gutter-md font-title text-title-md">envio_receta_pdf</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Utility</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Aprobada</span></td>
+                <td class="py-gutter-sm px-gutter-md max-w-md text-on-surface-muted">Hola {{paciente}}, {{doctor}} le comparte su receta médica del {{fecha}}.</td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm">Confirmar recibido</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-gutter-md font-title text-title-md">reprogramacion_ausencia</td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Utility</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">En revisión</span></td>
+                <td class="py-gutter-sm px-gutter-md max-w-md text-on-surface-muted">Hola {{paciente}}, necesitamos reprogramar su cita del {{fecha}} con {{doctor}}.</td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm">Cambiar horario</span>
+                    <span class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm">Cancelar</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal nueva plantilla -->
+  <div id="tpl-modal" hidden class="hidden fixed inset-0 z-50 bg-on-surface/20 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="tpl-modal-title">
+    <div class="w-full max-w-lg rounded-xl bg-surface border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="tpl-modal-title" class="font-headline text-headline-md text-on-surface">Nueva plantilla Meta (Utility)</h2>
+        <button id="close-tpl-btn" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full hover:bg-surface-neutral flex items-center justify-center text-on-surface-muted">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="tpl-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface">Nombre (minúsculas y guion bajo)</span>
+          <input id="t-name" type="text" required placeholder="recordatorio_control_mensual" class="rounded border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface">Texto con variables ({{paciente}}, {{fecha}}, {{doctor}}, {{waze}})</span>
+          <textarea id="t-body" rows="3" required class="rounded border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">Hola {{paciente}}, te esperamos el {{fecha}} con {{doctor}} en {{waze}}.</textarea>
+        </label>
+        <div class="flex justify-end gap-gutter-sm">
+          <button id="cancel-tpl-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-md">Cancelar</button>
+          <button type="submit" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md">Enviar a revisión Meta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById('meta-reconnect-btn').addEventListener('click', () => {
+        document.getElementById('meta-toast').hidden = false;
+      });
+
+      const modal = document.getElementById('tpl-modal');
+      function openM() { modal.hidden = false; modal.classList.remove('hidden'); }
+      function closeM() { modal.hidden = true; modal.classList.add('hidden'); }
+      document.getElementById('new-tpl-btn').addEventListener('click', openM);
+      document.getElementById('close-tpl-btn').addEventListener('click', closeM);
+      document.getElementById('cancel-tpl-btn').addEventListener('click', closeM);
+
+      document.getElementById('tpl-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('t-name').value.trim();
+        const body = document.getElementById('t-body').value.trim();
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="py-gutter-sm px-gutter-md font-title text-title-md">' + name + '</td>' +
+          '<td class="py-gutter-sm px-gutter-md text-on-surface-muted">Utility</td>' +
+          '<td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">En revisión</span></td>' +
+          '<td class="py-gutter-sm px-gutter-md max-w-md text-on-surface-muted">' + body + '</td>' +
+          '<td class="py-gutter-sm px-gutter-md"><span class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm">Confirmar</span></td>';
+        document.getElementById('tpl-tbody').prepend(tr);
+        closeM();
+        e.target.reset();
+      });
+
+      const pBtn = document.getElementById('profile-trigger');
+      const pPop = document.getElementById('profile-popover');
+      pBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pPop.hidden = !pPop.hidden;
+        pBtn.setAttribute('aria-expanded', String(!pPop.hidden));
+      });
+      document.addEventListener('click', (e) => {
+        if (!pPop.hidden && !pPop.contains(e.target) && e.target !== pBtn) {
+          pPop.hidden = true;
+          pBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

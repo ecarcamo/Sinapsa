@@ -1,0 +1,857 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensajes WhatsApp — Clínica Médica La Reforma · Zona 10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navegación lateral izquierda: Recepción solo navega Agenda, Pacientes y WhatsApp -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10" aria-hidden="true"></div>
+
+      <nav aria-label="Secciones de la clínica" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../agenda/AgendaDelDia.html" aria-label="Agenda" title="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+
+        <a href="../pacientes/Pacientes.html" aria-label="Pacientes" title="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+
+        <a href="./Mensajes.html" aria-label="Bandeja de WhatsApp" aria-current="page" title="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+      </nav>
+
+      <div class="relative">
+        <button id="profile-trigger" type="button" aria-label="Perfil de Ana · Recepción" aria-expanded="false" title="Ana Rodríguez · Recepción" class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-md">AR</span>
+        </button>
+
+        <div id="profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute left-12 bottom-0 w-60 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-20 flex flex-col gap-gutter-sm">
+          <div class="pb-gutter-sm border-b border-outline-subtle">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ana Rodríguez</p>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Recepción · Turno matutino</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-lg">
+
+      <!-- Encabezado white-label -->
+      <header class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="relative">
+            <button id="org-switcher-btn" type="button" aria-expanded="false" aria-haspopup="dialog" class="inline-flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs -ml-gutter-xs rounded-lg hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0" aria-hidden="true">
+                <span id="org-initials" data-design-text-token="label-md">LR</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span id="org-name-label" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Clínica Médica La Reforma</span>
+                <span id="org-branch-label" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap" data-design-text-token="label-sm">Zona 10</span>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">expand_more</span>
+            </button>
+
+            <div id="org-switcher-popover" hidden role="dialog" aria-label="Cambiar de organización o clínica" class="absolute left-0 mt-gutter-xs w-96 p-gutter-md rounded-xl bg-surface border border-outline-subtle z-30 flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Organización activa</span>
+                <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+                    <div class="min-w-0">
+                      <p class="font-title text-title-md text-on-surface truncate">Clínica Médica La Reforma</p>
+                      <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 10 · Recepción</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-label="Activa" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 500;">check</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Otras organizaciones</span>
+                <button type="button" data-org-switch="Consultorio Privado Dra. Montes|Zona 14|DM" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">DM</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Consultorio Privado Dra. Montes</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 14 · Propietaria / Médico</p>
+                  </div>
+                </button>
+                <button type="button" data-org-switch="Centro Médico Vista Hermosa|Zona 15|VH" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">VH</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Centro Médico Vista Hermosa</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 15 · Médico invitado</p>
+                  </div>
+                </button>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Invitaciones pendientes</span>
+                <div id="invite-san-lucas" class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+                  <div>
+                    <p class="font-body text-body-md text-on-surface">Clínica San Lucas · Antigua</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Invitación como Médico · Cardiología</p>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" data-invite-action="accept" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Aceptar</button>
+                    <button type="button" data-invite-action="reject" class="px-gutter-sm py-gutter-xs rounded bg-surface text-on-surface-muted font-label text-label-sm border border-outline-subtle hover:bg-surface-neutral">Rechazar</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-muted pt-gutter-xs border-t border-outline-subtle">
+                Al cambiar de organización se actualizan agenda, pacientes y permisos de esa clínica.
+              </p>
+            </div>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-md">
+            <span id="active-role-label" data-design-text-token="label-md">Srta. Rodríguez · Recepción</span>
+          </div>
+        </div>
+
+        <!-- Título y configuración del chatbot propio de la clínica -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Bandeja de WhatsApp
+            </h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              <span id="bot-subtitle-name">Sofía · Asistente Virtual</span> responde consultas frecuentes y recordatorios; recepción interviene cuando el paciente lo solicita.
+            </p>
+          </div>
+
+          <a href="../asistente-ia/AsistenteIA.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-lg border border-outline-subtle transition-colors duration-state-change ease-state-change hover:bg-surface-hover whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">tune</span>
+            <span data-design-text-token="label-lg">Configurar asistente IA</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Bandeja dividida en 3 columnas: Lista de chats + Hilo activo + Ficha administrativa del paciente -->
+      <section aria-label="Conversaciones de WhatsApp" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg flex-1 min-h-0">
+
+        <!-- Columna izquierda: Filtros y lista de chats con etiquetas de prioridad y motivo -->
+        <div class="lg:col-span-3 flex flex-col gap-gutter-md lg:border-r lg:border-outline-subtle lg:pr-gutter-md">
+          <div role="tablist" aria-label="Filtrar conversaciones" class="flex items-center gap-gutter-md border-b border-outline-subtle">
+            <button role="tab" data-chat-filter="human" aria-selected="true" class="pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-md whitespace-nowrap">
+              <span data-design-text-token="label-md">Atención (2)</span>
+            </button>
+            <button role="tab" data-chat-filter="bot" aria-selected="false" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-muted font-label text-label-md hover:text-on-surface whitespace-nowrap">
+              <span data-design-text-token="label-md">IA (3)</span>
+            </button>
+            <button role="tab" data-chat-filter="all" aria-selected="false" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-muted font-label text-label-md hover:text-on-surface whitespace-nowrap">
+              <span data-design-text-token="label-md">Todos (5)</span>
+            </button>
+          </div>
+
+          <button id="spotlight-trigger" data-component-id="spotlight-trigger" type="button" class="w-full inline-flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-lg bg-surface-neutral border border-outline-subtle hover:bg-surface-hover text-on-surface-muted transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm truncate">
+              <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+              <span class="truncate">Buscar chat o teléfono…</span>
+            </span>
+            <kbd class="px-gutter-xs py-0.5 rounded bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted tabular-nums shrink-0">⌘K</kbd>
+          </button>
+
+          <div id="conversation-list" class="flex flex-col divide-y divide-outline-subtle">
+            <!-- Conversación 1: Urgente fijada arriba + Cita -->
+            <button type="button" data-thread-id="thread-1" data-owner="human" aria-current="true" class="w-full text-left py-gutter-md px-gutter-sm rounded-md bg-surface-hover flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">María José Castellanos</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="body-sm">09:14</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Necesito mover mi cita de hoy por favor</p>
+              <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-soft text-on-error-soft font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Urgente</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Cita</span>
+              </div>
+            </button>
+
+            <!-- Conversación 2: Seguro (atendida por otra secretaria: solo lectura) -->
+            <button type="button" data-thread-id="thread-2" data-owner="human" aria-current="false" class="w-full text-left py-gutter-md px-gutter-sm rounded-md bg-surface hover:bg-surface-hover flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Carlos Enrique Morales</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="body-sm">08:52</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">¿Trabajan con seguro médico para espirometría?</p>
+              <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Seguro</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Lucía Gómez</span>
+              </div>
+            </button>
+
+            <!-- Conversación 3: Atendida por IA · Cita -->
+            <button type="button" data-thread-id="thread-3" data-owner="bot" aria-current="false" hidden class="w-full text-left py-gutter-md px-gutter-sm rounded-md bg-surface hover:bg-surface-hover flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Roberto Carlos Alvarado</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="body-sm">08:30</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Sí, confirmo mi asistencia a las 10:00</p>
+              <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Cita</span>
+                <span class="bot-badge px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Sofía IA</span>
+              </div>
+            </button>
+
+            <!-- Conversación 4: Ventana 24 h vencida · Receta -->
+            <button type="button" data-thread-id="thread-4" data-owner="bot" aria-current="false" hidden class="w-full text-left py-gutter-md px-gutter-sm rounded-md bg-surface hover:bg-surface-hover flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Lucía Fernanda Asturias</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="body-sm">Ayer</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">¿Podrían reenviarme mi receta firmada?</p>
+              <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Receta</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">+24 h</span>
+              </div>
+            </button>
+
+            <!-- Conversación 5: Consulta -->
+            <button type="button" data-thread-id="thread-5" data-owner="bot" aria-current="false" hidden class="w-full text-left py-gutter-md px-gutter-sm rounded-md bg-surface hover:bg-surface-hover flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Sofía Isabel Méndez</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="body-sm">Ayer</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Recibido, llevo mis exámenes anteriores</p>
+              <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Consulta</span>
+                <span class="bot-badge px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Sofía IA</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna central: Hilo de WhatsApp activo -->
+        <div class="lg:col-span-6 flex flex-col justify-between gap-gutter-md lg:border-r lg:border-outline-subtle lg:pr-gutter-md">
+          <!-- Cabecera del chat activo con propiedad del hilo -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 id="active-chat-name" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">María José Castellanos</h2>
+                  <span id="active-chat-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Atendida por Ana Rodríguez</span>
+                </div>
+                <p id="active-chat-meta" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+502 5514-8920 · Cita hoy 10:30 con Dra. Montes (Cardiología)</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button id="take-thread-btn" type="button" hidden class="px-gutter-sm py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 whitespace-nowrap">
+                  <span data-design-text-token="label-md">Tomar conversación</span>
+                </button>
+                <button id="handoff-toggle-btn" type="button" class="px-gutter-sm py-gutter-sm rounded bg-surface text-primary font-label text-label-md border border-outline-strong hover:bg-surface-hover whitespace-nowrap">
+                  <span data-design-text-token="label-md">Devolver a IA</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Banda de Resumen del traspaso (IA) en #FAF2EF -->
+            <div id="ai-handoff-summary" class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-primary shrink-0 mt-0.5" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">auto_awesome</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-primary">Resumen del traspaso (IA)</span>
+                <p id="ai-handoff-text" class="font-body text-body-sm text-on-surface">María José solicita mover su cita de hoy 10:30 para las 15:00 por tráfico en Vista Hermosa.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mensajes del hilo -->
+          <div id="chat-messages" class="flex flex-col gap-gutter-md py-gutter-sm">
+            <div class="self-end max-w-lg flex flex-col items-end gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm"><span class="bot-inline-name">Sofía · Asistente IA</span> · <span class="tabular-nums">08:00</span></span>
+              <div class="p-gutter-md rounded-lg bg-surface-neutral border border-outline-subtle">
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">Buenos días, María José. Le recordamos su cita de Cardiología hoy a las 10:30 con la Dra. Valeria Montes en Clínica Médica La Reforma · Zona 10. ¿Confirma su asistencia?</p>
+              </div>
+            </div>
+
+            <div class="self-start max-w-lg flex flex-col items-start gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">María José Castellanos · 09:12</span>
+              <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle">
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">Buenos días, fíjese que se me complicó el tráfico en Vista Hermosa. Necesito mover mi cita de hoy para la tarde o mañana, por favor.</p>
+              </div>
+            </div>
+
+            <div class="self-end max-w-lg flex flex-col items-end gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm"><span class="bot-inline-name">Sofía · Asistente IA</span> · <span class="tabular-nums">09:12</span></span>
+              <div class="p-gutter-md rounded-lg bg-surface-neutral border border-outline-subtle">
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">Con gusto le ayudo a gestionarlo. Estoy transfiriendo su conversación con nuestra secretaria para revisar los espacios disponibles hoy por la tarde.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center py-gutter-xs">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm" data-design-text-token="label-sm">
+                Escalamiento automático · Regla: Reprogramación del mismo día requiere recepción
+              </span>
+            </div>
+
+            <div class="self-start max-w-lg flex flex-col items-start gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">María José Castellanos · 09:14</span>
+              <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle">
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">Necesito mover mi cita de hoy por favor, ¿tienen espacio a las 15:00?</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compositor de respuesta de recepción + Acciones rápidas 1-clic + Estado Ventana 24 h -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-subtle">
+            <!-- Aviso de solo lectura si atiende otra secretaria -->
+            <div id="readonly-notice" hidden class="p-gutter-sm rounded-lg bg-surface-neutral border border-outline-subtle flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">lock</span>
+              <span>Esta conversación está siendo atendida por <strong>Lucía Gómez</strong> (modo solo lectura).</span>
+            </div>
+
+            <!-- Estado Ventana de 24 h vencida -->
+            <div id="window-expired-box" hidden class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md text-on-status-pending shrink-0 mt-0.5" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">schedule</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Ventana de 24 h vencida</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">WhatsApp requiere una plantilla aprobada para retomar el contacto fuera de las 24 horas.</p>
+                </div>
+              </div>
+              <form id="template-form" class="flex items-center gap-gutter-sm">
+                <select id="template-select" aria-label="Plantilla aprobada de WhatsApp" class="flex-1 rounded border-outline-subtle bg-surface font-body text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                  <option value="Recordatorio de cita confirmada">Recordatorio de cita confirmada</option>
+                  <option value="Envío de receta médica firmada">Envío de receta médica firmada</option>
+                  <option value="Seguimiento administrativo">Seguimiento administrativo</option>
+                </select>
+                <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 whitespace-nowrap">Enviar plantilla</button>
+              </form>
+            </div>
+
+            <!-- Acciones rápidas de 1 clic + respuestas rápidas -->
+            <div id="composer-controls" class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" data-quick-reply="Con gusto reprogramamos su cita para hoy a las 15:00 con la Dra. Valeria Montes." class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-sm border border-outline-subtle hover:bg-surface-hover">
+                  <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">event_repeat</span>
+                  <span>Reprogramar cita</span>
+                </button>
+                <button type="button" data-quick-reply="Le reenviamos su receta médica firmada en PDF por este medio." class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-sm border border-outline-subtle hover:bg-surface-hover">
+                  <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">description</span>
+                  <span>Reenviar receta firmada</span>
+                </button>
+                <button type="button" data-quick-reply="Adjunto documento administrativo solicitado." class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-sm border border-outline-subtle hover:bg-surface-hover">
+                  <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">attach_file</span>
+                  <span>Adjuntar archivo</span>
+                </button>
+              </div>
+
+              <form id="reply-form" class="flex items-center gap-gutter-sm">
+                <input id="reply-input" type="text" placeholder="Escribe una respuesta como recepción por WhatsApp…" class="flex-1 rounded border-outline-subtle bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-primary">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 whitespace-nowrap">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">send</span>
+                  <span data-design-text-token="label-lg">Enviar</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Ficha administrativa del paciente (cero datos clínicos) -->
+        <aside aria-label="Ficha administrativa del paciente" class="lg:col-span-3 flex flex-col gap-gutter-md">
+          <div class="p-gutter-md rounded-xl bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-md">
+            <div class="pb-gutter-sm border-b border-outline-subtle">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Ficha administrativa</span>
+              <h3 id="ficha-panel-name" class="font-title text-title-md text-on-surface pt-gutter-xs">María José Castellanos</h3>
+              <p id="ficha-panel-phone" class="font-body text-body-sm text-on-surface-muted tabular-nums">+502 5514-8920</p>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-on-surface-muted">Próximas citas</dt>
+                <dd id="ficha-panel-appt" class="font-body text-body-sm text-on-surface tabular-nums">Hoy 14 dic · 10:30 (Cardiología)</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-on-surface-muted">Médico tratante</dt>
+                <dd id="ficha-panel-doctor" class="font-body text-body-sm text-on-surface">Dra. Valeria Montes</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-on-surface-muted">Tutor / responsable</dt>
+                <dd id="ficha-panel-tutor" class="font-body text-body-sm text-on-surface">Ricardo Castellanos (Hijo)</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-on-surface-muted">Aseguradora</dt>
+                <dd id="ficha-panel-insurer" class="font-body text-body-sm text-on-surface">Seguros El Roble</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-on-surface-muted">Saldo pendiente</dt>
+                <dd id="ficha-panel-balance" class="font-title text-title-md text-on-surface tabular-nums">Q 0.00</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const threads = {
+        'thread-1': {
+          name: 'María José Castellanos',
+          phone: '+502 5514-8920',
+          meta: '+502 5514-8920 · Cita hoy 10:30 con Dra. Montes (Cardiología)',
+          owner: 'human',
+          attendedBy: 'Ana Rodríguez',
+          readonly: false,
+          expired24h: false,
+          handoff: 'María José solicita mover su cita de hoy 10:30 para las 15:00 por tráfico en Vista Hermosa.',
+          appt: 'Hoy 14 dic · 10:30 (Cardiología)',
+          doctor: 'Dra. Valeria Montes',
+          tutor: 'Ricardo Castellanos (Hijo)',
+          insurer: 'Seguros El Roble',
+          balance: 'Q 0.00'
+        },
+        'thread-2': {
+          name: 'Carlos Enrique Morales',
+          phone: '+502 4219-3041',
+          meta: '+502 4219-3041 · Consulta Neumología',
+          owner: 'human',
+          attendedBy: 'Lucía Gómez',
+          readonly: true,
+          expired24h: false,
+          handoff: 'Paciente pregunta cobertura de seguro médico para espirometría con Dr. Rodas.',
+          appt: 'Hoy 14 dic · 09:15 (Neumología)',
+          doctor: 'Dr. Alejandro Rodas',
+          tutor: 'No registrado',
+          insurer: 'Particular / Sin seguro',
+          balance: 'Q 450.00'
+        },
+        'thread-3': {
+          name: 'Roberto Carlos Alvarado',
+          phone: '+502 5201-4418',
+          meta: '+502 5201-4418 · Cita confirmada 10:00',
+          owner: 'bot',
+          attendedBy: null,
+          readonly: false,
+          expired24h: false,
+          handoff: 'Confirmación automática de asistencia procesada por Sofía IA.',
+          appt: 'Hoy 14 dic · 08:00 (Neumología)',
+          doctor: 'Dr. Alejandro Rodas',
+          tutor: 'No registrado',
+          insurer: 'Seguros G&T',
+          balance: 'Q 0.00'
+        },
+        'thread-4': {
+          name: 'Lucía Fernanda Asturias',
+          phone: '+502 5890-1123',
+          meta: '+502 5890-1123 · Cardiología',
+          owner: 'bot',
+          attendedBy: null,
+          readonly: false,
+          expired24h: true,
+          handoff: 'Solicitó copia de receta firmada ayer. Último mensaje hace más de 24 h.',
+          appt: '21 dic · 10:00 (Cardiología)',
+          doctor: 'Dra. Valeria Montes',
+          tutor: 'No registrado',
+          insurer: 'PALIG',
+          balance: 'Q 0.00'
+        },
+        'thread-5': {
+          name: 'Sofía Isabel Méndez',
+          phone: '+502 4782-6530',
+          meta: '+502 4782-6530 · Primera consulta',
+          owner: 'bot',
+          attendedBy: null,
+          readonly: false,
+          expired24h: false,
+          handoff: 'Indicaciones previas a primera consulta enviadas por Sofía IA.',
+          appt: 'Hoy 14 dic · 11:30 (Cardiología)',
+          doctor: 'Dra. Valeria Montes',
+          tutor: 'No registrado',
+          insurer: 'Universales',
+          balance: 'Q 450.00'
+        }
+      };
+
+      let activeThreadId = 'thread-1';
+      let botName = 'Sofía · Asistente Virtual';
+      let activeFilter = 'human';
+
+      const filterTabs = Array.from(document.querySelectorAll('[data-chat-filter]'));
+      const convButtons = Array.from(document.querySelectorAll('[data-thread-id]'));
+      const searchInput = document.getElementById('chat-search-input');
+      const chatMessages = document.getElementById('chat-messages');
+      const handoffBtn = document.getElementById('handoff-toggle-btn');
+      const takeBtn = document.getElementById('take-thread-btn');
+      const readonlyNotice = document.getElementById('readonly-notice');
+      const windowExpiredBox = document.getElementById('window-expired-box');
+      const composerControls = document.getElementById('composer-controls');
+
+      function applyFilter() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        convButtons.forEach(function (btn) {
+          const owner = btn.getAttribute('data-owner');
+          const matchesTab = activeFilter === 'all' || owner === activeFilter;
+          const matchesSearch = !q || btn.textContent.toLowerCase().indexOf(q) !== -1;
+          btn.hidden = !(matchesTab && matchesSearch);
+        });
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-chat-filter');
+          filterTabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('border-primary', active);
+            t.classList.toggle('text-primary', active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-on-surface-muted', !active);
+          });
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+
+      function updateActiveThreadView() {
+        const t = threads[activeThreadId];
+        document.getElementById('active-chat-name').textContent = t.name;
+        document.getElementById('active-chat-meta').textContent = t.meta;
+        document.getElementById('ai-handoff-text').textContent = t.handoff;
+
+        // Actualizar ficha administrativa derecha
+        document.getElementById('ficha-panel-name').textContent = t.name;
+        document.getElementById('ficha-panel-phone').textContent = t.phone;
+        document.getElementById('ficha-panel-appt').textContent = t.appt;
+        document.getElementById('ficha-panel-doctor').textContent = t.doctor;
+        document.getElementById('ficha-panel-tutor').textContent = t.tutor;
+        document.getElementById('ficha-panel-insurer').textContent = t.insurer;
+        document.getElementById('ficha-panel-balance').textContent = t.balance;
+
+        const badge = document.getElementById('active-chat-badge');
+        const shortBot = botName.split('·')[0].trim();
+
+        if (t.owner === 'bot') {
+          badge.textContent = 'Atendido por ' + shortBot;
+          badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm whitespace-nowrap';
+          takeBtn.hidden = false;
+          handoffBtn.hidden = true;
+        } else if (t.readonly) {
+          badge.textContent = 'Atendida por ' + t.attendedBy + ' · Solo lectura';
+          badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm whitespace-nowrap';
+          takeBtn.hidden = true;
+          handoffBtn.hidden = true;
+        } else if (t.attendedBy) {
+          badge.textContent = 'Atendida por ' + t.attendedBy;
+          badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm whitespace-nowrap';
+          takeBtn.hidden = true;
+          handoffBtn.hidden = false;
+        } else {
+          badge.textContent = 'En espera de recepción';
+          badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm whitespace-nowrap';
+          takeBtn.hidden = false;
+          handoffBtn.hidden = false;
+        }
+
+        readonlyNotice.hidden = !t.readonly;
+        windowExpiredBox.hidden = t.readonly || !t.expired24h;
+        composerControls.hidden = t.readonly || t.expired24h;
+      }
+
+      convButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeThreadId = btn.getAttribute('data-thread-id');
+          convButtons.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-current', String(active));
+            b.classList.toggle('bg-surface-hover', active);
+            b.classList.toggle('bg-surface', !active);
+          });
+          updateActiveThreadView();
+        });
+      });
+
+      takeBtn.addEventListener('click', function () {
+        const t = threads[activeThreadId];
+        t.owner = 'human';
+        t.attendedBy = 'Ana Rodríguez';
+        t.readonly = false;
+        updateActiveThreadView();
+      });
+
+      handoffBtn.addEventListener('click', function () {
+        const t = threads[activeThreadId];
+        t.owner = 'bot';
+        t.attendedBy = null;
+        updateActiveThreadView();
+      });
+
+      document.querySelectorAll('[data-quick-reply]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.getElementById('reply-input').value = chip.getAttribute('data-quick-reply');
+          document.getElementById('reply-input').focus();
+        });
+      });
+
+      document.getElementById('reply-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('reply-input');
+        const text = input.value.trim();
+        if (!text) return;
+        const bubble = document.createElement('div');
+        bubble.className = 'self-end max-w-lg flex flex-col items-end gap-gutter-xs';
+        bubble.innerHTML =
+          '<span class="font-label text-label-sm text-on-surface-muted tabular-nums">Ana Rodríguez · Recepción · Ahora</span>' +
+          '<div class="p-gutter-md rounded-lg bg-primary text-on-primary"><p class="font-body text-body-md text-pretty"></p></div>';
+        bubble.querySelector('p').textContent = text;
+        chatMessages.appendChild(bubble);
+        input.value = '';
+      });
+
+      document.getElementById('template-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const tpl = document.getElementById('template-select').value;
+        const bubble = document.createElement('div');
+        bubble.className = 'self-end max-w-lg flex flex-col items-end gap-gutter-xs';
+        bubble.innerHTML =
+          '<span class="font-label text-label-sm text-on-surface-muted tabular-nums">Plantilla aprobada · Ahora</span>' +
+          '<div class="p-gutter-md rounded-lg bg-primary text-on-primary"><p class="font-body text-body-md text-pretty"></p></div>';
+        bubble.querySelector('p').textContent = 'Plantilla enviada: ' + tpl;
+        chatMessages.appendChild(bubble);
+      });
+
+      // Selector multi-tenant de organización
+      const orgBtn = document.getElementById('org-switcher-btn');
+      const orgPopover = document.getElementById('org-switcher-popover');
+      orgBtn.addEventListener('click', function () {
+        const nextHidden = !orgPopover.hidden;
+        orgPopover.hidden = nextHidden;
+        orgBtn.setAttribute('aria-expanded', String(!nextHidden));
+      });
+      orgPopover.querySelectorAll('[data-org-switch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const parts = btn.getAttribute('data-org-switch').split('|');
+          document.getElementById('org-name-label').textContent = parts[0];
+          document.getElementById('org-branch-label').textContent = parts[1];
+          document.getElementById('org-initials').textContent = parts[2];
+          orgPopover.hidden = true;
+          orgBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      orgPopover.querySelectorAll('[data-invite-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = document.getElementById('invite-san-lucas');
+          if (card) card.hidden = true;
+        });
+      });
+
+      // Perfil AR
+      const profileTrigger = document.getElementById('profile-trigger');
+      const profilePopover = document.getElementById('profile-popover');
+      profileTrigger.addEventListener('click', function () {
+        const nextHidden = !profilePopover.hidden;
+        profilePopover.hidden = nextHidden;
+        profileTrigger.setAttribute('aria-expanded', String(!nextHidden));
+      });
+    })();
+  </script>
+
+  <!-- Módulo reutilizable: Spotlight de búsqueda (⌘K) -->
+  <div id="spotlight-modal" hidden role="dialog" aria-modal="true" aria-label="Búsqueda rápida en WhatsApp" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-gutter-md bg-on-surface/20">
+    <div data-component-id="spotlight-panel" class="w-full max-w-xl bg-surface rounded-xl border border-outline-subtle overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm border-b border-outline-subtle">
+        <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+        <input id="spotlight-input" type="search" aria-label="Buscar conversación, teléfono o plantilla" placeholder="Buscar conversación, teléfono o plantilla…" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap">WhatsApp</span>
+        <button id="spotlight-close" type="button" aria-label="Cerrar" class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm text-on-surface-muted hover:text-on-surface">ESC</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-hover border-b border-outline-subtle">
+        <button type="button" data-sp-cat="all" class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Todo</button>
+        <button type="button" data-sp-cat="chat" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Conversaciones</button>
+        <button type="button" data-sp-cat="plantilla" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Plantillas 24 h</button>
+      </div>
+      <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <button type="button" data-sp-item data-cat="chat" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">María José Castellanos · +502 5514-8920</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Necesito mover mi cita de hoy por favor</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-error-soft text-on-error-soft font-label text-label-sm shrink-0">Urgente</span>
+        </button>
+        <button type="button" data-sp-item data-cat="chat" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Carlos Enrique Morales · +502 4219-3041</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">¿Trabajan con seguro médico para espirometría?</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm shrink-0">Seguro</span>
+        </button>
+        <button type="button" data-sp-item data-cat="plantilla" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Plantilla: Recordatorio de cita</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Aprobada para conversaciones con ventana de 24 h vencida</p>
+          </div>
+          <span class="font-label text-label-sm text-primary shrink-0">Usar →</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-hover border-t border-outline-subtle font-label text-label-sm text-on-surface-muted">
+        <span>↑↓ Navegar · ↵ Abrir</span>
+        <span>⌘K</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const modal = document.getElementById('spotlight-modal');
+      const input = document.getElementById('spotlight-input');
+      const items = Array.from(modal.querySelectorAll('[data-sp-item]'));
+      const cats = Array.from(modal.querySelectorAll('[data-sp-cat]'));
+      let activeCat = 'all';
+      function openSp() { modal.hidden = false; modal.classList.remove('hidden'); setTimeout(() => input.focus(), 20); }
+      function closeSp() { modal.hidden = true; modal.classList.add('hidden'); }
+      function filterSp() {
+        const q = (input.value || '').trim().toLowerCase();
+        items.forEach((it) => {
+          const okCat = activeCat === 'all' || (it.dataset.cat || '').includes(activeCat);
+          const okQ = !q || it.textContent.toLowerCase().includes(q);
+          it.hidden = !(okCat && okQ);
+        });
+      }
+      document.getElementById('spotlight-trigger').addEventListener('click', openSp);
+      document.getElementById('spotlight-close').addEventListener('click', closeSp);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSp(); });
+      input.addEventListener('input', filterSp);
+      cats.forEach((c) => c.addEventListener('click', () => {
+        activeCat = c.dataset.spCat;
+        cats.forEach((b) => {
+          const on = b === c;
+          b.className = on ? 'px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm' : 'px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm';
+        });
+        filterSp();
+      }));
+      items.forEach((it) => it.addEventListener('click', closeSp));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.hidden ? openSp() : closeSp(); }
+        else if (e.key === 'Escape' && !modal.hidden) closeSp();
+      });
+    })();
+  </script>
+
+
+
+</body></html>

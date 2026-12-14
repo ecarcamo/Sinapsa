@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso profesional — Portal Clínico</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex flex-col justify-between px-gutter-lg py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="w-full max-w-[400px] mx-auto flex items-center justify-between">
+      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Portal clínico</span>
+      <div role="tablist" aria-label="Vista del flujo de acceso" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-surface-neutral">
+        <button id="tab-step-a" type="button" role="tab" aria-selected="true" class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Correo</button>
+        <button id="tab-step-b" type="button" role="tab" aria-selected="false" class="px-gutter-sm py-0.5 rounded-full bg-transparent text-on-surface-muted font-label text-label-sm">Código</button>
+      </div>
+    </header>
+
+    <main class="w-full max-w-[400px] mx-auto py-section">
+
+      <!-- PASO A: CORREO (SIN CONTRASEÑA) -->
+      <section id="step-a" class="flex flex-col gap-gutter-lg" aria-labelledby="login-title">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="login-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Iniciar sesión</h1>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Te enviaremos un código de acceso a tu correo. Tu sesión se mantiene abierta todo el día.</p>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Correo electrónico</span>
+            <input id="login-email" type="email" required autocomplete="email" value="v.montes@clinicalareforma.gt" placeholder="v.montes@clinicalareforma.gt" class="w-full rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          </label>
+
+          <button type="submit" class="w-full py-gutter-sm px-gutter-md rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Enviar código</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="h-px flex-1 bg-outline-subtle"></div>
+          <span class="font-label text-label-sm text-on-surface-muted">o</span>
+          <div class="h-px flex-1 bg-outline-subtle"></div>
+        </div>
+
+        <button id="passkey-btn" type="button" class="w-full py-gutter-sm px-gutter-md rounded bg-surface-neutral text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-surface-hover transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">fingerprint</span>
+          <span data-design-text-token="label-lg">Entrar con Passkey</span>
+        </button>
+
+        <div id="login-notice" hidden class="p-gutter-sm rounded bg-surface-hover border border-outline-subtle font-body text-body-sm text-on-surface-muted">
+          Passkey verificado correctamente. Entrando a tus clínicas…
+        </div>
+      </section>
+
+      <!-- PASO B: CÓDIGO OTP -->
+      <section id="step-b" hidden class="flex flex-col gap-gutter-lg" aria-labelledby="otp-title">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="otp-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Ingresa tu código</h1>
+          <p id="otp-subtitle" class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Enviamos un código de 6 dígitos a v.montes@clinicalareforma.gt. Expira en 5 minutos.</p>
+        </div>
+
+        <form id="otp-form" class="flex flex-col gap-gutter-md">
+          <div id="otp-boxes" class="grid grid-cols-6 gap-gutter-sm">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1" value="4" class="otp-box w-full h-12 text-center rounded border border-outline-subtle bg-surface font-title text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2" value="8" class="otp-box w-full h-12 text-center rounded border border-outline-subtle bg-surface font-title text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3" value="2" class="otp-box w-full h-12 text-center rounded border border-outline-subtle bg-surface font-title text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4" placeholder="·" class="otp-box w-full h-12 text-center rounded border border-outline-subtle bg-surface font-title text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5" placeholder="·" class="otp-box w-full h-12 text-center rounded border border-outline-subtle bg-surface font-title text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6" placeholder="·" class="otp-box w-full h-12 text-center rounded border border-outline-subtle bg-surface font-title text-title-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+          </div>
+
+          <button type="submit" class="w-full py-gutter-sm px-gutter-md rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Continuar</span>
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+          <button id="resend-btn" type="button" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface tabular-nums">Reenviar código (0:45)</button>
+          <button id="back-to-a" type="button" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface">Usar otro correo</button>
+        </div>
+
+        <div id="otp-toast" hidden class="p-gutter-sm rounded bg-status-confirmed text-on-status-confirmed font-label text-label-sm">
+          Código verificado. Redirigiendo a tus clínicas…
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="w-full max-w-[400px] mx-auto">
+      <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Por seguridad, tu sesión cierra automáticamente a las 3:00 a. m. (hora de Guatemala) y te avisaremos si entras desde un dispositivo nuevo.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const stepA = document.getElementById('step-a');
+      const stepB = document.getElementById('step-b');
+      const tabA = document.getElementById('tab-step-a');
+      const tabB = document.getElementById('tab-step-b');
+      const emailInput = document.getElementById('login-email');
+      const otpSubtitle = document.getElementById('otp-subtitle');
+
+      function showStep(which) {
+        const isA = which === 'a';
+        stepA.hidden = !isA;
+        stepB.hidden = isA;
+        tabA.setAttribute('aria-selected', String(isA));
+        tabB.setAttribute('aria-selected', String(!isA));
+        tabA.className = isA
+          ? 'px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm'
+          : 'px-gutter-sm py-0.5 rounded-full bg-transparent text-on-surface-muted font-label text-label-sm';
+        tabB.className = !isA
+          ? 'px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm'
+          : 'px-gutter-sm py-0.5 rounded-full bg-transparent text-on-surface-muted font-label text-label-sm';
+        if (!isA) {
+          const mail = (emailInput.value || 'v.montes@clinicalareforma.gt').trim();
+          otpSubtitle.textContent = 'Enviamos un código de 6 dígitos a ' + mail + '. Expira en 5 minutos.';
+        }
+      }
+
+      tabA.addEventListener('click', () => showStep('a'));
+      tabB.addEventListener('click', () => showStep('b'));
+      document.getElementById('back-to-a').addEventListener('click', () => showStep('a'));
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showStep('b');
+      });
+
+      document.getElementById('passkey-btn').addEventListener('click', () => {
+        document.getElementById('login-notice').hidden = false;
+      });
+
+      const boxes = Array.from(document.querySelectorAll('.otp-box'));
+      boxes.forEach((box, idx) => {
+        box.addEventListener('input', () => {
+          box.value = box.value.replace(/\D/g, '').slice(0, 1);
+          if (box.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) boxes[idx - 1].focus();
+        });
+      });
+
+      document.getElementById('resend-btn').addEventListener('click', function () {
+        this.textContent = 'Código reenviado (0:45)';
+      });
+
+      document.getElementById('otp-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('otp-toast').hidden = false;
+      });
+    })();
+  </script>
+
+
+
+</body></html>

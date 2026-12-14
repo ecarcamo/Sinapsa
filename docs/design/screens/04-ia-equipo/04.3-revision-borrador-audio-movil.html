@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revisión de borrador de audio Móvil — Clínica Médica La Reforma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full bg-surface flex flex-col justify-between px-gutter-md py-gutter-lg gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <a href="../graba-transcribe-movil/GrabaTranscribeMovil.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">arrow_back</span>
+          <span>Grabadora</span>
+        </a>
+        <span class="font-label text-label-sm text-on-surface-muted tabular-nums">08:42</span>
+      </div>
+
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Revisión desde audio</h1>
+        <p class="font-body text-body-sm text-on-surface-muted">María José Castellanos · Cita 10:30</p>
+      </div>
+
+      <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-0.5">
+        <span class="font-label text-label-sm text-on-surface">Borrador desde audio · Nada entra sin tu firma</span>
+        <span class="font-body text-body-sm text-on-surface-muted">El audio se eliminará automáticamente al firmar.</span>
+      </div>
+
+      <!-- Pestañas Móvil: Borrador / Transcripción -->
+      <div role="tablist" aria-label="Vista de revisión" class="grid grid-cols-2 p-gutter-xs rounded-full bg-surface-neutral gap-gutter-xs">
+        <button id="m-tab-draft" type="button" role="tab" aria-selected="true" class="py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">Borrador</button>
+        <button id="m-tab-trans" type="button" role="tab" aria-selected="false" class="py-gutter-xs rounded-full bg-transparent text-on-surface-muted font-label text-label-md">Transcripción</button>
+      </div>
+    </header>
+
+    <div id="m-rev-toast" hidden class="p-gutter-sm rounded-lg bg-status-confirmed text-on-status-confirmed font-label text-label-sm">
+      Consulta aprobada, firmada y audio eliminado.
+    </div>
+
+    <main class="flex-1 flex flex-col gap-gutter-md">
+
+      <!-- PANEL BORRADOR -->
+      <section id="m-panel-draft" class="flex flex-col gap-gutter-md">
+        <!-- Dato dudoso -->
+        <div role="alert" class="p-gutter-sm rounded-lg bg-status-pending text-on-status-pending flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm">Dato dudoso — ¿Presión 150/95 o 115/95? Verificar en 03:18</span>
+          <button type="button" id="m-jump-doubt" class="w-fit px-gutter-sm py-0.5 rounded bg-surface text-on-status-pending font-label text-label-sm tabular-nums">Ir a 03:18</button>
+        </div>
+
+        <!-- Datos de ficha -->
+        <div class="p-gutter-sm rounded-xl border border-outline-subtle bg-surface flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-surface">Datos detectados</h2>
+          <div class="flex flex-col gap-gutter-xs font-body text-body-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span>PA: <strong class="tabular-nums">150/95 mmHg</strong></span>
+              <span class="px-gutter-xs py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-primary tabular-nums">03:18 · Médico</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span>Metformina 850 mg c/12h</span>
+              <span class="px-gutter-xs py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-primary tabular-nums">02:14 · Paciente</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Borrador SOAP -->
+        <div class="p-gutter-sm rounded-xl border border-outline-subtle bg-surface flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-surface">Borrador SOAP</h2>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted">S · Subjetivo (02:14)</span>
+            <textarea rows="2" class="w-full rounded border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">Cefalea occipital vespertina leve desde hace 4 días.</textarea>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted">O · Objetivo (03:18)</span>
+            <textarea rows="2" class="w-full rounded border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">PA 150/95 mmHg (verificar). FC 74 lpm, sin soplos.</textarea>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted">P · Plan (06:55)</span>
+            <textarea rows="2" class="w-full rounded border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">Registro AMPA en casa 7 días y control en 10 días.</textarea>
+          </label>
+        </div>
+
+        <!-- Sugerencias CIE-10 -->
+        <div class="p-gutter-sm rounded-xl border border-outline-subtle bg-surface flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface">Sugerencias CIE-10</span>
+          <div class="flex items-center justify-between gap-gutter-xs p-gutter-xs rounded bg-surface-hover">
+            <span class="font-body text-body-sm">I10 · HTA esencial (Sugerencia IA)</span>
+            <button type="button" class="px-gutter-sm py-0.5 rounded bg-primary text-on-primary font-label text-label-sm">Aceptar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL TRANSCRIPCIÓN -->
+      <section id="m-panel-trans" hidden class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Reproducir" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+          </button>
+          <div class="flex-1 h-1.5 rounded-full bg-surface-neutral">
+            <div class="h-full bg-primary rounded-full" style="width: 38%;"></div>
+          </div>
+          <span class="font-label text-label-sm text-primary tabular-nums">03:18</span>
+        </div>
+
+        <div class="p-gutter-sm rounded-lg bg-surface-neutral border border-outline-subtle font-body text-body-sm">
+          <div class="flex justify-between font-label text-label-sm text-primary tabular-nums"><span>Médico</span><span>03:18</span></div>
+          <p>Está en ciento cincuenta sobre noventa y cinco (¿150/95 o 115/95?).</p>
+        </div>
+        <div class="p-gutter-sm rounded-lg border border-outline-subtle font-body text-body-sm">
+          <div class="flex justify-between font-label text-label-sm text-on-surface-muted tabular-nums"><span>Paciente</span><span>02:14</span></div>
+          <p>Sigo tomando Metformina 850 cada 12 horas.</p>
+        </div>
+        <details class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle font-body text-body-sm text-on-surface-muted">
+          <summary class="font-label text-label-sm cursor-pointer">Plática descartada automáticamente (4 fragmentos)</summary>
+          <p class="pt-gutter-xs">Saludos iniciales y tráfico.</p>
+        </details>
+      </section>
+
+    </main>
+
+    <footer class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+      <button id="m-approve-btn" type="button" class="w-full py-gutter-sm rounded-lg bg-primary text-on-primary font-label text-label-lg">Aprobar, firmar y borrar audio</button>
+      <div class="grid grid-cols-2 gap-gutter-xs">
+        <a href="../especialidades-alt-a-movil/EspecialidadUnificadaMovil.html" class="py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-sm text-center">Abrir en editor SOAP</a>
+        <button type="button" class="py-gutter-xs rounded border border-outline-subtle text-on-surface-muted font-label text-label-sm">Descartar borrador</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tDraft = document.getElementById('m-tab-draft');
+      const tTrans = document.getElementById('m-tab-trans');
+      const pDraft = document.getElementById('m-panel-draft');
+      const pTrans = document.getElementById('m-panel-trans');
+
+      function show(isDraft) {
+        pDraft.hidden = !isDraft;
+        pTrans.hidden = isDraft;
+        tDraft.setAttribute('aria-selected', String(isDraft));
+        tTrans.setAttribute('aria-selected', String(!isDraft));
+        tDraft.className = isDraft ? 'py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md' : 'py-gutter-xs rounded-full bg-transparent text-on-surface-muted font-label text-label-md';
+        tTrans.className = !isDraft ? 'py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md' : 'py-gutter-xs rounded-full bg-transparent text-on-surface-muted font-label text-label-md';
+      }
+      tDraft.addEventListener('click', () => show(true));
+      tTrans.addEventListener('click', () => show(false));
+      document.getElementById('m-jump-doubt').addEventListener('click', () => show(false));
+      document.getElementById('m-approve-btn').addEventListener('click', () => {
+        document.getElementById('m-rev-toast').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

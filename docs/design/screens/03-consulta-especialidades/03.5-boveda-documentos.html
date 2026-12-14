@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentos y estudios — Clínica Médica La Reforma · Zona 10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navegación lateral izquierda flotante (mismo shell que Expediente) -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 flex flex-col items-center justify-between py-gutter-xl sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-8" aria-hidden="true"></div>
+
+      <nav class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../agenda/AgendaDelDia.html" aria-label="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface-hover">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+        <a href="../pacientes/Pacientes.html" aria-label="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface-hover">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+        <a href="../especialidades-alt-a/EspecialidadUnificada.html" aria-label="Expediente" aria-current="page" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">folder_open</span>
+        </a>
+        <a href="../mensajes/Mensajes.html" aria-label="Mensajes WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface-hover">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+      </nav>
+
+      <div class="relative">
+        <button id="profile-btn" type="button" aria-label="Cuenta de Dr. Rodas" aria-expanded="false" class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center">DR</button>
+        <div id="profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute left-12 bottom-0 w-60 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-30 flex flex-col gap-gutter-sm">
+          <div class="pb-gutter-sm border-b border-outline-subtle">
+            <p class="font-title text-title-md text-on-surface">Dr. Carlos Rodas</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Médico · Neumología</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-lg">
+
+      <!-- Barra superior de clínica -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary">LR</div>
+          <span class="font-title text-title-md text-on-surface">Clínica Médica La Reforma</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted">Zona 10</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted">Dr. Carlos Rodas · Neumología</span>
+      </div>
+
+      <!-- Encabezado del paciente + pestañas del expediente -->
+      <header class="pb-gutter-md border-b border-outline-subtle flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">María José Castellanos</h1>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">Alergia: Penicilina</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted tabular-nums">54 años · Femenino · DPI 2384 91023 0101 · +502 5514-8920</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div role="tablist" aria-label="Secciones del expediente" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-surface-hover border border-outline-subtle">
+            <a href="../especialidades-alt-a/EspecialidadUnificada.html" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-md">Consulta clínica</a>
+            <span role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">Documentos y estudios</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Barra superior de Bóveda: + Subir documento, buscador y filtros -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" data-doc-filter="all" class="px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Todos (5)</button>
+            <button type="button" data-doc-filter="lab" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Laboratorios</button>
+            <button type="button" data-doc-filter="img" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Imágenes</button>
+            <button type="button" data-doc-filter="espiro" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Espirometrías</button>
+            <button type="button" data-doc-filter="receta" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Recetas emitidas</button>
+            <button type="button" data-doc-filter="externo" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Externos</button>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-surface-neutral border border-outline-subtle">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+              <input id="doc-search" type="search" aria-label="Buscar documento" placeholder="Buscar por nombre o texto…" class="border-0 bg-transparent p-0 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+            </div>
+            <button id="upload-doc-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-gutter-xs whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload_file</span>
+              <span>+ Subir documento</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="vault-toast" hidden class="p-gutter-sm rounded bg-status-confirmed text-on-status-confirmed font-label text-label-sm">
+          Documento cargado y verificado con SHA-256.
+        </div>
+
+        <!-- Tabla limpia de documentos -->
+        <div class="overflow-x-auto border-t border-outline-subtle">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-subtle font-label text-label-sm text-on-surface-muted">
+                <th class="py-gutter-sm pr-gutter-md">Archivo</th>
+                <th class="py-gutter-sm pr-gutter-md">Categoría</th>
+                <th class="py-gutter-sm pr-gutter-md">Fecha</th>
+                <th class="py-gutter-sm pr-gutter-md">Subido por</th>
+                <th class="py-gutter-sm pr-gutter-md">Integridad</th>
+                <th class="py-gutter-sm pr-gutter-md">Compartido con paciente</th>
+                <th class="py-gutter-sm text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="doc-tbody" class="divide-y divide-outline-subtle font-body text-body-sm text-on-surface">
+              <tr data-doc-cat="espiro">
+                <td class="py-gutter-md pr-gutter-md font-title text-title-md">Espirometria_Castellanos_14dic.pdf</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm">Espirometrías</span></td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">14 dic 2026</td>
+                <td class="py-gutter-md pr-gutter-md">Dr. Carlos Rodas</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">SHA-256 verificado</span></td>
+                <td class="py-gutter-md pr-gutter-md"><button type="button" data-share-toggle class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Sí</button></td>
+                <td class="py-gutter-md text-right"><button type="button" data-open-doc="Espirometria_Castellanos_14dic.pdf|Espirometría basal y post-BD · FEV1/FVC 81% · SpO₂ 97%|14 dic 2026 · Dr. Carlos Rodas|9f4e81c0…c82a" class="font-label text-label-md text-primary hover:underline">Ver</button></td>
+              </tr>
+              <tr data-doc-cat="lab">
+                <td class="py-gutter-md pr-gutter-md font-title text-title-md">Perfil_Lipidico_y_HbA1c.pdf</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm">Laboratorios</span></td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">04 dic 2026</td>
+                <td class="py-gutter-md pr-gutter-md">Lab. Tecnilab Zona 10</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">SHA-256 verificado</span></td>
+                <td class="py-gutter-md pr-gutter-md"><button type="button" data-share-toggle class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Sí</button></td>
+                <td class="py-gutter-md text-right"><button type="button" data-open-doc="Perfil_Lipidico_y_HbA1c.pdf|Colesterol total 182 mg/dL · LDL 104 mg/dL · HbA1c 5.6%|04 dic 2026 · Lab. Tecnilab|3a7d12f8…901b" class="font-label text-label-md text-primary hover:underline">Ver</button></td>
+              </tr>
+              <tr data-doc-cat="img">
+                <td class="py-gutter-md pr-gutter-md font-title text-title-md">Rx_Torax_PA_18feb2026.dcm</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm">Imágenes</span></td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">18 feb 2026</td>
+                <td class="py-gutter-md pr-gutter-md">Radiología La Reforma</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">SHA-256 verificado</span></td>
+                <td class="py-gutter-md pr-gutter-md"><button type="button" data-share-toggle class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Solo clínica</button></td>
+                <td class="py-gutter-md text-right"><button type="button" data-open-doc="Rx_Torax_PA_18feb2026.dcm|Campos pulmonares aireados, sin infiltrados agudos.|18 feb 2026 · Radiología|8c1b44e2…77d0" class="font-label text-label-md text-primary hover:underline">Ver</button></td>
+              </tr>
+              <tr data-doc-cat="receta">
+                <td class="py-gutter-md pr-gutter-md font-title text-title-md">Receta_RX-2026-1842.pdf</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm">Recetas emitidas</span></td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">14 dic 2026</td>
+                <td class="py-gutter-md pr-gutter-md">Dr. Carlos Rodas</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Firmada + QR</span></td>
+                <td class="py-gutter-md pr-gutter-md"><button type="button" data-share-toggle class="px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Sí</button></td>
+                <td class="py-gutter-md text-right"><button type="button" data-open-doc="Receta_RX-2026-1842.pdf|Budesonida/Formoterol 160/4.5 mcg · Codeína + Bromhexina|14 dic 2026 · Dr. Carlos Rodas|7b2c99a1…e914" class="font-label text-label-md text-primary hover:underline">Ver</button></td>
+              </tr>
+              <tr data-doc-cat="externo">
+                <td class="py-gutter-md pr-gutter-md font-title text-title-md">Referencia_Cardiologia_2025.jpg</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm">Externos</span></td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">09 nov 2025</td>
+                <td class="py-gutter-md pr-gutter-md">Recepción (Ana Rodríguez)</td>
+                <td class="py-gutter-md pr-gutter-md"><span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">SHA-256 verificado</span></td>
+                <td class="py-gutter-md pr-gutter-md"><button type="button" data-share-toggle class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Solo clínica</button></td>
+                <td class="py-gutter-md text-right"><button type="button" data-open-doc="Referencia_Cardiologia_2025.jpg|Evaluación inicial externa de hipertensión arterial.|09 nov 2025 · Recepción|4d9a20b5…12f8" class="font-label text-label-md text-primary hover:underline">Ver</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: Visor de Documento (izquierda vista previa, derecha metadatos + Extraer con IA) -->
+  <div id="doc-viewer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="dv-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-on-surface/20">
+    <div class="w-full max-w-4xl rounded-xl bg-surface border border-outline-subtle overflow-hidden flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-subtle flex items-center justify-between gap-gutter-md">
+        <h2 id="dv-title" class="font-headline text-headline-md text-on-surface truncate">Espirometria_Castellanos_14dic.pdf</h2>
+        <button id="dv-close" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full hover:bg-surface-neutral flex items-center justify-center text-on-surface-muted">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Vista previa izquierda -->
+        <div class="lg:col-span-7 p-gutter-lg bg-surface-hover border-b lg:border-b-0 lg:border-r border-outline-subtle flex flex-col justify-center gap-gutter-md min-h-[340px]">
+          <div class="p-gutter-lg rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-primary">Vista previa del documento</span>
+            <p id="dv-preview-text" class="font-body text-body-md text-on-surface">Espirometría basal y post-BD · FEV1/FVC 81% · SpO₂ 97%</p>
+            <div class="h-32 rounded bg-surface-neutral flex items-center justify-center font-label text-label-sm text-on-surface-muted">Documento clínico verificado</div>
+          </div>
+        </div>
+
+        <!-- Metadatos derecha -->
+        <div class="lg:col-span-5 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <dl class="flex flex-col gap-gutter-sm font-body text-body-sm">
+            <div><dt class="font-label text-label-sm text-on-surface-muted">Fecha y origen</dt><dd id="dv-meta" class="text-on-surface">14 dic 2026 · Dr. Carlos Rodas</dd></div>
+            <div><dt class="font-label text-label-sm text-on-surface-muted">Integridad SHA-256</dt><dd id="dv-hash" class="text-on-surface tabular-nums font-mono">9f4e81c0…c82a</dd></div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <dt class="font-label text-label-sm text-on-surface">Visible para paciente</dt>
+              <dd><input type="checkbox" checked class="rounded border-outline-strong text-primary focus:ring-0"></dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-subtle">
+            <button id="dv-extract-ai" type="button" class="w-full py-gutter-sm px-gutter-md rounded bg-surface-neutral text-on-surface font-label text-label-md hover:bg-surface-hover inline-flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">auto_awesome</span>
+              <span>Extraer valores al borrador con IA</span>
+            </button>
+            <button id="dv-send-wa" type="button" class="w-full py-gutter-sm px-gutter-md rounded border border-outline-subtle bg-surface text-on-surface font-label text-label-md hover:bg-surface-hover">Enviar enlace por WhatsApp</button>
+            <p id="dv-feedback" hidden class="font-label text-label-sm text-on-status-confirmed">Valores estructurados copiados al borrador SOAP.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('[data-doc-filter]');
+      const rows = document.querySelectorAll('#doc-tbody tr');
+      const search = document.getElementById('doc-search');
+      let activeCat = 'all';
+
+      function filterDocs() {
+        const q = search.value.trim().toLowerCase();
+        rows.forEach((tr) => {
+          const matchCat = activeCat === 'all' || tr.dataset.docCat === activeCat;
+          const matchQ = !q || tr.textContent.toLowerCase().includes(q);
+          tr.hidden = !(matchCat && matchQ);
+        });
+      }
+
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.docFilter;
+          filters.forEach((b) => {
+            const on = b === btn;
+            b.className = on
+              ? 'px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm'
+              : 'px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm';
+          });
+          filterDocs();
+        });
+      });
+      search.addEventListener('input', filterDocs);
+
+      document.querySelectorAll('[data-share-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isYes = btn.textContent.trim() === 'Sí';
+          btn.textContent = isYes ? 'Solo clínica' : 'Sí';
+          btn.className = isYes
+            ? 'px-gutter-sm py-0.5 rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm'
+            : 'px-gutter-sm py-0.5 rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm';
+        });
+      });
+
+      document.getElementById('upload-doc-btn').addEventListener('click', () => {
+        document.getElementById('vault-toast').hidden = false;
+      });
+
+      const dvModal = document.getElementById('doc-viewer-modal');
+      document.querySelectorAll('[data-open-doc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [title, preview, meta, hash] = btn.dataset.openDoc.split('|');
+          document.getElementById('dv-title').textContent = title;
+          document.getElementById('dv-preview-text').textContent = preview;
+          document.getElementById('dv-meta').textContent = meta;
+          document.getElementById('dv-hash').textContent = hash;
+          document.getElementById('dv-feedback').hidden = true;
+          dvModal.hidden = false;
+          dvModal.classList.remove('hidden');
+        });
+      });
+      document.getElementById('dv-close').addEventListener('click', () => {
+        dvModal.hidden = true;
+        dvModal.classList.add('hidden');
+      });
+      document.getElementById('dv-extract-ai').addEventListener('click', () => {
+        const fb = document.getElementById('dv-feedback');
+        fb.textContent = 'Valores estructurados copiados al borrador SOAP.';
+        fb.hidden = false;
+      });
+      document.getElementById('dv-send-wa').addEventListener('click', () => {
+        const fb = document.getElementById('dv-feedback');
+        fb.textContent = 'Enlace seguro enviado por WhatsApp al paciente.';
+        fb.hidden = false;
+      });
+
+      const pBtn = document.getElementById('profile-btn');
+      const pPop = document.getElementById('profile-popover');
+      pBtn.addEventListener('click', (e) => { e.stopPropagation(); pPop.hidden = !pPop.hidden; });
+      document.addEventListener('click', (e) => { if (!pPop.hidden && !pPop.contains(e.target) && e.target !== pBtn) pPop.hidden = true; });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receta médica PDF — Clínica Médica La Reforma · Zona 10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Cabecera contextual -->
+    <header class="px-gutter-xl py-gutter-md border-b border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../especialidades-alt-a/EspecialidadUnificada.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">arrow_back</span>
+          <span>Volver a consulta</span>
+        </a>
+        <span class="text-outline-strong">|</span>
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Receta médica y vista previa PDF</h1>
+          <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Paciente: María José Castellanos · DPI 2384 91023 0101 · 54 años</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button id="btn-print" type="button" class="px-gutter-md py-gutter-xs rounded border border-outline-subtle bg-surface text-on-surface font-label text-label-md hover:bg-surface-hover inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">print</span>
+          <span>Imprimir</span>
+        </button>
+        <button id="btn-download" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-md hover:bg-surface-hover inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">download</span>
+          <span>Descargar PDF</span>
+        </button>
+        <button id="btn-send-wa" type="button" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">send</span>
+          <span>Firmar y enviar por WhatsApp al paciente</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="rx-toast" hidden class="mx-gutter-xl mt-gutter-md p-gutter-sm rounded-md bg-status-confirmed text-on-status-confirmed font-label text-label-sm">
+      Receta firmada y enviada por WhatsApp a María José Castellanos (+502 5514-8920).
+    </div>
+
+    <!-- Vista dividida: Captura estructurada (izquierda) + Vista previa PDF membretado (derecha) -->
+    <main class="flex-1 px-gutter-xl py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+      <!-- LADO IZQUIERDO: Captura estructurada de medicamentos -->
+      <section class="lg:col-span-6 flex flex-col gap-gutter-md" aria-label="Captura de medicamentos">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Medicamentos prescritos</h2>
+          <button id="add-med-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-sm hover:bg-surface-hover">+ Agregar medicamento</button>
+        </div>
+
+        <div id="med-list" class="flex flex-col gap-gutter-md">
+          <!-- Medicamento 1 -->
+          <article class="p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-primary">Medicamento 1</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted">Estándar</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Nombre y concentración</span>
+                <input type="text" value="Budesonida / Formoterol 160/4.5 mcg" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Dosis</span>
+                <input type="text" value="1 inhalación" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Frecuencia</span>
+                <input type="text" value="Cada 12 horas" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Duración</span>
+                <input type="text" value="90 días (3 meses)" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Indicaciones</span>
+                <input type="text" value="Enjuagar boca tras cada aplicación" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+            </div>
+          </article>
+
+          <!-- Medicamento 2: Controlado MSPAS -->
+          <article class="p-gutter-md rounded-lg bg-surface border border-outline-subtle flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-primary">Medicamento 2</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">Controlado MSPAS</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Nombre y concentración</span>
+                <input type="text" value="Codeína + Bromhexina 10 mg/5 mL jarabe" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Dosis</span>
+                <input type="text" value="5 mL" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Frecuencia</span>
+                <input type="text" value="Cada 8 horas si tos seca" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Duración</span>
+                <input type="text" value="5 días" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted">Indicaciones</span>
+                <input type="text" value="No conducir tras tomar dosis nocturna" class="rounded border border-outline-subtle bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </label>
+            </div>
+
+            <!-- Alerta regulatoria Guatemala (MSPAS) -->
+            <div role="alert" class="p-gutter-sm rounded-md bg-status-pending text-on-status-pending flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">warning</span>
+                <p class="font-body text-body-sm">
+                  Medicamento controlado MSPAS: requiere receta especial oficial. Registra aquí el número de folio para el expediente.
+                </p>
+              </div>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-status-pending">No. de folio MSPAS</span>
+                <input id="mspas-folio" type="text" value="MSPAS-GT-2026-004819" class="w-full rounded border border-outline-strong bg-surface px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-0">
+              </label>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- LADO DERECHO: Vista previa limpia del documento PDF membretado white-label -->
+      <section class="lg:col-span-6 flex flex-col gap-gutter-sm" aria-label="Vista previa de receta PDF">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-muted">Vista previa del documento PDF</span>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Folio RX-2026-1842</span>
+        </div>
+
+        <div class="p-gutter-xl rounded-xl bg-surface border border-outline-strong flex flex-col justify-between gap-gutter-lg min-h-[680px]">
+          <!-- Membrete white-label -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="pb-gutter-md border-b border-outline-subtle flex items-start justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">Clínica Médica La Reforma · Zona 10</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">6a Avenida 12-45, Zona 10, Ciudad de Guatemala · Tel. +502 2360-4100</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-title text-title-md text-on-surface">Dr. Carlos Rodas</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Neumología</p>
+                <p class="font-label text-label-sm text-primary tabular-nums">Colegiado Activo #18492 (COLMEDEGUA)</p>
+              </div>
+            </div>
+
+            <!-- Datos del paciente -->
+            <div class="p-gutter-sm rounded-md bg-surface-hover border border-outline-subtle grid grid-cols-2 gap-gutter-xs font-body text-body-sm">
+              <div><span class="font-label text-label-sm text-on-surface-muted">Paciente: </span><span class="text-on-surface">María José Castellanos</span></div>
+              <div class="tabular-nums"><span class="font-label text-label-sm text-on-surface-muted">Fecha: </span><span class="text-on-surface">14 dic 2026</span></div>
+              <div class="tabular-nums"><span class="font-label text-label-sm text-on-surface-muted">DPI: </span><span class="text-on-surface">2384 91023 0101</span></div>
+              <div><span class="font-label text-label-sm text-on-surface-muted">Diagnóstico: </span><span class="text-on-surface">J45.0 · I10</span></div>
+            </div>
+
+            <!-- Lista de prescripción -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-sm">
+              <span class="font-label text-label-md text-primary uppercase tracking-wide">Rp / Prescripción</span>
+              <ol class="flex flex-col gap-gutter-md list-decimal list-inside font-body text-body-md text-on-surface">
+                <li class="pb-gutter-sm border-b border-outline-subtle">
+                  <span class="font-title text-title-md text-on-surface">Budesonida / Formoterol 160/4.5 mcg</span>
+                  <p class="pl-gutter-md font-body text-body-sm text-on-surface-muted">1 inhalación cada 12 horas por 90 días. Enjuagar boca tras cada aplicación.</p>
+                </li>
+                <li class="pb-gutter-sm border-b border-outline-subtle">
+                  <span class="font-title text-title-md text-on-surface">Codeína + Bromhexina 10 mg/5 mL jarabe</span>
+                  <p class="pl-gutter-md font-body text-body-sm text-on-surface-muted">5 mL cada 8 horas si tos seca por 5 días. No conducir tras tomar dosis nocturna.</p>
+                  <p class="pl-gutter-md font-label text-label-sm text-on-status-pending tabular-nums">Receta especial MSPAS · Folio: MSPAS-GT-2026-004819</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Firma y bloque QR verificable -->
+          <div class="pt-gutter-md border-t border-outline-subtle flex items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-48 border-b border-outline-strong pb-gutter-xs font-body text-body-sm text-on-surface italic">Dr. Carlos Rodas</div>
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Firma electrónica · Colegiado #18492</span>
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums">SHA-256: 7b2c…e914</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle">
+              <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0" role="img" aria-label="Código QR de verificación en farmacia">
+                <rect x="4" y="4" width="16" height="16" fill="none" stroke="#1E1B1A" stroke-width="3"></rect>
+                <rect x="9" y="9" width="6" height="6" fill="#1E1B1A"></rect>
+                <rect x="44" y="4" width="16" height="16" fill="none" stroke="#1E1B1A" stroke-width="3"></rect>
+                <rect x="49" y="9" width="6" height="6" fill="#1E1B1A"></rect>
+                <rect x="4" y="44" width="16" height="16" fill="none" stroke="#1E1B1A" stroke-width="3"></rect>
+                <rect x="9" y="49" width="6" height="6" fill="#1E1B1A"></rect>
+                <rect x="26" y="6" width="6" height="6" fill="#1E1B1A"></rect>
+                <rect x="26" y="18" width="12" height="6" fill="#1E1B1A"></rect>
+                <rect x="6" y="26" width="12" height="6" fill="#1E1B1A"></rect>
+                <rect x="26" y="30" width="12" height="12" fill="#1E1B1A"></rect>
+                <rect x="46" y="28" width="12" height="6" fill="#1E1B1A"></rect>
+                <rect x="28" y="48" width="12" height="6" fill="#1E1B1A"></rect>
+                <rect x="48" y="46" width="12" height="12" fill="#1E1B1A"></rect>
+              </svg>
+              <div class="max-w-[130px]">
+                <p class="font-label text-label-sm text-on-surface">Verificar autenticidad en farmacia</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">RX-2026-1842</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('rx-toast');
+      document.getElementById('btn-send-wa').addEventListener('click', () => {
+        toast.textContent = 'Receta firmada y enviada por WhatsApp a María José Castellanos (+502 5514-8920).';
+        toast.hidden = false;
+      });
+      document.getElementById('btn-download').addEventListener('click', () => {
+        toast.textContent = 'PDF membretado listo para descarga desde la barra del sistema.';
+        toast.hidden = false;
+      });
+      document.getElementById('btn-print').addEventListener('click', () => {
+        toast.textContent = 'Vista de receta preparada para impresión clínica.';
+        toast.hidden = false;
+      });
+      document.getElementById('add-med-btn').addEventListener('click', () => {
+        toast.textContent = 'Nuevo bloque de medicamento agregado a la prescripción.';
+        toast.hidden = false;
+      });
+    })();
+  </script>
+
+
+
+</body></html>

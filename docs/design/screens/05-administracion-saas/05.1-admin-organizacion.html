@@ -1,0 +1,1030 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de Organización — Clínica Médica La Reforma · Zona 10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#432A1E',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#F4ECEA',
+        'on-primary-soft': '#432A1E',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B1A',
+        'on-surface-muted': '#504440',
+        'surface-neutral': '#F4ECEA',
+        'on-surface-neutral': '#1E1B1A',
+        'surface-nav': '#F4ECEA',
+        'on-surface-nav': '#432A1E',
+        'surface-hover': '#FAF2EF',
+        'outline-subtle': '#E9E1DE',
+        'outline-strong': '#D4C3BD',
+        'status-in-room': '#CCE8E7',
+        'on-status-in-room': '#1B3434',
+        'status-confirmed': '#ECFDF5',
+        'on-status-confirmed': '#065F46',
+        'status-pending': '#FFEDE8',
+        'on-status-pending': '#AC3400',
+        'status-attended': '#F4ECEA',
+        'on-status-attended': '#504440',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FFEDEA',
+        'on-error-soft': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navegación lateral izquierda: incluye ítem exclusivo de Administración para Admins -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] flex flex-col items-center justify-between py-gutter-xl px-gutter-sm bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-10 h-10" aria-hidden="true"></div>
+
+      <nav aria-label="Secciones de la clínica" class="flex flex-col items-center gap-gutter-sm p-gutter-xs rounded-full bg-surface-nav">
+        <a href="../agenda/AgendaDelDia.html" aria-label="Agenda" title="Agenda" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">calendar_today</span>
+        </a>
+
+        <a href="../pacientes/Pacientes.html" aria-label="Pacientes" title="Pacientes" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">group</span>
+        </a>
+
+        <a href="../mensajes/Mensajes.html" aria-label="Bandeja de WhatsApp" title="Bandeja de WhatsApp" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-nav hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">chat_bubble_outline</span>
+        </a>
+
+        <a href="./Administracion.html" aria-label="Administración de la organización" aria-current="page" title="Administración (Solo Admin)" class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">admin_panel_settings</span>
+        </a>
+      </nav>
+
+      <div class="relative">
+        <button id="profile-trigger" type="button" aria-label="Perfil Lic. Estrada" aria-expanded="false" aria-haspopup="dialog" class="w-10 h-10 rounded-full bg-surface-nav text-on-surface font-label text-label-md flex items-center justify-center hover:bg-surface-neutral transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">RE</span>
+        </button>
+
+        <div id="profile-popover" hidden role="dialog" aria-label="Cuenta activa" class="absolute left-12 bottom-0 w-60 p-gutter-md rounded-lg bg-surface border border-outline-subtle z-20 flex flex-col gap-gutter-sm">
+          <div class="pb-gutter-sm border-b border-outline-subtle">
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lic. Rodrigo Estrada</p>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Administrador de organización</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">fingerprint</span>
+              <span>Vincular Passkey</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-on-surface hover:bg-surface-neutral inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">devices</span>
+              <span>Cerrar otras sesiones</span>
+            </button>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-xs rounded font-label text-label-md text-error hover:bg-error-soft inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">logout</span>
+              <span>Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="flex-1 min-w-0 py-gutter-xl pr-gutter-xl pl-gutter-sm flex flex-col gap-gutter-lg">
+
+      <!-- Barra superior white-label -->
+      <header class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-subtle">
+          <div class="relative">
+            <button id="org-switcher-btn" type="button" aria-expanded="false" aria-haspopup="dialog" class="inline-flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs -ml-gutter-xs rounded-lg hover:bg-surface-neutral transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0" aria-hidden="true">
+                <span id="org-initials" data-design-text-token="label-md">LR</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span id="org-name-label" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Clínica Médica La Reforma</span>
+                <span id="org-branch-label" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap" data-design-text-token="label-sm">Zona 10</span>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">expand_more</span>
+            </button>
+
+            <div id="org-switcher-popover" hidden role="dialog" aria-label="Cambiar de organización o clínica" class="absolute left-0 mt-gutter-xs w-96 p-gutter-md rounded-xl bg-surface border border-outline-subtle z-30 flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Organización activa</span>
+                <div class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-primary shrink-0">LR</div>
+                    <div class="min-w-0">
+                      <p class="font-title text-title-md text-on-surface truncate">Clínica Médica La Reforma</p>
+                      <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 10 · Administrador</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-label="Activa" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 500;">check</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Otras organizaciones</span>
+                <button type="button" data-org-switch="Consultorio Privado Dra. Montes|Zona 14|DM" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">DM</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Consultorio Privado Dra. Montes</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 14 · Propietaria / Médico</p>
+                  </div>
+                </button>
+                <button type="button" data-org-switch="Centro Médico Vista Hermosa|Zona 15|VH" class="w-full text-left p-gutter-sm rounded-lg hover:bg-surface-hover flex items-center gap-gutter-sm transition-colors duration-state-change">
+                  <div class="w-8 h-8 rounded-md bg-surface-neutral flex items-center justify-center font-label text-label-md text-on-surface-muted shrink-0">VH</div>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-md text-on-surface truncate">Centro Médico Vista Hermosa</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Zona 15 · Médico invitado</p>
+                  </div>
+                </button>
+              </div>
+              <div id="org-pending-invitations" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-subtle">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Invitaciones pendientes</span>
+                <div id="invite-san-lucas" class="p-gutter-sm rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-sm">
+                  <div>
+                    <p class="font-body text-body-md text-on-surface">Clínica San Lucas · Antigua</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Invitación como Médico · Cardiología</p>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" data-invite-action="accept" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90">Aceptar</button>
+                    <button type="button" data-invite-action="reject" class="px-gutter-sm py-gutter-xs rounded bg-surface text-on-surface-muted font-label text-label-sm border border-outline-subtle hover:bg-surface-neutral">Rechazar</button>
+                  </div>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted pt-gutter-xs border-t border-outline-subtle">
+                Al cambiar de organización se actualizan agenda, pacientes y permisos de esa clínica.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-in-room text-on-status-in-room font-label text-label-sm">Solo Administradores</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Lic. Estrada · Admin</span>
+          </div>
+        </div>
+
+        <!-- Título y acción principal -->
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Administración de la Organización
+            </h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Gestiona usuarios, roles clínicos y administrativos, y el plan contratado para tu clínica o centro médico.
+            </p>
+          </div>
+
+          <button id="invite-user-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400;">person_add</span>
+            <span>Invitar usuario</span>
+          </button>
+        </div>
+
+        <!-- Resumen rápido de la organización -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted">Plan activo</span>
+            <span id="summary-plan" class="font-headline text-headline-md text-on-surface">Crecimiento</span>
+            <span class="font-body text-body-sm text-on-status-confirmed">Renovación 01 ene 2027</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted">Usuarios activos</span>
+            <span id="summary-users" class="font-headline text-headline-md text-on-surface tabular-nums">5 / 10</span>
+            <span class="font-body text-body-sm text-on-surface-muted">3 médicos · 1 recepción · 1 admin</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted">Módulos de especialidad</span>
+            <span id="summary-modules-count" class="font-headline text-headline-md text-on-surface tabular-nums">2 / 5</span>
+            <span id="summary-modules-list" class="font-body text-body-sm text-on-surface-muted">Neumología · Cardiología</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-muted">Asistente IA WhatsApp</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">1,420 / 3,000</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Conversaciones este mes</span>
+          </div>
+        </div>
+
+        <!-- Pestañas de Administración -->
+        <div role="tablist" aria-label="Secciones de administración" class="flex flex-wrap items-center gap-gutter-xs border-b border-outline-subtle pb-gutter-sm">
+          <button type="button" role="tab" data-tab="usuarios" aria-selected="true" class="admin-tab px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            Usuarios de la organización
+          </button>
+          <button type="button" role="tab" data-tab="modulos" aria-selected="false" class="admin-tab px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Módulos y especialidades
+          </button>
+          <button type="button" role="tab" data-tab="roles" aria-selected="false" class="admin-tab px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Roles y permisos
+          </button>
+          <button type="button" role="tab" data-tab="plan" aria-selected="false" class="admin-tab px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Plan y organización
+          </button>
+          <button type="button" role="tab" data-tab="facturacion" aria-selected="false" class="admin-tab px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Facturación y consumo
+          </button>
+          <a href="../admin-sedes/AdminSedes.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Sedes
+          </a>
+          <a href="../admin-horarios/AdminHorarios.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Horarios y recepción
+          </a>
+          <a href="../admin-whatsapp/AdminWhatsApp.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            WhatsApp del centro
+          </a>
+          <a href="../admin-auditoria/AdminAuditoria.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Auditoría
+          </a>
+        </div>
+      </header>
+
+      <!-- TAB 1: USUARIOS DE LA ORGANIZACIÓN -->
+      <section id="tab-usuarios" aria-label="Usuarios de la organización" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <button id="spotlight-trigger" data-component-id="spotlight-trigger" type="button" class="max-w-full inline-flex items-center justify-between gap-gutter-md px-gutter-sm py-gutter-xs rounded-lg bg-surface-neutral border border-outline-subtle hover:bg-surface-hover text-on-surface-muted transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm min-w-0">
+              <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+              <span class="truncate">Buscar usuario, módulo o plan…</span>
+            </span>
+            <kbd class="px-gutter-xs py-0.5 rounded bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted tabular-nums shrink-0">⌘K</kbd>
+          </button>
+          <span class="font-label text-label-sm text-on-surface-muted">Cada miembro ve solo las pantallas permitidas por su rol.</span>
+        </div>
+
+        <div class="rounded-lg border border-outline-subtle bg-surface overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-subtle bg-surface-hover font-label text-label-sm text-on-surface-muted">
+                <th class="py-gutter-sm px-gutter-md">Usuario</th>
+                <th class="py-gutter-sm px-gutter-md">Rol asignado</th>
+                <th class="py-gutter-sm px-gutter-md">Especialidad / Área</th>
+                <th class="py-gutter-sm px-gutter-md">Estado</th>
+                <th class="py-gutter-sm px-gutter-md">Acceso</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody" class="font-body text-body-sm text-on-surface divide-y divide-outline-subtle">
+              <tr class="user-row">
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md text-on-surface">Lic. Roberto Estrada</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">r.estrada@clinicalareforma.gt</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">Administrador</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Dirección General</td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activo</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Control total</td>
+              </tr>
+
+              <tr class="user-row">
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md text-on-surface">Dr. Alejandro Rodas</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">a.rodas@clinicalareforma.gt</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface font-label text-label-sm">Médico</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Neumología (Módulo activo)</td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activo</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Agenda + Módulo Neumología</td>
+              </tr>
+
+              <tr class="user-row">
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md text-on-surface">Dra. Valeria Montes</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">v.montes@clinicalareforma.gt</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface font-label text-label-sm">Médico</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Cardiología (Módulo activo)</td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activo</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Agenda + Módulo Cardiología</td>
+              </tr>
+
+              <tr class="user-row">
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md text-on-surface">Dr. Mario Samayoa</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">m.samayoa@clinicalareforma.gt</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface font-label text-label-sm">Médico</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Medicina General (Base)</td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activo</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Agenda + Expediente general</td>
+              </tr>
+
+              <tr class="user-row">
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md text-on-surface">Sofía Méndez</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">recepcion@clinicalareforma.gt</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface font-label text-label-sm">Recepción / Secretaría</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Agenda y WhatsApp</td>
+                <td class="py-gutter-sm px-gutter-md">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activo</span>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-on-surface-muted">Citas + Mensajes + IA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: MÓDULOS Y ESPECIALIDADES (Desbloqueo de especialidades para asignar a médicos) -->
+      <section id="tab-modulos" hidden aria-label="Módulos y especialidades de la organización" class="flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-lg bg-surface-hover border border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Medicina General (Base incluida)</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              Siempre disponible para cualquier médico sin especialidad: agenda, control de pacientes, expediente clínico y recetas.
+            </p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Incluido en el plan</span>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Al activar un módulo aquí, su especialidad queda desbloqueada para asignarla al invitar o editar médicos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <div class="module-card p-gutter-md rounded-lg border-2 border-primary bg-surface-hover flex flex-col justify-between gap-gutter-md" data-module="Neumología" data-active="true">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">Neumología</span>
+                <span class="mod-status px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activo</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Curva Flujo–Volumen, espirometrías, SpO₂ y radiografía torácica.</p>
+            </div>
+            <button type="button" class="toggle-module-btn w-full py-gutter-xs rounded bg-surface border border-outline-subtle text-on-surface font-label text-label-md hover:bg-surface-neutral">Módulo activo</button>
+          </div>
+
+          <div class="module-card p-gutter-md rounded-lg border-2 border-primary bg-surface-hover flex flex-col justify-between gap-gutter-md" data-module="Cardiología" data-active="true">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">Cardiología</span>
+                <span class="mod-status px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Activo</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Trazado ECG, FEVI, ecocardiograma e histórico lipídico.</p>
+            </div>
+            <button type="button" class="toggle-module-btn w-full py-gutter-xs rounded bg-surface border border-outline-subtle text-on-surface font-label text-label-md hover:bg-surface-neutral">Módulo activo</button>
+          </div>
+
+          <div class="module-card p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col justify-between gap-gutter-md" data-module="Pediatría" data-active="false">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">Pediatría</span>
+                <span class="mod-status px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Disponible</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Curvas de crecimiento OMS, esquema de vacunación y dosis por peso.</p>
+            </div>
+            <button type="button" class="toggle-module-btn w-full py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Activar módulo</button>
+          </div>
+
+          <div class="module-card p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col justify-between gap-gutter-md" data-module="Ginecología y Obstetricia" data-active="false">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">Ginecología y Obstetricia</span>
+                <span class="mod-status px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Disponible</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Control prenatal, semanas de gestación, FPP y ultrasonido.</p>
+            </div>
+            <button type="button" class="toggle-module-btn w-full py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Activar módulo</button>
+          </div>
+
+          <div class="module-card p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col justify-between gap-gutter-md" data-module="Gastroenterología" data-active="false">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">Gastroenterología</span>
+                <span class="mod-status px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm">Disponible</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Hallazgos endoscópicos, biopsias y seguimiento de reflujo/ERGE.</p>
+            </div>
+            <button type="button" class="toggle-module-btn w-full py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Activar módulo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ROLES Y PERMISOS -->
+      <section id="tab-roles" hidden aria-label="Matriz de roles y permisos" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Define qué puede ver y ejecutar cada rol dentro de la organización. Los cambios aplican al siguiente inicio de sesión.
+          </p>
+          <span id="perm-saved" hidden class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">
+            Permisos actualizados
+          </span>
+        </div>
+
+        <div class="rounded-lg border border-outline-subtle bg-surface overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-subtle bg-surface-hover font-label text-label-sm text-on-surface-muted">
+                <th class="py-gutter-sm px-gutter-md">Capacidad / Módulo</th>
+                <th class="py-gutter-sm px-gutter-md text-center">Administrador</th>
+                <th class="py-gutter-sm px-gutter-md text-center">Médico</th>
+                <th class="py-gutter-sm px-gutter-md text-center">Recepción</th>
+              </tr>
+            </thead>
+            <tbody class="font-body text-body-sm text-on-surface divide-y divide-outline-subtle">
+              <tr>
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md">Expediente clínico y notas médicas</p>
+                  <p class="text-on-surface-muted">Lectura y escritura de consultas y módulos por especialidad (solo personal médico)</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" disabled></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" checked></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0"></td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md">Emitir recetas médicas</p>
+                  <p class="text-on-surface-muted">Generar prescripciones y habilitar consulta por IA</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0"></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" checked></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0"></td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md">Bandeja de WhatsApp (intervención humana)</p>
+                  <p class="text-on-surface-muted">Responder chats escalados por el asistente de IA</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" checked></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0"></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" checked></td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md">Configurar Asistente IA y guardrails</p>
+                  <p class="text-on-surface-muted">Editar reglas, herramientas de agenda y base de conocimiento</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" checked></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" checked></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" checked></td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-gutter-md">
+                  <p class="font-title text-title-md">Administración de usuarios, roles y plan</p>
+                  <p class="text-on-surface-muted">Acceso exclusivo a este módulo organizacional</p>
+                </td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" checked disabled></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" disabled></td>
+                <td class="py-gutter-sm px-gutter-md text-center"><input type="checkbox" class="perm-check rounded border-outline-strong text-primary focus:ring-0" disabled></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: PLAN Y ORGANIZACIÓN -->
+      <section id="tab-plan" hidden aria-label="Plan y configuración de la organización" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <!-- Datos de la organización -->
+        <div class="lg:col-span-5 p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col gap-gutter-md h-fit">
+          <h2 class="font-headline text-headline-md text-on-surface">Datos de la organización</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+              Nombre comercial (White-label)
+              <input type="text" value="Clínica Médica La Reforma" class="rounded-md border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+              Sede / Dirección
+              <input type="text" value="Zona 10, Ciudad de Guatemala" class="rounded-md border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+              NIT para facturación
+              <input type="text" value="9482103-4" class="rounded-md border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm tabular-nums">
+            </label>
+          </div>
+          <button id="save-org-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md w-fit hover:opacity-90">
+            Guardar organización
+          </button>
+          <span id="org-saved-msg" hidden class="font-label text-label-sm text-on-status-confirmed">Datos de la organización actualizados.</span>
+        </div>
+
+        <!-- Planes de suscripción por organización -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Plan de la organización</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="plan-card p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">Esencial</span>
+                <p class="font-headline text-headline-md text-on-surface tabular-nums">Q390 <span class="font-body text-body-sm text-on-surface-muted">/mes</span></p>
+                <p class="font-body text-body-sm text-on-surface-muted">1 médico · 1 especialidad · Sin secretaría o 1 asistente.</p>
+              </div>
+              <button type="button" data-plan="Esencial" class="select-plan-btn w-full py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-md hover:bg-surface-hover">Seleccionar</button>
+            </div>
+
+            <div class="plan-card p-gutter-md rounded-lg border-2 border-primary bg-surface-hover flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-title text-title-md text-on-surface">Crecimiento</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Actual</span>
+                </div>
+                <p class="font-headline text-headline-md text-on-surface tabular-nums">Q1,490 <span class="font-body text-body-sm text-on-surface-muted">/mes</span></p>
+                <p class="font-body text-body-sm text-on-surface-muted">Hasta 10 usuarios · 5 especialidades · IA WhatsApp 3,000 conv.</p>
+              </div>
+              <button type="button" data-plan="Crecimiento" class="select-plan-btn w-full py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md">Plan activo</button>
+            </div>
+
+            <div class="plan-card p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">Institucional</span>
+                <p class="font-headline text-headline-md text-on-surface tabular-nums">Q3,200 <span class="font-body text-body-sm text-on-surface-muted">/mes</span></p>
+                <p class="font-body text-body-sm text-on-surface-muted">Usuarios y especialidades ilimitadas · Múltiples sedes.</p>
+              </div>
+              <button type="button" data-plan="Institucional" class="select-plan-btn w-full py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-md hover:bg-surface-hover">Cambiar plan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: FACTURACIÓN Y CONSUMO DE LA CLÍNICA -->
+      <section id="tab-facturacion" hidden aria-label="Facturación y consumo de la organización" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <div class="lg:col-span-5 p-gutter-md rounded-lg border border-outline-subtle bg-surface-hover flex flex-col gap-gutter-md h-fit">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Consumo del ciclo actual</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-subtle font-label text-label-sm text-on-surface-muted">Diciembre 2026</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm font-body text-body-sm">
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-subtle">
+              <span class="text-on-surface-muted">Plan Crecimiento (base mensual)</span>
+              <span class="font-medium text-on-surface tabular-nums">Q1,490.00</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-subtle">
+              <span class="text-on-surface-muted">Usuarios activos (5 de 10 incluidos)</span>
+              <span class="text-on-status-confirmed tabular-nums">Q0.00</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-subtle">
+              <span class="text-on-surface-muted">Módulos de especialidad (2 de 5)</span>
+              <span class="text-on-status-confirmed tabular-nums">Q0.00</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-subtle">
+              <span class="text-on-surface-muted">Conversaciones IA (1,420 de 3,000)</span>
+              <span class="text-on-status-confirmed tabular-nums">Q0.00</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-title text-title-md text-on-surface">Total a pagar</span>
+              <span class="font-headline text-headline-md text-primary tabular-nums">Q1,490.00</span>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Pago por transferencia bancaria o depósito. Tu factura FEL aparece a la derecha en cuanto sea emitida.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Facturas emitidas a tu organización</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-subtle font-label text-label-sm text-on-surface-muted">
+                  <th class="py-gutter-sm pr-gutter-md">Período</th>
+                  <th class="py-gutter-sm pr-gutter-md">Documento FEL</th>
+                  <th class="py-gutter-sm pr-gutter-md">Monto</th>
+                  <th class="py-gutter-sm pr-gutter-md">Estado</th>
+                  <th class="py-gutter-sm text-right">PDF</th>
+                </tr>
+              </thead>
+              <tbody class="font-body text-body-sm text-on-surface tabular-nums divide-y divide-outline-subtle">
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md font-medium">Diciembre 2026</td>
+                  <td class="py-gutter-sm pr-gutter-md">FEL-90421</td>
+                  <td class="py-gutter-sm pr-gutter-md">Q1,490.00</td>
+                  <td class="py-gutter-sm pr-gutter-md">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">Pendiente de pago</span>
+                  </td>
+                  <td class="py-gutter-sm text-right">
+                    <button type="button" class="font-label text-label-sm text-primary hover:underline">Ver factura</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md">Noviembre 2026</td>
+                  <td class="py-gutter-sm pr-gutter-md">FEL-87104</td>
+                  <td class="py-gutter-sm pr-gutter-md">Q1,490.00</td>
+                  <td class="py-gutter-sm pr-gutter-md">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm">Pagada</span>
+                  </td>
+                  <td class="py-gutter-sm text-right">
+                    <button type="button" class="font-label text-label-sm text-primary hover:underline">Descargar</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal para invitar nuevo usuario a la organización -->
+  <div id="invite-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 backdrop-blur-sm flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+    <div class="w-full max-w-md rounded-xl bg-surface border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="invite-title" class="font-headline text-headline-md text-on-surface">Invitar usuario</h2>
+        <button id="close-invite-btn" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full hover:bg-surface-neutral flex items-center justify-center text-on-surface-muted">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="invite-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          Nombre completo
+          <input id="in-user-name" type="text" required placeholder="Ej. Dr. Mario Samayoa" class="rounded-md border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          Correo electrónico
+          <input id="in-user-email" type="email" required placeholder="m.samayoa@clinicalareforma.gt" class="rounded-md border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+          Rol en la organización
+          <select id="in-user-role" class="rounded-md border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">
+            <option value="Médico">Médico</option>
+            <option value="Recepción / Secretaría">Recepción / Secretaría</option>
+            <option value="Administrador">Administrador</option>
+          </select>
+        </label>
+        <div id="specialty-field-wrap" class="flex flex-col gap-gutter-xs">
+          <label for="in-user-area" class="font-label text-label-sm text-on-surface">
+            Módulo o práctica médica
+          </label>
+          <select id="in-user-area" class="rounded-md border border-outline-subtle px-gutter-sm py-gutter-xs font-body text-body-sm">
+            <option value="Medicina General (Base)">Medicina General (Sin módulo de especialidad)</option>
+            <option value="Neumología (Módulo activo)">Neumología (Módulo activo)</option>
+            <option value="Cardiología (Módulo activo)">Cardiología (Módulo activo)</option>
+          </select>
+          <span class="font-body text-body-sm text-on-surface-muted">
+            Para asignar otra especialidad, actívala primero en Módulos y especialidades.
+          </span>
+        </div>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-invite-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-neutral text-on-surface font-label text-label-md">Cancelar</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md">Enviar invitación</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.admin-tab');
+    const panels = {
+      usuarios: document.getElementById('tab-usuarios'),
+      modulos: document.getElementById('tab-modulos'),
+      roles: document.getElementById('tab-roles'),
+      plan: document.getElementById('tab-plan'),
+      facturacion: document.getElementById('tab-facturacion')
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.className = active
+            ? 'admin-tab px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change'
+            : 'admin-tab px-gutter-md py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+        });
+        Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== target; });
+      });
+    });
+
+    function syncUnlockedSpecialties() {
+      const activeModules = [];
+      document.querySelectorAll('.module-card').forEach((card) => {
+        if (card.dataset.active === 'true') activeModules.push(card.dataset.module);
+      });
+
+      document.getElementById('summary-modules-count').textContent = activeModules.length + ' / 5';
+      document.getElementById('summary-modules-list').textContent = activeModules.length ? activeModules.join(' · ') : 'Solo Medicina General';
+
+      const select = document.getElementById('in-user-area');
+      select.innerHTML = '<option value="Medicina General (Base)">Medicina General (Sin módulo de especialidad)</option>';
+      activeModules.forEach((mod) => {
+        const opt = document.createElement('option');
+        opt.value = mod + ' (Módulo activo)';
+        opt.textContent = mod + ' (Módulo activo)';
+        select.appendChild(opt);
+      });
+    }
+
+    document.querySelectorAll('.toggle-module-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.module-card');
+        const nextActive = card.dataset.active !== 'true';
+        card.dataset.active = String(nextActive);
+        const badge = card.querySelector('.mod-status');
+
+        if (nextActive) {
+          card.className = 'module-card p-gutter-md rounded-lg border-2 border-primary bg-surface-hover flex flex-col justify-between gap-gutter-md';
+          badge.className = 'mod-status px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm';
+          badge.textContent = 'Activo';
+          btn.className = 'toggle-module-btn w-full py-gutter-xs rounded bg-surface border border-outline-subtle text-on-surface font-label text-label-md hover:bg-surface-neutral';
+          btn.textContent = 'Módulo activo';
+        } else {
+          card.className = 'module-card p-gutter-md rounded-lg border border-outline-subtle bg-surface flex flex-col justify-between gap-gutter-md';
+          badge.className = 'mod-status px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface-muted font-label text-label-sm';
+          badge.textContent = 'Disponible';
+          btn.className = 'toggle-module-btn w-full py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90';
+          btn.textContent = 'Activar módulo';
+        }
+        syncUnlockedSpecialties();
+      });
+    });
+
+    document.getElementById('user-search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('.user-row').forEach((row) => {
+        row.hidden = !row.textContent.toLowerCase().includes(q);
+      });
+    });
+
+    document.querySelectorAll('.perm-check').forEach((chk) => {
+      chk.addEventListener('change', () => {
+        document.getElementById('perm-saved').hidden = false;
+      });
+    });
+
+    document.getElementById('save-org-btn').addEventListener('click', () => {
+      document.getElementById('org-saved-msg').hidden = false;
+    });
+
+    document.querySelectorAll('.select-plan-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('summary-plan').textContent = btn.dataset.plan;
+        document.querySelectorAll('.select-plan-btn').forEach((b) => {
+          const active = b === btn;
+          b.textContent = active ? 'Plan activo' : 'Seleccionar';
+          b.className = active
+            ? 'select-plan-btn w-full py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md'
+            : 'select-plan-btn w-full py-gutter-xs rounded bg-surface-neutral text-on-surface font-label text-label-md hover:bg-surface-hover';
+        });
+      });
+    });
+
+    const inviteModal = document.getElementById('invite-modal');
+    const roleSelect = document.getElementById('in-user-role');
+    const specialtyWrap = document.getElementById('specialty-field-wrap');
+
+    roleSelect.addEventListener('change', () => {
+      specialtyWrap.hidden = roleSelect.value !== 'Médico';
+    });
+
+    document.getElementById('invite-user-btn').addEventListener('click', () => {
+      specialtyWrap.hidden = roleSelect.value !== 'Médico';
+      inviteModal.hidden = false;
+    });
+    document.getElementById('close-invite-btn').addEventListener('click', () => { inviteModal.hidden = true; });
+    document.getElementById('cancel-invite-btn').addEventListener('click', () => { inviteModal.hidden = true; });
+
+    document.getElementById('invite-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('in-user-name').value.trim();
+      const email = document.getElementById('in-user-email').value.trim();
+      const role = roleSelect.value;
+      const area = role === 'Médico'
+        ? document.getElementById('in-user-area').value
+        : (role === 'Administrador' ? 'Dirección General' : 'Agenda y WhatsApp');
+
+      const tbody = document.getElementById('users-tbody');
+      const tr = document.createElement('tr');
+      tr.className = 'user-row bg-surface-hover';
+      tr.innerHTML =
+        '<td class="py-gutter-sm px-gutter-md"><p class="font-title text-title-md text-on-surface">' + name + '</p><p class="font-body text-body-sm text-on-surface-muted">' + email + '</p></td>' +
+        '<td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-neutral text-on-surface font-label text-label-sm">' + role + '</span></td>' +
+        '<td class="py-gutter-sm px-gutter-md text-on-surface-muted">' + area + '</td>' +
+        '<td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-status-pending text-on-status-pending font-label text-label-sm">Pendiente</span></td>' +
+        '<td class="py-gutter-sm px-gutter-md text-on-surface-muted">Invitación enviada</td>';
+      tbody.prepend(tr);
+
+      document.getElementById('summary-users').textContent = tbody.children.length + ' / 10';
+      inviteModal.hidden = true;
+      e.target.reset();
+    });
+
+    const orgBtn = document.getElementById('org-switcher-btn');
+    const orgPop = document.getElementById('org-switcher-popover');
+    const profileBtn = document.getElementById('profile-trigger');
+    const profilePop = document.getElementById('profile-popover');
+
+    orgBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = orgPop.hidden;
+      orgPop.hidden = !willOpen;
+      orgBtn.setAttribute('aria-expanded', String(willOpen));
+      profilePop.hidden = true;
+      profileBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = profilePop.hidden;
+      profilePop.hidden = !willOpen;
+      profileBtn.setAttribute('aria-expanded', String(willOpen));
+      orgPop.hidden = true;
+      orgBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    document.querySelectorAll('[data-org-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [name, branch, initials] = btn.dataset.orgSwitch.split('|');
+        document.getElementById('org-name-label').textContent = name;
+        document.getElementById('org-branch-label').textContent = branch;
+        document.getElementById('org-initials').textContent = initials;
+        orgPop.hidden = true;
+        orgBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.querySelectorAll('[data-invite-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = document.getElementById('invite-san-lucas');
+        if (btn.dataset.inviteAction === 'accept') {
+          card.innerHTML = '<p class="font-body text-body-sm text-on-status-confirmed">Invitación aceptada. Ya puedes cambiar a Clínica San Lucas.</p>';
+        } else {
+          card.remove();
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!orgPop.hidden && !orgPop.contains(e.target) && e.target !== orgBtn) {
+        orgPop.hidden = true;
+        orgBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (!profilePop.hidden && !profilePop.contains(e.target) && e.target !== profileBtn) {
+        profilePop.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+
+  <!-- Módulo reutilizable: Spotlight de búsqueda (⌘K) -->
+  <div id="spotlight-modal" hidden role="dialog" aria-modal="true" aria-label="Búsqueda rápida en Administración" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-gutter-md bg-on-surface/20">
+    <div data-component-id="spotlight-panel" class="w-full max-w-xl bg-surface rounded-xl border border-outline-subtle overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm border-b border-outline-subtle">
+        <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 300;">search</span>
+        <input id="spotlight-input" type="search" aria-label="Buscar usuario, rol, módulo o plan" placeholder="Buscar usuario, rol, módulo o plan…" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-surface-neutral font-label text-label-sm text-on-surface-muted whitespace-nowrap">Administración</span>
+        <button id="spotlight-close" type="button" aria-label="Cerrar" class="px-gutter-xs py-0.5 rounded bg-surface-neutral font-label text-label-sm text-on-surface-muted hover:text-on-surface">ESC</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-hover border-b border-outline-subtle">
+        <button type="button" data-sp-cat="all" class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Todo</button>
+        <button type="button" data-sp-cat="usuario" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Usuarios</button>
+        <button type="button" data-sp-cat="modulo" class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm">Módulos</button>
+      </div>
+      <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <button type="button" data-sp-item data-cat="usuario" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Dra. Valeria Montes</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Médico · Cardiología</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm shrink-0">Activo</span>
+        </button>
+        <button type="button" data-sp-item data-cat="usuario" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Ana Rodríguez</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Recepción · Agenda y WhatsApp</p>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-status-confirmed text-on-status-confirmed font-label text-label-sm shrink-0">Activo</span>
+        </button>
+        <button type="button" data-sp-item data-cat="modulo" class="w-full text-left px-gutter-sm py-gutter-sm rounded-lg hover:bg-surface-hover flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Módulo de Pediatría</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate">Desbloquea especialidad Pediatría para médicos</p>
+          </div>
+          <span class="font-label text-label-sm text-primary shrink-0">Ver módulo →</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between px-gutter-md py-gutter-xs bg-surface-hover border-t border-outline-subtle font-label text-label-sm text-on-surface-muted">
+        <span>↑↓ Navegar · ↵ Abrir</span>
+        <span>⌘K</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const modal = document.getElementById('spotlight-modal');
+      const input = document.getElementById('spotlight-input');
+      const items = Array.from(modal.querySelectorAll('[data-sp-item]'));
+      const cats = Array.from(modal.querySelectorAll('[data-sp-cat]'));
+      let activeCat = 'all';
+      function openSp() { modal.hidden = false; modal.classList.remove('hidden'); setTimeout(() => input.focus(), 20); }
+      function closeSp() { modal.hidden = true; modal.classList.add('hidden'); }
+      function filterSp() {
+        const q = (input.value || '').trim().toLowerCase();
+        items.forEach((it) => {
+          const okCat = activeCat === 'all' || (it.dataset.cat || '').includes(activeCat);
+          const okQ = !q || it.textContent.toLowerCase().includes(q);
+          it.hidden = !(okCat && okQ);
+        });
+      }
+      document.getElementById('spotlight-trigger').addEventListener('click', openSp);
+      document.getElementById('spotlight-close').addEventListener('click', closeSp);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSp(); });
+      input.addEventListener('input', filterSp);
+      cats.forEach((c) => c.addEventListener('click', () => {
+        activeCat = c.dataset.spCat;
+        cats.forEach((b) => {
+          const on = b === c;
+          b.className = on ? 'px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm' : 'px-gutter-sm py-0.5 rounded-full bg-surface text-on-surface-muted border border-outline-subtle font-label text-label-sm';
+        });
+        filterSp();
+      }));
+      items.forEach((it) => it.addEventListener('click', closeSp));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.hidden ? openSp() : closeSp(); }
+        else if (e.key === 'Escape' && !modal.hidden) closeSp();
+      });
+    })();
+  </script>
+
+
+</body></html>
